@@ -1,0 +1,2375 @@
+[
+ {
+  "a": "E001",
+  "b": "E036",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: ECB cut at the December 2026 meeting (25 or 50+ bps decrease outcomes) forces 'ECB rate cut in 2026' to resolve YES",
+   "opus_all: Dec ECB decrease implies ECB cut in 2026",
+   "sonnet: ECB Dec decrease implies ECB cut in 2026"
+  ],
+  "tfidf": 0.326,
+  "rank_b_for_a": 49,
+  "rank_a_for_b": 5,
+  "together": false,
+  "titles": [
+   "ECB Interest Rates: December 2026",
+   "ECB rate cut in 2026?"
+  ]
+ },
+ {
+  "a": "E003",
+  "b": "E008",
+  "sources": {
+   "opus_all": 1,
+   "sonnet": 5
+  },
+  "strength": "possible",
+  "relations": [
+   "opus_all: Dec 2026 cut excludes Dec hike",
+   "sonnet: 2026 hike vs cut at December 2026 meeting, exclusion",
+   "sonnet: Hike at Dec 2026 meeting excludes cut at Dec 2026 meeting"
+  ],
+  "tfidf": 0.369,
+  "rank_b_for_a": 6,
+  "rank_a_for_b": 4,
+  "together": true,
+  "titles": [
+   "Another Fed rate hike in 2026?",
+   "Fed rate cut by...?"
+  ]
+ },
+ {
+  "a": "E003",
+  "b": "E013",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Fed decision outcomes with a hike at the December 2026 meeting (Pause-Hike-Pause, Pause-Hike-Hike) force 'another Fed rate hike in 2026' YES",
+   "haiku: Fed hike in 2026 (E003) vs Fed meeting-pattern outcomes with a December hike or no hike (E013): a 2026 hike is forced by patterns like Pause-Hike-Pause, and excluded by Pause-Pause-Pause",
+   "haiku: Implication/exclusion: a hike at the Dec 2026 meeting (Pause-Hike-Pause, Pause-Hike-Hike) forces a 2026 Fed hike; Pause-Pause-Pause excludes it"
+  ],
+  "tfidf": 0.372,
+  "rank_b_for_a": 5,
+  "rank_a_for_b": 3,
+  "together": true,
+  "titles": [
+   "Another Fed rate hike in 2026?",
+   "Fed decisions (Oct-Jan)"
+  ]
+ },
+ {
+  "a": "E003",
+  "b": "E121",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: E121 outcomes with a hike at the Dec 2026 meeting (Hike-Hike-Pause, Hike-Pause-Hike, Hike-Hike-Hike, Hike-Pause-Pause, Hike-Pause-Cut) force 'another Fed rate hike in 2026' to YES, because the Dec 2026 meeting is in 2026.",
+   "opus_all: Hike-first sequence (Dec 2026 hike) implies 2026 hike",
+   "sonnet: Fed hike in Dec 2026 vs Dec-Mar decision sequences"
+  ],
+  "tfidf": 0.406,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 3,
+  "together": true,
+  "titles": [
+   "Another Fed rate hike in 2026?",
+   "Fed decisions December 2026 to March 2027?"
+  ]
+ },
+ {
+  "a": "E003",
+  "b": "E175",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed abolished before 2027 would prevent any further Fed rate hike in 2026"
+  ],
+  "tfidf": 0.287,
+  "rank_b_for_a": 9,
+  "rank_a_for_b": 3,
+  "together": false,
+  "titles": [
+   "Another Fed rate hike in 2026?",
+   "Fed abolished before 2027?"
+  ]
+ },
+ {
+  "a": "E003",
+  "b": "E184",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: A December 2026 hike (E184 25/50+ bps increase, before the 2026-12-10 end date) would make another Fed hike in 2026 (E003) YES",
+   "opus_all: Dec Fed hike implies another 2026 hike; Dec cut excludes it",
+   "sonnet: December 25+bps hike implies a Fed hike in 2026"
+  ],
+  "tfidf": 0.197,
+  "rank_b_for_a": 21,
+  "rank_a_for_b": 60,
+  "together": false,
+  "titles": [
+   "Another Fed rate hike in 2026?",
+   "Fed Decision in December?"
+  ]
+ },
+ {
+  "a": "E003",
+  "b": "E199",
+  "sources": {
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "opus_all: Fed rate rising to level requires hike",
+   "sonnet: hike implies Fed rate hits upward threshold"
+  ],
+  "tfidf": 0.221,
+  "rank_b_for_a": 14,
+  "rank_a_for_b": 18,
+  "together": false,
+  "titles": [
+   "Another Fed rate hike in 2026?",
+   "What will Fed Rate hit before 2027?"
+  ]
+ },
+ {
+  "a": "E003",
+  "b": "E201",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: E201 Hike-Pause-* outcomes imply a hike in Sep or Dec 2026, which could make another 2026 Fed hike (E003) YES depending on what counts as another",
+   "opus_all: Sep-Dec hike sequences imply 2026 hike",
+   "sonnet: hike in Sep-Dec sequence implies hike in 2026"
+  ],
+  "tfidf": 0.389,
+  "rank_b_for_a": 4,
+  "rank_a_for_b": 3,
+  "together": true,
+  "titles": [
+   "Another Fed rate hike in 2026?",
+   "Fed decisions (Sep\u2013Dec)"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E013",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 6
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: E013 outcomes contain no cut, which excludes 'Fed rate cut by' the December 2026 and January 2027 meetings",
+   "haiku: Fed cut by Dec 2026 or Jan 2027 meeting (E008) excludes the pause-only E013 patterns (Pause-Pause-Pause, etc.), since a cut would fall under E013's Other",
+   "haiku: Mutual exclusion: E013 outcomes all hold the rate in Dec 2026 or Jan 2027 (pause or hike), which excludes a cut at the December 2026 or January 2027 meeting in E008"
+  ],
+  "tfidf": 0.119,
+  "rank_b_for_a": 159,
+  "rank_a_for_b": 19,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed decisions (Oct-Jan)"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E049",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: A March 2027 cut outcome (25 or 50+ bps decrease) forces the 'Fed rate cut by March 2027 meeting' market YES",
+   "opus_all: March decrease implies cut by March 2027 meeting",
+   "sonnet: March 2027 decrease implies cut by March 2027 meeting"
+  ],
+  "tfidf": 0.353,
+  "rank_b_for_a": 6,
+  "rank_a_for_b": 49,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed Decision in March?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E051",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: An April 2027 cut outcome (25 or 50+ bps decrease) forces the 'Fed rate cut by April 2027 meeting' market YES, if the cut markets are cumulative by meeting",
+   "opus_all: April decrease implies cut by April 2027 meeting",
+   "sonnet: April decrease implies cut by April 2027 meeting"
+  ],
+  "tfidf": 0.398,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 36,
+  "together": true,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed Decision in April?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E121",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: E121 outcomes with a cut at the March 2027 meeting (Pause-Pause-Cut, Hike-Pause-Cut) force the cumulative 'Fed rate cut by March 2027' market to YES.",
+   "opus_all: Dec-Mar sequences determine cut by Mar",
+   "sonnet: Fed cut by meeting vs Dec-Mar decision sequences"
+  ],
+  "tfidf": 0.259,
+  "rank_b_for_a": 20,
+  "rank_a_for_b": 6,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed decisions December 2026 to March 2027?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E162",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: A Fed cut at the December 2026 meeting forces at least one cut in 2026, which excludes the 0-cuts outcome of the 2026 cut count",
+   "opus_all: Dec 2026 cut implies at least 1 cut in 2026",
+   "sonnet: Dec 2026 meeting cut vs zero cuts in 2026 count"
+  ],
+  "tfidf": 0.314,
+  "rank_b_for_a": 9,
+  "rank_a_for_b": 4,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "How many Fed rate cuts in 2026?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E175",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed abolished before 2027 would prevent any Fed rate cut at the December 2026 meeting"
+  ],
+  "tfidf": 0.281,
+  "rank_b_for_a": 15,
+  "rank_a_for_b": 4,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed abolished before 2027?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E184",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Fed cut at the December 2026 meeting (E008) is the same decision as the 25/50+ bps decrease outcomes of the December Fed decision (E184)",
+   "opus_all: Dec decrease implies cut by Dec 2026 meeting",
+   "sonnet: December cut implies Fed cut by December 2026 meeting"
+  ],
+  "tfidf": 0.307,
+  "rank_b_for_a": 10,
+  "rank_a_for_b": 50,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed Decision in December?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E185",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Fed cut at the January 2027 meeting (E008) is the same decision as the decrease outcomes of the January Fed decision (E185)",
+   "opus_all: Jan decrease implies cut by Jan 2027 meeting",
+   "sonnet: January cut implies Fed cut by January 2027 meeting"
+  ],
+  "tfidf": 0.369,
+  "rank_b_for_a": 5,
+  "rank_a_for_b": 48,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed Decision in January?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E189",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: An emergency Fed rate cut before 2027 (E189) would also count as a cut by the December 2026 meeting market in E008 if cumulative",
+   "opus_all: emergency cut implies cut by Jan 2027 meeting",
+   "sonnet: emergency cut may count as a cut by a meeting"
+  ],
+  "tfidf": 0.64,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed emergency rate cut before 2027?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E199",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed rate levels hit before 2027 (E199 down thresholds) require cuts, such as the December 2026 or later cuts in E008",
+   "opus_all: Fed rate falling to level requires cut"
+  ],
+  "tfidf": 0.211,
+  "rank_b_for_a": 43,
+  "rank_a_for_b": 25,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "What will Fed Rate hit before 2027?"
+  ]
+ },
+ {
+  "a": "E008",
+  "b": "E201",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: A December 2026 cut (E008) is excluded by the Hike-Pause-Pause and Hike-Pause-Hike outcomes of Sep-Dec decisions (E201), which fix a December pause or hike",
+   "opus_all: Sep-Dec sequence pause in Dec excludes Dec cut"
+  ],
+  "tfidf": 0.12,
+  "rank_b_for_a": 152,
+  "rank_a_for_b": 17,
+  "together": false,
+  "titles": [
+   "Fed rate cut by...?",
+   "Fed decisions (Sep\u2013Dec)"
+  ]
+ },
+ {
+  "a": "E012",
+  "b": "E154",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: A named US bank (Wells Fargo, Bank of America, JPMorgan Chase, BNY, Truist, KeyBank) failing by end of 2026 forces a US bank failure by Dec 31, 2026",
+   "opus_all: failure of a listed US bank implies US bank failure",
+   "sonnet: US bank failure vs specific US banks failing"
+  ],
+  "tfidf": 0.131,
+  "rank_b_for_a": 101,
+  "rank_a_for_b": 4,
+  "together": false,
+  "titles": [
+   "US bank failure by December 31, 2026?",
+   "Which banks will fail by end of 2026?"
+  ]
+ },
+ {
+  "a": "E012",
+  "b": "E191",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: A US bank failure by end of 2026 (E012) could lead to a major US bank bailout before 2027 (E191)"
+  ],
+  "tfidf": 0.206,
+  "rank_b_for_a": 19,
+  "rank_a_for_b": 8,
+  "together": false,
+  "titles": [
+   "US bank failure by December 31, 2026?",
+   "Major U.S. bank bailout before 2027?"
+  ]
+ },
+ {
+  "a": "E013",
+  "b": "E121",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Both list Fed decisions for the overlapping Dec 2026 and Jan 2027 meetings; outcomes must agree on those meetings (e.g. E013 Pause-Pause-Pause excludes E121 outcomes with a Dec or Jan hike or cut, and E121 Hike-... excludes E013 Pause-Pause-Pause).",
+   "opus_all: overlapping Dec and Jan decisions in sequences",
+   "sonnet: overlapping Dec/Jan meeting decision sequences"
+  ],
+  "tfidf": 0.86,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Fed decisions (Oct-Jan)",
+   "Fed decisions December 2026 to March 2027?"
+  ]
+ },
+ {
+  "a": "E013",
+  "b": "E162",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Pause outcomes for the Oct and Dec 2026 Fed meetings constrain how many 2026 cuts can occur (weak, partial overlap in period)",
+   "opus_all: pause/hike sequences constrain 2026 cut count",
+   "sonnet: Oct-Dec decisions sequence vs number of 2026 cuts"
+  ],
+  "tfidf": 0.102,
+  "rank_b_for_a": 28,
+  "rank_a_for_b": 238,
+  "together": false,
+  "titles": [
+   "Fed decisions (Oct-Jan)",
+   "How many Fed rate cuts in 2026?"
+  ]
+ },
+ {
+  "a": "E013",
+  "b": "E184",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: December 2026 decision (E184) and the December meeting in the Oct-Jan outcome list (E013): a December hike or pause is fixed by E013's outcome, so they exclude each other",
+   "opus_all: middle of Oct-Jan sequence is Dec decision",
+   "sonnet: December decision is a component of the Oct-Jan sequence"
+  ],
+  "tfidf": 0.11,
+  "rank_b_for_a": 22,
+  "rank_a_for_b": 88,
+  "together": false,
+  "titles": [
+   "Fed decisions (Oct-Jan)",
+   "Fed Decision in December?"
+  ]
+ },
+ {
+  "a": "E013",
+  "b": "E185",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: January 2027 decision (E185) and the January meeting in the Oct-Jan outcome list (E013): the January hike or pause is fixed by E013's outcome",
+   "opus_all: last of Oct-Jan sequence is Jan decision",
+   "sonnet: January decision is a component of the Oct-Jan sequence"
+  ],
+  "tfidf": 0.105,
+  "rank_b_for_a": 26,
+  "rank_a_for_b": 102,
+  "together": false,
+  "titles": [
+   "Fed decisions (Oct-Jan)",
+   "Fed Decision in January?"
+  ]
+ },
+ {
+  "a": "E013",
+  "b": "E199",
+  "sources": {
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "sonnet: decision sequence vs rate threshold"
+  ],
+  "tfidf": 0.105,
+  "rank_b_for_a": 27,
+  "rank_a_for_b": 193,
+  "together": false,
+  "titles": [
+   "Fed decisions (Oct-Jan)",
+   "What will Fed Rate hit before 2027?"
+  ]
+ },
+ {
+  "a": "E013",
+  "b": "E201",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Overlapping Oct and Dec 2026 meetings: E201 Hike-Pause-Pause implies a Dec pause, which excludes E013 Pause-Hike-Pause (Dec hike); the outcome lists constrain each other",
+   "opus_all: overlapping Oct and Dec decisions in sequences",
+   "sonnet: overlapping Oct and Dec decision sequences"
+  ],
+  "tfidf": 0.884,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Fed decisions (Oct-Jan)",
+   "Fed decisions (Sep\u2013Dec)"
+  ]
+ },
+ {
+  "a": "E025",
+  "b": "E092",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Threshold implication: a Nov 2026 2-year yield high at X% forces the before-2027 high at any lower threshold (e.g. 5.02% in Nov implies 5.00% before 2027)",
+   "opus_all: 2Y Nov high implies 2Y high before 2027",
+   "sonnet: 2-year yield high in November implies high before 2027 (threshold overlap)"
+  ],
+  "tfidf": 0.713,
+  "rank_b_for_a": 9,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "How high will 2-year Treasury yield go before 2027?",
+   "How high will 2-year Treasury yield go in November?"
+  ]
+ },
+ {
+  "a": "E026",
+  "b": "E096",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Threshold implication: a Nov 2026 2-year yield low below X% forces the before-2027 low below any higher threshold (e.g. below 4.18% in Nov implies below 4.20% before 2027)",
+   "opus_all: 2Y Nov low implies 2Y low before 2027",
+   "sonnet: 2-year yield low in November implies low before 2027 (threshold overlap)"
+  ],
+  "tfidf": 0.756,
+  "rank_b_for_a": 5,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "How low will 2-year Treasury yield get before 2027?",
+   "How low will 2-year Treasury yield get in November?"
+  ]
+ },
+ {
+  "a": "E034",
+  "b": "E046",
+  "sources": {
+   "haiku": 3,
+   "sonnet": 2
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: France downgrade by Nov 30 2026 vs France default by end 2027: a default would normally be preceded by or accompanied by a downgrade, but the timing is not forced",
+   "haiku: A France default by end-2027 would normally be preceded by a downgrade, but the downgrade window ends Nov 30, 2026 and the default window runs to 2027, so the link is not forced",
+   "haiku: France rating downgrade by Nov 30 2026 vs France sovereign default by end-2027: a default would typically come with a downgrade, but the deadlines differ and neither outcome forces the other"
+  ],
+  "tfidf": 0.21,
+  "rank_b_for_a": 6,
+  "rank_a_for_b": 12,
+  "together": false,
+  "titles": [
+   "Moody's or S&P downgrades France by...?",
+   "France defaults on debt by December 31, 2027?"
+  ]
+ },
+ {
+  "a": "E038",
+  "b": "E193",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: bound: October 2026 annual US CPI is a data point in the 2026 peak inflation path, so a >=4.3% print lower-bounds the peak and bears on the 'Above 4.5%' threshold markets",
+   "opus_all: Oct annual inflation >=4.3% vs inflation above 4.5% in 2026",
+   "sonnet: annual CPI outcome vs inflation above threshold in 2026"
+  ],
+  "tfidf": 0.483,
+  "rank_b_for_a": 12,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "October Inflation US - Annual",
+   "How high will inflation get in 2026?"
+  ]
+ },
+ {
+  "a": "E049",
+  "b": "E121",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Fed March 2027 decision is the third meeting in E121's Dec-Mar sequence outcomes, so the sequence's third element forces or excludes the March outcome",
+   "opus_all: third element is March decision",
+   "sonnet: Fed March decision vs Dec-Mar decision path (last leg is March)"
+  ],
+  "tfidf": 0.129,
+  "rank_b_for_a": 68,
+  "rank_a_for_b": 20,
+  "together": false,
+  "titles": [
+   "Fed Decision in March?",
+   "Fed decisions December 2026 to March 2027?"
+  ]
+ },
+ {
+  "a": "E049",
+  "b": "E175",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Abolishing the Fed before 2027 would preclude a March 2027 Fed decision"
+  ],
+  "tfidf": 0.245,
+  "rank_b_for_a": 54,
+  "rank_a_for_b": 7,
+  "together": false,
+  "titles": [
+   "Fed Decision in March?",
+   "Fed abolished before 2027?"
+  ]
+ },
+ {
+  "a": "E050",
+  "b": "E052",
+  "sources": {
+   "haiku": 3
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: US births count in 2026 vs US birth rate per 1000 women in 2026: same underlying quantity, linked by population denominator, not forced by titles",
+   "haiku: same quantity in different units: 2026 US births count and 2026 birth rate per 1000 women are linked through the female population",
+   "haiku: US births count in 2026 vs US birth rate per 1000 women in 2026: same underlying quantity in different units (rate = births / women of childbearing age), so a birth-count range pins down the rate only given a population estimate"
+  ],
+  "tfidf": 0.108,
+  "rank_b_for_a": 47,
+  "rank_a_for_b": 82,
+  "together": false,
+  "titles": [
+   "How many US births in 2026?",
+   "US Birth Rate in 2026? (Per 1000 Women)"
+  ]
+ },
+ {
+  "a": "E051",
+  "b": "E175",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Abolishing the Fed before 2027 would preclude an April 2027 Fed decision"
+  ],
+  "tfidf": 0.234,
+  "rank_b_for_a": 54,
+  "rank_a_for_b": 11,
+  "together": false,
+  "titles": [
+   "Fed Decision in April?",
+   "Fed abolished before 2027?"
+  ]
+ },
+ {
+  "a": "E055",
+  "b": "E056",
+  "sources": {
+   "haiku": 2
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Core PCE October MoM vs Core PCE October YoY: same series, monthly change feeds the annual rate",
+   "haiku: Core PCE MoM and YoY for the same October 2026 index are arithmetically linked, though YoY also depends on prior months so no outcome forces the other"
+  ],
+  "tfidf": 0.725,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Core PCE MoM - October 2026",
+   "Core PCE YoY - October 2026"
+  ]
+ },
+ {
+  "a": "E057",
+  "b": "E160",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Negative Q4 2026 US GDP growth (the <1.5% outcome) would be a key input to a recession ruling by end-2026"
+  ],
+  "tfidf": 0.134,
+  "rank_b_for_a": 140,
+  "rank_a_for_b": 70,
+  "together": false,
+  "titles": [
+   "US GDP growth in Q4 2026?",
+   "US recession by end of 2026?"
+  ]
+ },
+ {
+  "a": "E084",
+  "b": "E086",
+  "sources": {
+   "haiku": 6,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Gas reaching $4.50 by Nov 30 (E084 threshold) forces gas reaching $4.50 by end of 2026 (E086 gas leg), a conjunction with Dem sweep",
+   "haiku: implication: gas hitting $4.50 by Nov 30 (if a hidden E084 market) implies gas hits $4.50 by end of 2026; same threshold, earlier deadline to later deadline",
+   "haiku: end-of-November gas-hit markets (possibly hidden 4.50+ threshold) nest in gas hits 4.50 by end of 2026"
+  ],
+  "tfidf": 0.409,
+  "rank_b_for_a": 4,
+  "rank_a_for_b": 7,
+  "together": false,
+  "titles": [
+   "What will gas hit by end of November?",
+   "Dem sweep & Gas hits $4.50 by end of 2026?"
+  ]
+ },
+ {
+  "a": "E084",
+  "b": "E087",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Gas-price threshold touches by Nov 30 (E084 downside thresholds, e.g. $3.55 or $3.50) can force or exclude the $3.50 touch by end of 2026 (E087 gas leg)",
+   "haiku: implication: gas hitting $3.50 by Nov 30 (if a hidden E084 market) implies gas hits $3.50 by end of 2026; same threshold, earlier deadline to later deadline",
+   "haiku: Implication: a gas price above $3.50 reached by Nov 30 (upward thresholds in E084) would plausibly mean gas hit $3.50 by end of 2026"
+  ],
+  "tfidf": 0.4,
+  "rank_b_for_a": 5,
+  "rank_a_for_b": 7,
+  "together": false,
+  "titles": [
+   "What will gas hit by end of November?",
+   "Dem sweep & Gas hits $3.50 by end of 2026?"
+  ]
+ },
+ {
+  "a": "E084",
+  "b": "E123",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Nov 16 gas price reading falls inside the end-of-November gas-hit window, so the daily bin and window thresholds share a price path",
+   "opus_all: Nov 16 gas price could force November hit levels",
+   "sonnet: Nov 16 price range vs by-end-of-November gas hit thresholds"
+  ],
+  "tfidf": 0.301,
+  "rank_b_for_a": 23,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "What will gas hit by end of November?",
+   "Gas prices on November 16?"
+  ]
+ },
+ {
+  "a": "E084",
+  "b": "E124",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: weekly gas-hit thresholds (up 3.90, down 3.75 range) nest inside end-of-November gas-hit markets with same or nearby thresholds",
+   "opus_all: gas hitting level in week of Nov 16 implies hitting by end Nov",
+   "sonnet: weekly gas hit threshold implies hit by end of November"
+  ],
+  "tfidf": 0.585,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "What will gas hit by end of November?",
+   "What will gas hit the week of November 16?"
+  ]
+ },
+ {
+  "a": "E085",
+  "b": "E086",
+  "sources": {
+   "haiku": 4,
+   "opus_all": 1,
+   "sonnet": 2
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: shared Dem sweep leg: Dem sweep and gas hits 4.50 implies Dem sweep market",
+   "haiku: Shared 'Dem sweep' outcome in both events; same election outcome, different deadlines",
+   "haiku: shared 'Dem sweep' component: the conjunctive outcomes Dem sweep AND recession (E085) and Dem sweep AND gas $4.50 (E086) both depend on the same sweep event, so the sweep markets are linked"
+  ],
+  "tfidf": 0.579,
+  "rank_b_for_a": 4,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Dem sweep & US recession by end of 2027?",
+   "Dem sweep & Gas hits $4.50 by end of 2026?"
+  ]
+ },
+ {
+  "a": "E085",
+  "b": "E087",
+  "sources": {
+   "haiku": 4,
+   "opus_all": 1,
+   "sonnet": 2
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: shared Dem sweep leg: Dem sweep and gas hits 3.50 implies Dem sweep market",
+   "haiku: Shared 'Dem sweep' outcome in both events; same election outcome, different deadlines",
+   "haiku: shared 'Dem sweep' component in both conjunctive outcome lists; sweep outcome in E085 and E087 are linked"
+  ],
+  "tfidf": 0.582,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Dem sweep & US recession by end of 2027?",
+   "Dem sweep & Gas hits $3.50 by end of 2026?"
+  ]
+ },
+ {
+  "a": "E085",
+  "b": "E160",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: US recession by end of 2026 implies recession by end of 2027 (earlier deadline to later deadline of same outcome)",
+   "opus_all: recession by 2026 excludes 'Dem sweep; No recession'",
+   "sonnet: US recession by end 2026 excludes 'No recession' by end 2027 / implies Recession"
+  ],
+  "tfidf": 0.621,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Dem sweep & US recession by end of 2027?",
+   "US recession by end of 2026?"
+  ]
+ },
+ {
+  "a": "E085",
+  "b": "E196",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: same proposition: Dem sweep AND recession (E085) implies US recession by end of 2027 (E196); E085 'No recession' is the negation",
+   "opus_all: Dem sweep & recession/no recession vs recession by 2027",
+   "sonnet: Dem sweep & recession outcome implies US recession; no-recession outcome excludes it"
+  ],
+  "tfidf": 0.636,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Dem sweep & US recession by end of 2027?",
+   "US recession by end of 2027?"
+  ]
+ },
+ {
+  "a": "E086",
+  "b": "E087",
+  "sources": {
+   "haiku": 5,
+   "opus_all": 1,
+   "sonnet": 2
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Implication: gas hitting $4.50 by end of 2026 would plausibly also mean hitting $3.50 by the same deadline",
+   "haiku: same gas metric by same deadline with shared Dem sweep leg; 4.50 and 3.50 thresholds may be nested",
+   "haiku: Gas hits $4.50 vs gas hits $3.50 (same quantity, different threshold); possible implication or exclusion depending on path"
+  ],
+  "tfidf": 0.943,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Dem sweep & Gas hits $4.50 by end of 2026?",
+   "Dem sweep & Gas hits $3.50 by end of 2026?"
+  ]
+ },
+ {
+  "a": "E089",
+  "b": "E090",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Same company cannot be both largest (E089) and 3rd largest (E090) at end of November 2026: mutual exclusion for each shared company, e.g. Apple, Alphabet, NVIDIA",
+   "haiku: mutual exclusion: a company cannot be both the largest and the 3rd largest company (e.g. Apple largest excludes Apple 3rd)",
+   "haiku: Mutual exclusion: a company cannot be both largest (E089) and 3rd largest (E090) on the same date"
+  ],
+  "tfidf": 0.936,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Largest Company end of November 2026?",
+   "3rd Largest Company end of November 2026?"
+  ]
+ },
+ {
+  "a": "E089",
+  "b": "E091",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Mutual exclusion: a company cannot be both largest (E089) and 2nd largest (E091) on the same date",
+   "opus_all: same company cannot be 1st and 2nd largest (Nov)",
+   "sonnet: same company cannot be largest and 2nd largest"
+  ],
+  "tfidf": 0.941,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Largest Company end of November 2026?",
+   "2nd Largest Company end of November 2026?"
+  ]
+ },
+ {
+  "a": "E090",
+  "b": "E091",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Mutual exclusion: a company cannot be both 3rd largest (E090) and 2nd largest (E091) on the same date",
+   "opus_all: same company cannot be 2nd and 3rd largest (Nov)",
+   "sonnet: same company cannot be 3rd and 2nd largest"
+  ],
+  "tfidf": 0.881,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 3,
+  "together": true,
+  "titles": [
+   "3rd Largest Company end of November 2026?",
+   "2nd Largest Company end of November 2026?"
+  ]
+ },
+ {
+  "a": "E097",
+  "b": "E206",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: implication: 5yr Treasury yield low in November below a threshold implies a low before 2027 below the same threshold (nested window)",
+   "opus_all: 5Y Nov low implies 5Y low before 2027",
+   "sonnet: 5y low in Nov implies low before 2027"
+  ],
+  "tfidf": 0.748,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 5,
+  "together": true,
+  "titles": [
+   "How low will 5-year Treasury yield get in November?",
+   "How low will 5-year Treasury yield get before 2027?"
+  ]
+ },
+ {
+  "a": "E098",
+  "b": "E205",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: implication: 5yr Treasury yield high in November at a threshold implies a high before 2027 at the same threshold (nested window)",
+   "opus_all: 5Y Nov high implies 5Y high before 2027",
+   "sonnet: 5y high in Nov implies high before 2027"
+  ],
+  "tfidf": 0.737,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 6,
+  "together": true,
+  "titles": [
+   "How high will 5-year Treasury yield go in November?",
+   "How high will 5-year Treasury yield go before 2027?"
+  ]
+ },
+ {
+  "a": "E099",
+  "b": "E204",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: implication: 30yr Treasury yield low in November below a threshold implies a low before 2027 below the same threshold (nested window)",
+   "opus_all: 30Y Nov low implies 30Y low before 2027",
+   "sonnet: 30y low in Nov implies low before 2027"
+  ],
+  "tfidf": 0.762,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 4,
+  "together": true,
+  "titles": [
+   "How low will 30-year Treasury yield get in November?",
+   "How low will 30-year Treasury yield get before 2027?"
+  ]
+ },
+ {
+  "a": "E100",
+  "b": "E203",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: implication: 30yr Treasury yield high in November at a threshold implies a high before 2027 at the same threshold (nested window)",
+   "opus_all: 30Y Nov high implies 30Y high before 2027",
+   "sonnet: 30y high in Nov implies high before 2027"
+  ],
+  "tfidf": 0.7,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 5,
+  "together": true,
+  "titles": [
+   "How high will 30-year Treasury yield go in November?",
+   "How high will 30-year Treasury yield go before 2027?"
+  ]
+ },
+ {
+  "a": "E101",
+  "b": "E188",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: implication: 10yr Treasury yield low in November below a threshold implies a low before 2027 below the same threshold (nested window)",
+   "opus_all: 10Y Nov low implies 10Y low before 2027",
+   "sonnet: 10y low in Nov implies low before 2027"
+  ],
+  "tfidf": 0.702,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 6,
+  "together": true,
+  "titles": [
+   "How low will 10-year Treasury yield get in November?",
+   "How low will 10-year Treasury yield get before 2027?"
+  ]
+ },
+ {
+  "a": "E102",
+  "b": "E187",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: implication: 10yr Treasury yield high in November at a threshold implies a high before 2027 at the same threshold (nested window)",
+   "opus_all: 10Y Nov high implies 10Y high before 2027",
+   "sonnet: 10y high in Nov implies high before 2027 (same threshold level)"
+  ],
+  "tfidf": 0.784,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 5,
+  "together": true,
+  "titles": [
+   "How high will 10-year Treasury yield go in November?",
+   "How high will 10-year Treasury yield go before 2027?"
+  ]
+ },
+ {
+  "a": "E106",
+  "b": "E122",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: November unemployment is one month within 2026, so the November rate sets a floor for the 2026 peak used in the high-unemployment thresholds",
+   "opus_all: Nov unemployment >=4.6% bracket vs 2026 high thresholds"
+  ],
+  "tfidf": 0.462,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "November Unemployment Rate",
+   "How high will US unemployment go in 2026?"
+  ]
+ },
+ {
+  "a": "E106",
+  "b": "E157",
+  "sources": {
+   "haiku": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: November unemployment rate outcomes straddle the 5.0% unemployment threshold used in the end-2026 US economic state classification",
+   "sonnet: Nov unemployment rate vs end-2026 unemployment <5.0% state"
+  ],
+  "tfidf": 0.3,
+  "rank_b_for_a": 16,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "November Unemployment Rate",
+   "US economic state at the end of 2026?"
+  ]
+ },
+ {
+  "a": "E108",
+  "b": "E109",
+  "sources": {
+   "haiku": 1,
+   "sonnet": 2
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Core CPI November MoM vs Core CPI November YoY: same series, monthly change feeds the annual rate",
+   "sonnet: Nov core CPI MoM vs YoY; YoY arithmetically linked to MoM and base-month",
+   "sonnet: Core CPI monthly vs annual same month (arithmetic link)"
+  ],
+  "tfidf": 0.696,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 4,
+  "together": true,
+  "titles": [
+   "Core CPI MoM - November 2026",
+   "Core CPI YoY - November 2026"
+  ]
+ },
+ {
+  "a": "E112",
+  "b": "E113",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: China November CPI monthly vs China November CPI annual: same series, monthly change feeds the annual rate"
+  ],
+  "tfidf": 0.399,
+  "rank_b_for_a": 6,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "November Inflation China - Monthly",
+   "November Inflation China - Annual"
+  ]
+ },
+ {
+  "a": "E114",
+  "b": "E141",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Canada November unemployment bracket bears on whether Canada's 2026 rate is the highest since 2016",
+   "opus_all: Nov Canada unemployment level vs highest since 2016",
+   "sonnet: Canada Nov unemployment rate vs highest since 2016 yes/no"
+  ],
+  "tfidf": 0.518,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "November 2026 Unemployment Rate - Canada",
+   "Will Canada have the highest unemployment rate since 2016 this year?"
+  ]
+ },
+ {
+  "a": "E115",
+  "b": "E155",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: UK 2026 recession (two consecutive negative quarters) could depend on Q4 2026 QoQ GDP being negative",
+   "opus_all: Q4 negative growth could complete UK recession; positive limits it",
+   "sonnet: UK Q4 GDP negative vs UK recession in 2026"
+  ],
+  "tfidf": 0.255,
+  "rank_b_for_a": 18,
+  "rank_a_for_b": 16,
+  "together": false,
+  "titles": [
+   "UK GDP growth in Q4 2026 (QoQ)?",
+   "UK Recession in 2026?"
+  ]
+ },
+ {
+  "a": "E116",
+  "b": "E119",
+  "sources": {
+   "haiku": 1,
+   "sonnet": 2
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: US November CPI monthly vs US November CPI annual: same series, monthly change feeds the annual rate",
+   "sonnet: Nov US monthly CPI vs annual CPI; annual rate is arithmetically tied to monthly change and prior data",
+   "sonnet: US CPI monthly vs annual same month (arithmetic link)"
+  ],
+  "tfidf": 0.377,
+  "rank_b_for_a": 9,
+  "rank_a_for_b": 19,
+  "together": false,
+  "titles": [
+   "November Inflation US - Monthly",
+   "November Inflation US - Annual"
+  ]
+ },
+ {
+  "a": "E119",
+  "b": "E157",
+  "sources": {
+   "haiku": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: November annual US inflation outcomes straddle the 3.5% inflation threshold used in the end-2026 US economic state classification",
+   "sonnet: Nov annual inflation vs end-2026 inflation >=3.5% state"
+  ],
+  "tfidf": 0.285,
+  "rank_b_for_a": 56,
+  "rank_a_for_b": 3,
+  "together": false,
+  "titles": [
+   "November Inflation US - Annual",
+   "US economic state at the end of 2026?"
+  ]
+ },
+ {
+  "a": "E119",
+  "b": "E193",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: outcome list vs threshold: Nov annual US CPI level bears on whether 2026 inflation peaks above 4.5% or higher thresholds",
+   "opus_all: Nov annual inflation >=4.4% vs inflation above 4.5% in 2026",
+   "sonnet: Nov annual inflation outcome vs 2026 peak inflation threshold"
+  ],
+  "tfidf": 0.545,
+  "rank_b_for_a": 12,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "November Inflation US - Annual",
+   "How high will inflation get in 2026?"
+  ]
+ },
+ {
+  "a": "E121",
+  "b": "E162",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed decision in the Dec 2026 meeting (a cut) feeds the count of 2026 rate cuts; outcome sequences and cut-count buckets constrain each other",
+   "opus_all: Dec hike/pause constrains 2026 cut count",
+   "sonnet: Dec 2026 Fed decision counts toward 2026 cut total"
+  ],
+  "tfidf": 0.129,
+  "rank_b_for_a": 19,
+  "rank_a_for_b": 118,
+  "together": false,
+  "titles": [
+   "Fed decisions December 2026 to March 2027?",
+   "How many Fed rate cuts in 2026?"
+  ]
+ },
+ {
+  "a": "E121",
+  "b": "E175",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed abolished before 2027 would exclude Fed rate decisions in the E121 meeting outcomes"
+  ],
+  "tfidf": 0.169,
+  "rank_b_for_a": 9,
+  "rank_a_for_b": 19,
+  "together": false,
+  "titles": [
+   "Fed decisions December 2026 to March 2027?",
+   "Fed abolished before 2027?"
+  ]
+ },
+ {
+  "a": "E121",
+  "b": "E184",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Dec 2026 FOMC leg of E121 outcome list must match the single-meeting December decision market (outcome of one forces the other)",
+   "opus_all: first element of sequence is Dec decision",
+   "sonnet: first step (December) of sequence vs December decision"
+  ],
+  "tfidf": 0.117,
+  "rank_b_for_a": 25,
+  "rank_a_for_b": 80,
+  "together": false,
+  "titles": [
+   "Fed decisions December 2026 to March 2027?",
+   "Fed Decision in December?"
+  ]
+ },
+ {
+  "a": "E121",
+  "b": "E185",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Jan 2027 FOMC leg of E121 outcome list must match the single-meeting January decision market",
+   "opus_all: second element is Jan decision",
+   "sonnet: second step (January) of sequence vs January decision"
+  ],
+  "tfidf": 0.11,
+  "rank_b_for_a": 27,
+  "rank_a_for_b": 95,
+  "together": false,
+  "titles": [
+   "Fed decisions December 2026 to March 2027?",
+   "Fed Decision in January?"
+  ]
+ },
+ {
+  "a": "E121",
+  "b": "E199",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed rate level thresholds by 2026-12-31 depend on the December 2026 decision in E121"
+  ],
+  "tfidf": 0.11,
+  "rank_b_for_a": 26,
+  "rank_a_for_b": 171,
+  "together": false,
+  "titles": [
+   "Fed decisions December 2026 to March 2027?",
+   "What will Fed Rate hit before 2027?"
+  ]
+ },
+ {
+  "a": "E121",
+  "b": "E201",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Both cover the same December 2026 Fed decision (third leg of E201 vs first leg of E121)",
+   "opus_all: overlapping Dec decision",
+   "sonnet: overlapping December decision in two sequences"
+  ],
+  "tfidf": 0.768,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Fed decisions December 2026 to March 2027?",
+   "Fed decisions (Sep\u2013Dec)"
+  ]
+ },
+ {
+  "a": "E122",
+  "b": "E157",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Unemployment reaching 5.0% or more is forced by the Slack/Stagflation outcomes (unemployment >=5.0%) of the end-2026 economic state",
+   "opus_all: end-2026 unemployment >=5.0% implies 2026 unemployment hit 5.0%",
+   "sonnet: year-end unemployment >=5.0% state vs peak unemployment thresholds"
+  ],
+  "tfidf": 0.366,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "How high will US unemployment go in 2026?",
+   "US economic state at the end of 2026?"
+  ]
+ },
+ {
+  "a": "E123",
+  "b": "E124",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Gas price on Nov 16 is the first day of the week that E124 covers; a Nov 16 price at or above $3.84 forces 'gas hits $3.84 that week' YES, and a Nov 16 price below $3.80 forces 'gas drops to $3.80' YES.",
+   "haiku: Nov 16 gas price (E123 bracket) sets the starting level for the weekly gas-price threshold hits in E124",
+   "haiku: Nov 16 gas price bin (e.g., 3.8400+ or <3.8000) forces weekly hit thresholds on the same price (e.g., up 3.84 or down 3.80) in the week of Nov 16"
+  ],
+  "tfidf": 0.31,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 15,
+  "together": true,
+  "titles": [
+   "Gas prices on November 16?",
+   "What will gas hit the week of November 16?"
+  ]
+ },
+ {
+  "a": "E134",
+  "b": "E155",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: UK annual GDP growth below 0 (E134 bracket) is a key condition for a UK recession in 2026"
+  ],
+  "tfidf": 0.292,
+  "rank_b_for_a": 22,
+  "rank_a_for_b": 10,
+  "together": false,
+  "titles": [
+   "UK Annual GDP Growth 2026",
+   "UK Recession in 2026?"
+  ]
+ },
+ {
+  "a": "E135",
+  "b": "E140",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Same quantity (Argentina official USD exchange rate, end of 2026) with incompatible or nested brackets: E135 outcomes such as <1250 or 1550-1599.99 force E140 '<1600' YES, while E135 '1600.00+' excludes E140 '<1600'.",
+   "haiku: Same Argentina official USD exchange-rate question for end of 2026 with overlapping but different bracket sets; ranges of one number are mutually exclusive across the two events",
+   "haiku: same Argentina official USD rate at end of 2026 split into incompatible ranges (e.g., 1600+ vs <1600; 1550-1599.99 vs 1600-1699.99)"
+  ],
+  "tfidf": 0.617,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Argentina Official USD Exchange Rate end of 2026?",
+   "Argentina Official USD Exchange Rate end of 2026? (Higher Brackets)"
+  ]
+ },
+ {
+  "a": "E135",
+  "b": "E170",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Argentina dollarization by end 2026 would plausibly change or end the official peso/USD exchange rate outcome"
+  ],
+  "tfidf": 0.064,
+  "rank_b_for_a": 102,
+  "rank_a_for_b": 777,
+  "together": false,
+  "titles": [
+   "Argentina Official USD Exchange Rate end of 2026?",
+   "Will Argentina dollarize by...?"
+  ]
+ },
+ {
+  "a": "E140",
+  "b": "E170",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Argentina dollarization by end 2026 would plausibly change or end the official peso/USD exchange rate (higher brackets) outcome"
+  ],
+  "tfidf": 0.073,
+  "rank_b_for_a": 85,
+  "rank_a_for_b": 609,
+  "together": false,
+  "titles": [
+   "Argentina Official USD Exchange Rate end of 2026? (Higher Brackets)",
+   "Will Argentina dollarize by...?"
+  ]
+ },
+ {
+  "a": "E147",
+  "b": "E148",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Acquiring all of PayPal (E147) implies acquiring any part of PayPal (E148).",
+   "haiku: Stripe acquiring all of PayPal in 2026 (E147) implies acquiring any part of PayPal (E148)",
+   "haiku: Stripe acquiring all of PayPal in 2026 implies acquiring any part of PayPal"
+  ],
+  "tfidf": 0.913,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Will Stripe acquire Paypal in 2026?",
+   "Will Stripe acquire any part of Paypal in 2026?"
+  ]
+ },
+ {
+  "a": "E154",
+  "b": "E171",
+  "sources": {
+   "haiku": 6,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: JPMorgan Chase failing by end of 2026 excludes JPM reaching a $1T market cap by Dec 31",
+   "haiku: A JPMorgan bank failure by end-2026 would exclude JPM closing at a $1T+ market cap afterwards, though the cap could be reached before any failure",
+   "haiku: JPMorgan failing (bank failure list) would exclude JPM reaching $1T market cap by year end"
+  ],
+  "tfidf": 0.079,
+  "rank_b_for_a": 10,
+  "rank_a_for_b": 110,
+  "together": false,
+  "titles": [
+   "Which banks will fail by end of 2026?",
+   "JPMorgan (JPM) closes at $1T+ market cap by\u2026?"
+  ]
+ },
+ {
+  "a": "E154",
+  "b": "E191",
+  "sources": {
+   "haiku": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: bank failure vs bailout: a failed major US bank (e.g. Bank of America, Wells Fargo, JPMorgan) is a precondition for or excludes a bailout of that bank",
+   "sonnet: bank failure vs bank bailout"
+  ],
+  "tfidf": 0.084,
+  "rank_b_for_a": 9,
+  "rank_a_for_b": 64,
+  "together": false,
+  "titles": [
+   "Which banks will fail by end of 2026?",
+   "Major U.S. bank bailout before 2027?"
+  ]
+ },
+ {
+  "a": "E157",
+  "b": "E160",
+  "sources": {
+   "haiku": 4
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: The end-2026 US economic state (Soft Landing vs Slack or Stagflation) partly constrains whether a US recession occurs by end-2026",
+   "haiku: 'Soft Landing' outcome excludes a US recession by end of 2026",
+   "haiku: US recession by end 2026 is plausibly forced by or excludes the Slack/Stagflation vs Soft Landing/Overheating economic states"
+  ],
+  "tfidf": 0.19,
+  "rank_b_for_a": 16,
+  "rank_a_for_b": 9,
+  "together": false,
+  "titles": [
+   "US economic state at the end of 2026?",
+   "US recession by end of 2026?"
+  ]
+ },
+ {
+  "a": "E157",
+  "b": "E193",
+  "sources": {
+   "haiku": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: inflation threshold vs outcome list: inflation above 3.5% (E193 thresholds of 4.5%+) constrains which E157 inflation-based state can resolve YES",
+   "sonnet: inflation >=3.5% state vs inflation peak thresholds"
+  ],
+  "tfidf": 0.239,
+  "rank_b_for_a": 7,
+  "rank_a_for_b": 25,
+  "together": false,
+  "titles": [
+   "US economic state at the end of 2026?",
+   "How high will inflation get in 2026?"
+  ]
+ },
+ {
+  "a": "E160",
+  "b": "E192",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: recession vs negative GDP growth in 2026: negative annual GDP is closely tied to recession definition",
+   "opus_all: negative annual GDP vs recession definition",
+   "sonnet: recession vs negative annual GDP"
+  ],
+  "tfidf": 0.0,
+  "rank_b_for_a": null,
+  "rank_a_for_b": null,
+  "together": false,
+  "titles": [
+   "US recession by end of 2026?",
+   "Negative GDP growth in 2026?"
+  ]
+ },
+ {
+  "a": "E160",
+  "b": "E196",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: implication: US recession by end 2026 forces US recession by end 2027 (same event, later deadline)",
+   "opus_all: recession by 2026 implies recession by 2027",
+   "sonnet: recession by 2026 implies recession by 2027"
+  ],
+  "tfidf": 0.968,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "US recession by end of 2026?",
+   "US recession by end of 2027?"
+  ]
+ },
+ {
+  "a": "E162",
+  "b": "E175",
+  "sources": {
+   "haiku": 5
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Abolishing the Fed before 2027 would cap or preclude the count of 2026 Fed rate cuts",
+   "haiku: Fed abolished before 2027 would preclude any counted Fed rate cuts in 2026",
+   "haiku: Fed abolished before 2027 would plausibly preclude Fed rate cuts in 2026 (count outcomes)"
+  ],
+  "tfidf": 0.203,
+  "rank_b_for_a": 32,
+  "rank_a_for_b": 17,
+  "together": false,
+  "titles": [
+   "How many Fed rate cuts in 2026?",
+   "Fed abolished before 2027?"
+  ]
+ },
+ {
+  "a": "E162",
+  "b": "E184",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: count vs yes/no: a 25 bps cut at the December 2026 meeting is one of the 2026 cuts counted in E162; a zero-cut count excludes it",
+   "opus_all: Dec cut counts toward 2026 cuts; 0 cuts excludes Dec cut",
+   "sonnet: 2026 cut count vs December cut/no cut"
+  ],
+  "tfidf": 0.278,
+  "rank_b_for_a": 6,
+  "rank_a_for_b": 52,
+  "together": false,
+  "titles": [
+   "How many Fed rate cuts in 2026?",
+   "Fed Decision in December?"
+  ]
+ },
+ {
+  "a": "E162",
+  "b": "E189",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: count vs yes/no: an emergency Fed cut before 2027 is a 2026 cut, so it forces the cut count to be at least 1 (excludes the 0 bps outcome)",
+   "opus_all: emergency cut implies at least 1 cut",
+   "sonnet: emergency cut implies at least one cut"
+  ],
+  "tfidf": 0.356,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 4,
+  "together": true,
+  "titles": [
+   "How many Fed rate cuts in 2026?",
+   "Fed emergency rate cut before 2027?"
+  ]
+ },
+ {
+  "a": "E162",
+  "b": "E199",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: count vs threshold of same quantity: number of 2026 cuts and the Fed rate level reached by year end are linked (more cuts means lower rate)",
+   "opus_all: cut count determines Fed rate level reached",
+   "sonnet: cut count vs rate levels hit"
+  ],
+  "tfidf": 0.264,
+  "rank_b_for_a": 8,
+  "rank_a_for_b": 7,
+  "together": false,
+  "titles": [
+   "How many Fed rate cuts in 2026?",
+   "What will Fed Rate hit before 2027?"
+  ]
+ },
+ {
+  "a": "E162",
+  "b": "E201",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: count vs outcome list: Hike/Pause outcomes in Sep-Dec limit how many cuts can occur in 2026",
+   "opus_all: Sep-Dec hike/pause constrains 2026 cut count"
+  ],
+  "tfidf": 0.102,
+  "rank_b_for_a": 222,
+  "rank_a_for_b": 27,
+  "together": false,
+  "titles": [
+   "How many Fed rate cuts in 2026?",
+   "Fed decisions (Sep\u2013Dec)"
+  ]
+ },
+ {
+  "a": "E175",
+  "b": "E181",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: implication: Fed abolished before 2027 forces Warsh out as Fed Chair by Dec 31 2026",
+   "opus_all: Fed abolished implies Warsh out as Fed Chair"
+  ],
+  "tfidf": 0.302,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 4,
+  "together": true,
+  "titles": [
+   "Fed abolished before 2027?",
+   "Warsh out as Fed Chair by\u2026?"
+  ]
+ },
+ {
+  "a": "E175",
+  "b": "E184",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed abolished before 2027 excludes Fed decisions taking place after abolition (December 2026 meeting)"
+  ],
+  "tfidf": 0.22,
+  "rank_b_for_a": 14,
+  "rank_a_for_b": 56,
+  "together": false,
+  "titles": [
+   "Fed abolished before 2027?",
+   "Fed Decision in December?"
+  ]
+ },
+ {
+  "a": "E175",
+  "b": "E185",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed abolished before 2027 excludes the January 2027 Fed decision"
+  ],
+  "tfidf": 0.241,
+  "rank_b_for_a": 9,
+  "rank_a_for_b": 55,
+  "together": false,
+  "titles": [
+   "Fed abolished before 2027?",
+   "Fed Decision in January?"
+  ]
+ },
+ {
+  "a": "E175",
+  "b": "E189",
+  "sources": {
+   "haiku": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed abolished before 2027 excludes an emergency Fed rate cut before 2027"
+  ],
+  "tfidf": 0.314,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 6,
+  "together": true,
+  "titles": [
+   "Fed abolished before 2027?",
+   "Fed emergency rate cut before 2027?"
+  ]
+ },
+ {
+  "a": "E176",
+  "b": "E198",
+  "sources": {
+   "haiku": 1,
+   "opus_all": 1,
+   "sonnet": 1
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: equivalence-like: Trump cutting long-term capital gains tax before 2027 is essentially the same as federal capital gains taxes cut by 2026",
+   "opus_all: capital gains tax cut before 2027 - near equivalent",
+   "sonnet: same capital gains cut question"
+  ],
+  "tfidf": 0.531,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 1,
+  "together": true,
+  "titles": [
+   "Will Trump cut long term capital gains tax before 2027?",
+   "Federal capital gains taxes be cut by 2026?"
+  ]
+ },
+ {
+  "a": "E179",
+  "b": "E180",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 2
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: A US debt default by 2027 would very likely trigger another US debt downgrade before 2027",
+   "haiku: A US debt default by 2027 would almost always bring a rating downgrade, so the default outcome implies another downgrade before 2027",
+   "haiku: US default on debt would likely force another US debt downgrade before 2027"
+  ],
+  "tfidf": 0.512,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "US defaults on debt by 2027?",
+   "Another US debt downgrade before 2027?"
+  ]
+ },
+ {
+  "a": "E181",
+  "b": "E182",
+  "sources": {
+   "haiku": 7,
+   "sonnet": 3
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Trump trying to fire Warsh in 2026 (E182) is a route to Warsh being out as Fed chair by Dec 31, 2026 or June 30, 2027 (E181)",
+   "haiku: implication (weak): a successful firing attempt in 2026 would take Warsh out as Fed Chair by Dec 31 2026 or June 30 2027",
+   "haiku: Warsh removed from Fed Chair by Dec 31, 2026 (E181) is plausibly linked to Trump attempting to fire Warsh in 2026 (E182); attempt is a precondition-like event for removal"
+  ],
+  "tfidf": 0.327,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Warsh out as Fed Chair by\u2026?",
+   "Trump tries to fire Warsh in 2026?"
+  ]
+ },
+ {
+  "a": "E184",
+  "b": "E189",
+  "sources": {
+   "haiku": 1,
+   "sonnet": 5
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Emergency cut before 2027 would be a rate decrease that overlaps a December 50+ bps decrease outcome",
+   "sonnet: emergency cut vs December decision outcomes",
+   "sonnet: emergency cut vs December decision outcomes"
+  ],
+  "tfidf": 0.185,
+  "rank_b_for_a": 62,
+  "rank_a_for_b": 29,
+  "together": false,
+  "titles": [
+   "Fed Decision in December?",
+   "Fed emergency rate cut before 2027?"
+  ]
+ },
+ {
+  "a": "E184",
+  "b": "E199",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 6
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed rate level hit before 2027 (E199) depends on the December 2026 hike or cut in E184",
+   "haiku: threshold on Fed funds rate level before 2027 vs the December 2026 Fed move; a 25/50+ bps move in December can determine whether a rate threshold is reached",
+   "haiku: Fed decision outcomes in December (E184) and the Fed rate level thresholds before 2027 (E199) are the same quantity: a hike or cut at the December meeting moves the rate toward or past a threshold"
+  ],
+  "tfidf": 0.173,
+  "rank_b_for_a": 63,
+  "rank_a_for_b": 63,
+  "together": false,
+  "titles": [
+   "Fed Decision in December?",
+   "What will Fed Rate hit before 2027?"
+  ]
+ },
+ {
+  "a": "E184",
+  "b": "E201",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: December 2026 decision (E184) and the December meeting in the Sep-Dec outcome list (E201): the December hike or pause is fixed by E201's outcome",
+   "haiku: outcome list vs December Fed decision: 'Hike-Pause-Hike' and 'Hike-Pause-Pause' fix the December meeting outcome (hike vs no change)",
+   "haiku: the December 2026 Fed decision (E184 outcome list) is the third meeting in the Sep-Dec pattern in E201 (Hike-Pause-Pause / Hike-Pause-Hike); outcome of the December meeting constrains the pattern"
+  ],
+  "tfidf": 0.111,
+  "rank_b_for_a": 85,
+  "rank_a_for_b": 19,
+  "together": false,
+  "titles": [
+   "Fed Decision in December?",
+   "Fed decisions (Sep\u2013Dec)"
+  ]
+ },
+ {
+  "a": "E185",
+  "b": "E199",
+  "sources": {
+   "haiku": 2,
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Fed January 2027 decision (E185) and the Fed rate level thresholds before 2027 (E199) are the same quantity; a January move would push the rate to a threshold",
+   "haiku: January Fed decision (cut or hike) bears on whether the Fed rate reaches a given threshold in E199",
+   "sonnet: Fed decision vs rate hit before 2027 (Jan decision ends after)"
+  ],
+  "tfidf": 0.185,
+  "rank_b_for_a": 60,
+  "rank_a_for_b": 44,
+  "together": false,
+  "titles": [
+   "Fed Decision in January?",
+   "What will Fed Rate hit before 2027?"
+  ]
+ },
+ {
+  "a": "E186",
+  "b": "E194",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Largest and 2nd largest company at end of Dec 2026: the same company cannot be both, so the outcomes exclude each other (e.g. NVIDIA, Apple, Alphabet, Microsoft, Amazon, Tesla, SpaceX, Saudi Aramco)",
+   "haiku: mutual exclusion: a company cannot be both the largest and the 2nd largest at end of December 2026",
+   "haiku: same date (Dec 31, 2026 ranking): a company cannot be both largest (E186) and 2nd largest (E194); same-company outcomes exclude each other"
+  ],
+  "tfidf": 0.911,
+  "rank_b_for_a": 1,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Largest Company end of December 2026?",
+   "2nd Largest Company end of December 2026?"
+  ]
+ },
+ {
+  "a": "E186",
+  "b": "E195",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Largest and 3rd largest company at end of Dec 2026: the same company cannot be both, so the outcomes exclude each other",
+   "haiku: mutual exclusion: a company cannot be both the largest and the 3rd largest at end of December 2026",
+   "haiku: same date ranking: a company cannot be both largest (E186) and 3rd largest (E195)"
+  ],
+  "tfidf": 0.906,
+  "rank_b_for_a": 2,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "Largest Company end of December 2026?",
+   "3rd Largest Company end of December 2026?"
+  ]
+ },
+ {
+  "a": "E189",
+  "b": "E199",
+  "sources": {
+   "haiku": 6,
+   "opus_all": 1,
+   "sonnet": 6
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: An emergency Fed cut before 2027 (E189) would lower the Fed rate and could make a down-level threshold in E199 hit",
+   "haiku: Fed emergency cut before 2027 vs rate-level thresholds before 2027 (e.g. a down-threshold such as the rate reaching 0%)",
+   "haiku: fed funds rate path: an emergency cut before 2027 would lower the rate and affects hitting the downward thresholds before 2027"
+  ],
+  "tfidf": 0.237,
+  "rank_b_for_a": 13,
+  "rank_a_for_b": 17,
+  "together": false,
+  "titles": [
+   "Fed emergency rate cut before 2027?",
+   "What will Fed Rate hit before 2027?"
+  ]
+ },
+ {
+  "a": "E189",
+  "b": "E201",
+  "sources": {
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "sonnet: emergency cut vs Sep-Dec decision path"
+  ],
+  "tfidf": 0.136,
+  "rank_b_for_a": 41,
+  "rank_a_for_b": 12,
+  "together": false,
+  "titles": [
+   "Fed emergency rate cut before 2027?",
+   "Fed decisions (Sep\u2013Dec)"
+  ]
+ },
+ {
+  "a": "E190",
+  "b": "E192",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: Negative 2026 GDP growth (E192) falls within the below 0.5% bucket of the 2026 GDP outcome list (E190)",
+   "haiku: implication: negative 2026 GDP growth forces the '<0.5%' outcome of the 2026 GDP growth list (assuming the same country and measure)",
+   "haiku: negative 2026 GDP growth (E192 YES) forces the '<0.5%' outcome in E190 and excludes '>2.5%', '2.0-2.5%', '1.5-2.0%' and the other ranges above zero"
+  ],
+  "tfidf": 0.555,
+  "rank_b_for_a": 10,
+  "rank_a_for_b": 2,
+  "together": true,
+  "titles": [
+   "GDP growth in 2026",
+   "Negative GDP growth in 2026?"
+  ]
+ },
+ {
+  "a": "E190",
+  "b": "E196",
+  "sources": {
+   "sonnet": 1
+  },
+  "strength": "possible",
+  "relations": [
+   "sonnet: 2026 GDP range vs recession by end 2027"
+  ],
+  "tfidf": 0.145,
+  "rank_b_for_a": 113,
+  "rank_a_for_b": 62,
+  "together": false,
+  "titles": [
+   "GDP growth in 2026",
+   "US recession by end of 2027?"
+  ]
+ },
+ {
+  "a": "E192",
+  "b": "E196",
+  "sources": {
+   "haiku": 5,
+   "sonnet": 3
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: Negative 2026 GDP growth (E192) makes a US recession by end of 2027 (E196) more likely, though not forced",
+   "haiku: negative 2026 GDP growth (E192) is plausibly linked to a US recession by end of 2027 (E196), though not strictly forced",
+   "haiku: implication: negative 2026 annual GDP growth may imply a US recession in the window ending 2027"
+  ],
+  "tfidf": 0.0,
+  "rank_b_for_a": null,
+  "rank_a_for_b": null,
+  "together": false,
+  "titles": [
+   "Negative GDP growth in 2026?",
+   "US recession by end of 2027?"
+  ]
+ },
+ {
+  "a": "E194",
+  "b": "E195",
+  "sources": {
+   "haiku": 7,
+   "opus_all": 1,
+   "sonnet": 7
+  },
+  "strength": "likely",
+  "relations": [
+   "haiku: 2nd and 3rd largest company at end of Dec 2026: the same company cannot be both, so the outcomes exclude each other",
+   "haiku: mutual exclusion: a company cannot be both the 2nd and the 3rd largest at end of December 2026",
+   "haiku: same date ranking: a company cannot be both 2nd largest (E194) and 3rd largest (E195)"
+  ],
+  "tfidf": 0.876,
+  "rank_b_for_a": 3,
+  "rank_a_for_b": 3,
+  "together": true,
+  "titles": [
+   "2nd Largest Company end of December 2026?",
+   "3rd Largest Company end of December 2026?"
+  ]
+ },
+ {
+  "a": "E199",
+  "b": "E201",
+  "sources": {
+   "haiku": 6,
+   "sonnet": 3
+  },
+  "strength": "possible",
+  "relations": [
+   "haiku: threshold on Fed funds rate level before 2027 vs Sep-Dec hike/pause path; hikes raise the rate toward the upper thresholds",
+   "haiku: Fed rate level thresholds (E199) and Fed Sep-Dec decision pattern (E201) measure the same quantity; Hike-Pause-Hike implies rate increases toward upper thresholds",
+   "haiku: fed funds rate path: Sep-Dec decision pattern determines the rate level that E199 thresholds are about before 2027"
+  ],
+  "tfidf": 0.105,
+  "rank_b_for_a": 190,
+  "rank_a_for_b": 25,
+  "together": false,
+  "titles": [
+   "What will Fed Rate hit before 2027?",
+   "Fed decisions (Sep\u2013Dec)"
+  ]
+ }
+]

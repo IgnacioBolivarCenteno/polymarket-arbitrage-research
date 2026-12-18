@@ -1,0 +1,82 @@
+[
+  {
+    "market": "0xb45a1165d1b87aefbd7f2339c1abb9af38840bbb7585ade160d6e5b1f7d2c6cc",
+    "asset_id": "71258419716015425513846541096396939940713440565360009700272145144753311549736",
+    "timestamp": "1757908892351",
+    "hash": "9f6c2fa1b0e7a8d0c47a3c3c2e5e6f2a1b9d8e7f",
+    "bids": [
+      {
+        "price": ".30",
+        "size": "50"
+      },
+      {
+        "price": "0.31",
+        "size": "0"
+      },
+      {
+        "price": "0.312",
+        "size": "120"
+      },
+      {
+        "price": "0.313",
+        "size": "15.5"
+      },
+      {
+        "price": "0.313",
+        "size": "4.5"
+      }
+    ],
+    "asks": [
+      {
+        "price": "0.99",
+        "size": "1000"
+      },
+      {
+        "price": "0.40",
+        "size": "200"
+      },
+      {
+        "price": "0.318",
+        "size": "75"
+      },
+      {
+        "price": "0.317",
+        "size": "0.000"
+      },
+      {
+        "price": ".316",
+        "size": "10"
+      }
+    ],
+    "min_order_size": "5",
+    "tick_size": "0.001",
+    "neg_risk": true,
+    "last_trade_price": "0.315"
+  },
+  {
+    "market": "0xb45a1165d1b87aefbd7f2339c1abb9af38840bbb7585ade160d6e5b1f7d2c6cc",
+    "asset_id": "78839255003330474409047081743389028254617927917060746270026368206275948739462",
+    "timestamp": "1757908892351",
+    "hash": "1111aaaa",
+    "bids": [
+      {
+        "price": "0.684",
+        "size": "10"
+      }
+    ],
+    "asks": [
+      {
+        "price": "0.688",
+        "size": "120"
+      },
+      {
+        "price": "0.687",
+        "size": "20"
+      }
+    ],
+    "min_order_size": "5",
+    "tick_size": "0.001",
+    "neg_risk": true,
+    "last_trade_price": "0.685"
+  }
+]

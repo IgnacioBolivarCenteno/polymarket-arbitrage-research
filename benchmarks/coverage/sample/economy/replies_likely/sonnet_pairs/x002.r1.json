@@ -1,0 +1,72 @@
+{
+ "format": "apab-discovery-reply",
+ "version": 1,
+ "group": "x002",
+ "config": "sonnet_pairs",
+ "repeat": 1,
+ "model": "claude-sonnet-5-5",
+ "agent_model": "claude-sonnet-5-5",
+ "source": "wzki8a54n.output",
+ "reply": {
+  "relationships": [
+   {
+    "title": "Shown Oct-Dec-Jan FOMC combinations are mutually exclusive",
+    "markets": [
+     {
+      "ref": "M2",
+      "alias": "PHP"
+     },
+     {
+      "ref": "M3",
+      "alias": "PPP"
+     },
+     {
+      "ref": "M4",
+      "alias": "OTHER"
+     },
+     {
+      "ref": "M5",
+      "alias": "PHH"
+     },
+     {
+      "ref": "M6",
+      "alias": "PPH"
+     }
+    ],
+    "constraints": [
+     "at_most_one(PHP, PPP, OTHER, PHH, PPH)"
+    ],
+    "reasoning": "",
+    "edge_cases": [],
+    "risks": [],
+    "confidence": "high"
+   },
+   {
+    "title": "Dec-hike combinations imply the Another Fed rate hike market",
+    "markets": [
+     {
+      "ref": "M2",
+      "alias": "PHP"
+     },
+     {
+      "ref": "M5",
+      "alias": "PHH"
+     },
+     {
+      "ref": "M1",
+      "alias": "HIKE_WINDOW"
+     }
+    ],
+    "constraints": [
+     "PHP -> HIKE_WINDOW",
+     "PHH -> HIKE_WINDOW"
+    ],
+    "reasoning": "",
+    "edge_cases": [],
+    "risks": [],
+    "confidence": "high"
+   }
+  ],
+  "notes": ""
+ }
+}

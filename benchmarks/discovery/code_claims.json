@@ -1,0 +1,1255 @@
+{
+ "format": "apab-discovery-code-claims",
+ "version": 1,
+ "notes": "The code layer's relationships per group (code ladders, price links, number links), computed on the gold files with the markets' rules; refs are the group's M1..Mn.",
+ "gold_sets": {
+  "gold_v1": {
+   "as_of": "2026-11-08T16:30:15Z",
+   "groups": {
+    "g01": [
+     {
+      "title": "Ladder: GenLayer FDV above ⟨N⟩ one day after launch?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_100M"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_200M"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_300M"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_500M"
+       }
+      ],
+      "constraints": [
+       "M_200M -> M_100M",
+       "M_300M -> M_200M",
+       "M_500M -> M_300M"
+      ]
+     }
+    ],
+    "g02": [],
+    "g03": [
+     {
+      "title": "Ladder: Tuyo FDV above ⟨N⟩ one day after launch?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_20M"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_50M"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_80M"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_100M"
+       },
+       {
+        "ref": "M5",
+        "alias": "M_150M"
+       },
+       {
+        "ref": "M6",
+        "alias": "M_300M"
+       },
+       {
+        "ref": "M7",
+        "alias": "M_500M"
+       },
+       {
+        "ref": "M8",
+        "alias": "M_700M"
+       },
+       {
+        "ref": "M9",
+        "alias": "M_800M"
+       },
+       {
+        "ref": "M10",
+        "alias": "M_1B"
+       },
+       {
+        "ref": "M11",
+        "alias": "M_1_5B"
+       }
+      ],
+      "constraints": [
+       "M_50M -> M_20M",
+       "M_80M -> M_50M",
+       "M_100M -> M_80M",
+       "M_150M -> M_100M",
+       "M_300M -> M_150M",
+       "M_500M -> M_300M",
+       "M_700M -> M_500M",
+       "M_800M -> M_700M",
+       "M_1B -> M_800M",
+       "M_1_5B -> M_1B"
+      ]
+     }
+    ],
+    "g04": [],
+    "g05": [
+     {
+      "title": "Ladder: Will two SpaceX Starships dock together by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> DECEMBER_31_2027"
+      ]
+     }
+    ],
+    "g06": [
+     {
+      "title": "Ladder: MagicBlock FDV above ⟨N⟩ one day after launch?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_10M"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_20M"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_40M"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_60M"
+       },
+       {
+        "ref": "M5",
+        "alias": "M_100M"
+       },
+       {
+        "ref": "M6",
+        "alias": "M_200M"
+       },
+       {
+        "ref": "M7",
+        "alias": "M_300M"
+       }
+      ],
+      "constraints": [
+       "M_20M -> M_10M",
+       "M_40M -> M_20M",
+       "M_60M -> M_40M",
+       "M_100M -> M_60M",
+       "M_200M -> M_100M",
+       "M_300M -> M_200M"
+      ]
+     }
+    ],
+    "g07": [
+     {
+      "title": "Ladder: Will Jameson Williams have ⟨N⟩+ receiving touchdowns in the ⟨N⟩-⟨N⟩ NFL regular season?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_5_5_RECEIVING_TDS"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_7_5_RECEIVING_TDS"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_9_5_RECEIVING_TDS"
+       }
+      ],
+      "constraints": [
+       "M_7_5_RECEIVING_TDS -> M_5_5_RECEIVING_TDS",
+       "M_9_5_RECEIVING_TDS -> M_7_5_RECEIVING_TDS"
+      ]
+     }
+    ],
+    "g08": [
+     {
+      "title": "Ladder: Will the ⟨N⟩-year Treasury yield hit ⟨N⟩ before ⟨N⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_5_70"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_5_80"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_6_00"
+       }
+      ],
+      "constraints": [
+       "M_5_80 -> M_5_70",
+       "M_6_00 -> M_5_80"
+      ]
+     }
+    ],
+    "g09": [],
+    "g10": [],
+    "g11": [
+     {
+      "title": "Ladder: Next Muse Spark (⟨N⟩+) released by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "NOVEMBER_30"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31"
+       }
+      ],
+      "constraints": [
+       "NOVEMBER_30 -> DECEMBER_31"
+      ]
+     }
+    ],
+    "g12": [
+     {
+      "title": "Ladder: Surf FDV above ⟨N⟩ one day after launch?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_50M"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_100M"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_200M"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_300M"
+       },
+       {
+        "ref": "M5",
+        "alias": "M_500M"
+       }
+      ],
+      "constraints": [
+       "M_100M -> M_50M",
+       "M_200M -> M_100M",
+       "M_300M -> M_200M",
+       "M_500M -> M_300M"
+      ]
+     }
+    ],
+    "g13": [
+     {
+      "title": "Ladder: Will AlloX launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "NOVEMBER_30_2026"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M3",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "NOVEMBER_30_2026 -> DECEMBER_31_2026",
+       "DECEMBER_31_2026 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will Saturn launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M7",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M8",
+        "alias": "JUNE_30_2027"
+       },
+       {
+        "ref": "M9",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> JUNE_30_2027",
+       "JUNE_30_2027 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will T-REX launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M10",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M11",
+        "alias": "JUNE_30_2027"
+       },
+       {
+        "ref": "M12",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> JUNE_30_2027",
+       "JUNE_30_2027 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will Base launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M5",
+        "alias": "JUNE_30_2027"
+       },
+       {
+        "ref": "M6",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "JUNE_30_2027 -> DECEMBER_31_2027"
+      ]
+     }
+    ],
+    "g14": [],
+    "g15": [
+     {
+      "title": "Ladder: Ukraine lowers conscription age by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "DECEMBER_31"
+       },
+       {
+        "ref": "M2",
+        "alias": "MARCH_31"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31 -> MARCH_31"
+      ]
+     }
+    ],
+    "g16": [],
+    "g17": [],
+    "g18": [],
+    "g19": [],
+    "g20": [],
+    "g21": [
+     {
+      "title": "Ladder: UBS announces move out of Switzerland by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M3",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M4",
+        "alias": "JUNE_30_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> JUNE_30_2027"
+      ]
+     }
+    ],
+    "g22": [],
+    "g23": [],
+    "g24": [],
+    "g25": [],
+    "g26": [],
+    "g27": [],
+    "g28": [],
+    "g29": [],
+    "g30": [
+     {
+      "title": "Ladder: Will Reya launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> DECEMBER_31_2027"
+      ]
+     }
+    ]
+   }
+  },
+  "gold_v2": {
+   "as_of": "2026-11-09T03:17:26.294909+00:00",
+   "groups": {
+    "s001": [
+     {
+      "title": "Ladder: White House press briefing room decommissioned by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "NOVEMBER_30"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31"
+       },
+       {
+        "ref": "M3",
+        "alias": "MARCH_31"
+       }
+      ],
+      "constraints": [
+       "NOVEMBER_30 -> DECEMBER_31",
+       "DECEMBER_31 -> MARCH_31"
+      ]
+     }
+    ],
+    "s002": [
+     {
+      "title": "Ladder: Will Jahmyr Gibbs have ⟨N⟩+ rushing yards in the ⟨N⟩-⟨N⟩ NFL regular season?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_799_5_RUSHING_YARDS"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_999_5_RUSHING_YARDS"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_1_199_5_RUSHING_YARDS"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_1_399_5_RUSHING_YARDS"
+       },
+       {
+        "ref": "M5",
+        "alias": "M_1_599_5_RUSHING_YARDS"
+       }
+      ],
+      "constraints": [
+       "M_999_5_RUSHING_YARDS -> M_799_5_RUSHING_YARDS",
+       "M_1_199_5_RUSHING_YARDS -> M_999_5_RUSHING_YARDS",
+       "M_1_399_5_RUSHING_YARDS -> M_1_199_5_RUSHING_YARDS",
+       "M_1_599_5_RUSHING_YARDS -> M_1_399_5_RUSHING_YARDS"
+      ]
+     }
+    ],
+    "s003": [
+     {
+      "title": "Ladder: Will Baylor have more than ⟨N⟩ wins during the ⟨N⟩ CFB season?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_6_5_WINS"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_7_5_WINS"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_8_5_WINS"
+       }
+      ],
+      "constraints": [
+       "M_7_5_WINS -> M_6_5_WINS",
+       "M_8_5_WINS -> M_7_5_WINS"
+      ]
+     }
+    ],
+    "s004": [
+     {
+      "title": "Ladder: Will the price of Ethereum be above ⟨N⟩ on ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_1_700"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_1_800"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_1_900"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_2_000"
+       },
+       {
+        "ref": "M5",
+        "alias": "M_2_100"
+       },
+       {
+        "ref": "M6",
+        "alias": "M_2_200"
+       },
+       {
+        "ref": "M7",
+        "alias": "M_2_300"
+       },
+       {
+        "ref": "M8",
+        "alias": "M_2_400"
+       },
+       {
+        "ref": "M9",
+        "alias": "M_2_500"
+       },
+       {
+        "ref": "M10",
+        "alias": "M_2_600"
+       },
+       {
+        "ref": "M11",
+        "alias": "M_2_700"
+       }
+      ],
+      "constraints": [
+       "M_1_800 -> M_1_700",
+       "M_1_900 -> M_1_800",
+       "M_2_000 -> M_1_900",
+       "M_2_100 -> M_2_000",
+       "M_2_200 -> M_2_100",
+       "M_2_300 -> M_2_200",
+       "M_2_400 -> M_2_300",
+       "M_2_500 -> M_2_400",
+       "M_2_600 -> M_2_500",
+       "M_2_700 -> M_2_600"
+      ]
+     }
+    ],
+    "s005": [
+     {
+      "title": "Ladder: Next Astra Model (⟨N⟩+) released by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "NOVEMBER_9"
+       },
+       {
+        "ref": "M2",
+        "alias": "NOVEMBER_11"
+       },
+       {
+        "ref": "M3",
+        "alias": "NOVEMBER_12"
+       },
+       {
+        "ref": "M4",
+        "alias": "NOVEMBER_13"
+       },
+       {
+        "ref": "M5",
+        "alias": "NOVEMBER_15"
+       },
+       {
+        "ref": "M6",
+        "alias": "NOVEMBER_30"
+       },
+       {
+        "ref": "M7",
+        "alias": "DECEMBER_15"
+       },
+       {
+        "ref": "M8",
+        "alias": "DECEMBER_31"
+       }
+      ],
+      "constraints": [
+       "NOVEMBER_9 -> NOVEMBER_11",
+       "NOVEMBER_11 -> NOVEMBER_12",
+       "NOVEMBER_12 -> NOVEMBER_13",
+       "NOVEMBER_13 -> NOVEMBER_15",
+       "NOVEMBER_15 -> NOVEMBER_30",
+       "NOVEMBER_30 -> DECEMBER_15",
+       "DECEMBER_15 -> DECEMBER_31"
+      ]
+     }
+    ],
+    "s006": [
+     {
+      "title": "Ladder: Will the next UK election be called by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M2",
+        "alias": "JUNE_30_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> JUNE_30_2027"
+      ]
+     }
+    ],
+    "s007": [
+     {
+      "title": "Ladder: Will Opendoor (OPEN) finish week of ⟨D⟩ above ⟨N⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_0_50"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_1_50"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_2_00"
+       },
+       {
+        "ref": "M5",
+        "alias": "M_2_50"
+       },
+       {
+        "ref": "M6",
+        "alias": "M_3_00"
+       },
+       {
+        "ref": "M7",
+        "alias": "M_3_50"
+       },
+       {
+        "ref": "M8",
+        "alias": "M_4_00"
+       },
+       {
+        "ref": "M9",
+        "alias": "M_4_50"
+       }
+      ],
+      "constraints": [
+       "M_1_50 -> M_0_50",
+       "M_2_00 -> M_1_50",
+       "M_2_50 -> M_2_00",
+       "M_3_00 -> M_2_50",
+       "M_3_50 -> M_3_00",
+       "M_4_00 -> M_3_50",
+       "M_4_50 -> M_4_00"
+      ]
+     }
+    ],
+    "s008": [
+     {
+      "title": "Ladder: Will Zcash dip to ⟨N⟩ by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M2",
+        "alias": "M_50"
+       },
+       {
+        "ref": "M1",
+        "alias": "M_100"
+       }
+      ],
+      "constraints": [
+       "M_50 -> M_100"
+      ]
+     }
+    ],
+    "s009": [],
+    "s010": [
+     {
+      "title": "Ladder: Will the ⟨N⟩-year Treasury yield hit ⟨N⟩ before ⟨N⟩?",
+      "markets": [
+       {
+        "ref": "M5",
+        "alias": "M_4_90"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_5_05"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_5_15"
+       }
+      ],
+      "constraints": [
+       "M_5_05 -> M_4_90",
+       "M_5_15 -> M_5_05"
+      ]
+     },
+     {
+      "title": "Ladder: Will the ⟨N⟩-year Treasury yield hit ⟨N⟩ before ⟨N⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_5_10"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_5_25"
+       }
+      ],
+      "constraints": [
+       "M_5_25 -> M_5_10"
+      ]
+     }
+    ],
+    "s011": [],
+    "s012": [],
+    "s013": [
+     {
+      "title": "Ladder: Israel military action against Greater Beirut by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "NOVEMBER_30"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31"
+       }
+      ],
+      "constraints": [
+       "NOVEMBER_30 -> DECEMBER_31"
+      ]
+     },
+     {
+      "title": "Ladder: Israel military action against Syria by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M4",
+        "alias": "NOVEMBER_30"
+       },
+       {
+        "ref": "M5",
+        "alias": "DECEMBER_31"
+       }
+      ],
+      "constraints": [
+       "NOVEMBER_30 -> DECEMBER_31"
+      ]
+     }
+    ],
+    "s014": [
+     {
+      "title": "Ladder: Will Spark launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M3",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M4",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will Phantom launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M5",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M6",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will GMGN launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M7",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M8",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will Daylight launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> DECEMBER_31_2027"
+      ]
+     }
+    ],
+    "s015": [],
+    "s016": [
+     {
+      "title": "Ladder: Pedro Sánchez out as PM of Spain by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M2",
+        "alias": "JANUARY_15_2027"
+       },
+       {
+        "ref": "M3",
+        "alias": "JANUARY_31_2027"
+       }
+      ],
+      "constraints": [
+       "JANUARY_15_2027 -> JANUARY_31_2027"
+      ]
+     }
+    ],
+    "s017": [
+     {
+      "title": "Ladder: Will Israel annex any territory by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M3",
+        "alias": "MARCH_31_2027"
+       },
+       {
+        "ref": "M4",
+        "alias": "JUNE_30_2027"
+       }
+      ],
+      "constraints": [
+       "MARCH_31_2027 -> JUNE_30_2027"
+      ]
+     }
+    ],
+    "s018": [
+     {
+      "title": "Ladder: Will CoreWeave announce bankruptcy by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M6",
+        "alias": "DECEMBER_31_2027"
+       },
+       {
+        "ref": "M7",
+        "alias": "DECEMBER_31_2028"
+       },
+       {
+        "ref": "M8",
+        "alias": "DECEMBER_31_2029"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2027 -> DECEMBER_31_2028",
+       "DECEMBER_31_2028 -> DECEMBER_31_2029"
+      ]
+     },
+     {
+      "title": "Ladder: CoreWeave downgraded by Moody's or S&P by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M2",
+        "alias": "MARCH_31_2027"
+       },
+       {
+        "ref": "M3",
+        "alias": "JUNE_30_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> MARCH_31_2027",
+       "MARCH_31_2027 -> JUNE_30_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Oracle downgraded to junk by Moody's or S&P by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M4",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M5",
+        "alias": "JUNE_30_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> JUNE_30_2027"
+      ]
+     }
+    ],
+    "s019": [
+     {
+      "title": "Ladder: European country agrees to give Ukraine security guarantee by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M3",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M4",
+        "alias": "JUNE_30_2027"
+       },
+       {
+        "ref": "M5",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> JUNE_30_2027",
+       "JUNE_30_2027 -> DECEMBER_31_2027"
+      ]
+     }
+    ],
+    "s020": [
+     {
+      "title": "Ladder: Will Trump be impeached by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M2",
+        "alias": "JUNE_30_2027"
+       },
+       {
+        "ref": "M3",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "JUNE_30_2027 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Pete Hegseth impeached by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M4",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M5",
+        "alias": "MARCH_31_2027"
+       },
+       {
+        "ref": "M6",
+        "alias": "JUNE_30_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> MARCH_31_2027",
+       "MARCH_31_2027 -> JUNE_30_2027"
+      ]
+     }
+    ],
+    "s021": [
+     {
+      "title": "Ladder: Will Ink launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M2",
+        "alias": "SEPTEMBER_30_2027"
+       },
+       {
+        "ref": "M3",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> SEPTEMBER_30_2027",
+       "SEPTEMBER_30_2027 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will Papertrade launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M10",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M11",
+        "alias": "JUNE_30_2027"
+       },
+       {
+        "ref": "M12",
+        "alias": "SEPTEMBER_30_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> JUNE_30_2027",
+       "JUNE_30_2027 -> SEPTEMBER_30_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will Tori launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M6",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M7",
+        "alias": "JUNE_30_2027"
+       },
+       {
+        "ref": "M8",
+        "alias": "SEPTEMBER_30_2027"
+       },
+       {
+        "ref": "M9",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> JUNE_30_2027",
+       "JUNE_30_2027 -> SEPTEMBER_30_2027",
+       "SEPTEMBER_30_2027 -> DECEMBER_31_2027"
+      ]
+     },
+     {
+      "title": "Ladder: Will Apyx launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M4",
+        "alias": "DECEMBER_31_2026"
+       },
+       {
+        "ref": "M5",
+        "alias": "SEPTEMBER_30_2027"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2026 -> SEPTEMBER_30_2027"
+      ]
+     }
+    ],
+    "s022": [
+     {
+      "title": "Ladder: Will ⟨N⟩ or more unique champions be played at Worlds ⟨N⟩?",
+      "markets": [
+       {
+        "ref": "M3",
+        "alias": "M_105"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_110"
+       }
+      ],
+      "constraints": [
+       "M_110 -> M_105"
+      ]
+     }
+    ],
+    "s023": [],
+    "s024": [
+     {
+      "title": "Ladder: Base iPhone ⟨N⟩ released by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "FEBRUARY_28_2027"
+       },
+       {
+        "ref": "M2",
+        "alias": "MARCH_31_2027"
+       },
+       {
+        "ref": "M3",
+        "alias": "APRIL_30_2027"
+       }
+      ],
+      "constraints": [
+       "FEBRUARY_28_2027 -> MARCH_31_2027",
+       "MARCH_31_2027 -> APRIL_30_2027"
+      ]
+     }
+    ],
+    "s025": [
+     {
+      "title": "Ladder: Will Sam LaPorta have ⟨N⟩+ receiving touchdowns in the ⟨N⟩-⟨N⟩ NFL regular season?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_4_5_RECEIVING_TDS"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_6_5_RECEIVING_TDS"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_8_5_RECEIVING_TDS"
+       }
+      ],
+      "constraints": [
+       "M_6_5_RECEIVING_TDS -> M_4_5_RECEIVING_TDS",
+       "M_8_5_RECEIVING_TDS -> M_6_5_RECEIVING_TDS"
+      ]
+     }
+    ],
+    "s026": [
+     {
+      "title": "Ladder: US-Iran Hormuz Agreement by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "NOVEMBER_30"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31"
+       }
+      ],
+      "constraints": [
+       "NOVEMBER_30 -> DECEMBER_31"
+      ]
+     }
+    ],
+    "s027": [
+     {
+      "title": "Ladder: Israeli airspace closed by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "NOVEMBER_30"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31"
+       }
+      ],
+      "constraints": [
+       "NOVEMBER_30 -> DECEMBER_31"
+      ]
+     }
+    ],
+    "s028": [
+     {
+      "title": "Ladder: Will Perena launch a token by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M2",
+        "alias": "MARCH_31_2027"
+       },
+       {
+        "ref": "M3",
+        "alias": "JUNE_30_2027"
+       },
+       {
+        "ref": "M4",
+        "alias": "DECEMBER_31_2027"
+       }
+      ],
+      "constraints": [
+       "MARCH_31_2027 -> JUNE_30_2027",
+       "JUNE_30_2027 -> DECEMBER_31_2027"
+      ]
+     }
+    ],
+    "s029": [
+     {
+      "title": "Ladder: Will Kyle Monangai have ⟨N⟩+ rushing yards in the ⟨N⟩-⟨N⟩ NFL regular season?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "M_449_5_RUSHING_YARDS"
+       },
+       {
+        "ref": "M2",
+        "alias": "M_649_5_RUSHING_YARDS"
+       },
+       {
+        "ref": "M3",
+        "alias": "M_849_5_RUSHING_YARDS"
+       },
+       {
+        "ref": "M4",
+        "alias": "M_1_049_5_RUSHING_YARDS"
+       }
+      ],
+      "constraints": [
+       "M_649_5_RUSHING_YARDS -> M_449_5_RUSHING_YARDS",
+       "M_849_5_RUSHING_YARDS -> M_649_5_RUSHING_YARDS",
+       "M_1_049_5_RUSHING_YARDS -> M_849_5_RUSHING_YARDS"
+      ]
+     }
+    ],
+    "s030": [
+     {
+      "title": "Ladder: Will Anthropic announce bankruptcy by ⟨D⟩?",
+      "markets": [
+       {
+        "ref": "M1",
+        "alias": "DECEMBER_31_2027"
+       },
+       {
+        "ref": "M2",
+        "alias": "DECEMBER_31_2028"
+       },
+       {
+        "ref": "M3",
+        "alias": "DECEMBER_31_2029"
+       }
+      ],
+      "constraints": [
+       "DECEMBER_31_2027 -> DECEMBER_31_2028",
+       "DECEMBER_31_2028 -> DECEMBER_31_2029"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

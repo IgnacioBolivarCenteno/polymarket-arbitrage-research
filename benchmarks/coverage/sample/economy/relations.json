@@ -1,0 +1,3755 @@
+{
+ "relations": [
+  {
+   "pair": [
+    "E003",
+    "E013"
+   ],
+   "group": "x002",
+   "constraint": "M2 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M2": "Will the Fed Pause-Hike-Pause in the next three decisions (Oct-Dec-Jan)?"
+   },
+   "cids": [
+    "0x0ed81a5cff079ade379c350e5cb0f7ab3f1457194e20005fc2c32b85e80fbe9f",
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E003",
+    "E013"
+   ],
+   "group": "x002",
+   "constraint": "M5 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M5": "Will the Fed Pause-Hike-Hike in the next three decisions (Oct-Dec-Jan)?"
+   },
+   "cids": [
+    "0x779e9022514a2c7fd96cc7238e3cee653346c0ebc8597a76e34be8945b7a960e",
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E003",
+    "E121"
+   ],
+   "group": "x003",
+   "constraint": "M2 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M2": "Will the Fed hike-hike-pause in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x279208e845b9601db9b4aef96ef3f709b6a89af9445e1cb040307b6f2f378130",
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E003",
+    "E121"
+   ],
+   "group": "x003",
+   "constraint": "M4 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M4": "Will the Fed hike-pause-hike in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x7e684ab115c59cfeb76baa20c74c6c1fce3d68c06d9e8c2e68334a2cedb4c658",
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E003",
+    "E121"
+   ],
+   "group": "x003",
+   "constraint": "M5 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M5": "Will the Fed hike-hike-hike in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114",
+    "0xc98928904d91c44bdc4af3d70d0e08f1199aa8aae3e879e197ae38f0e93eab44"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E003",
+    "E121"
+   ],
+   "group": "x003",
+   "constraint": "M6 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M6": "Will the Fed hike-pause-pause in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114",
+    "0xca515688259e095c8940ae295e750582607b146f2802c7cfde30387fa340da15"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E003",
+    "E121"
+   ],
+   "group": "x003",
+   "constraint": "M8 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M8": "Will the Fed hike-pause-cut in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114",
+    "0xfc27fb9dbd5a286b79a9f3a6541fd00e481123e22a6c968158d28907381a7dee"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E003",
+    "E184"
+   ],
+   "group": "x004",
+   "constraint": "M3 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M3": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E003",
+    "E184"
+   ],
+   "group": "x004",
+   "constraint": "M4 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M4": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E003",
+    "E201"
+   ],
+   "group": "x005",
+   "constraint": "M3 -> M1",
+   "markets": {
+    "M1": "Another Fed rate hike in 2026?",
+    "M3": "Will the Fed Hike\u2013Pause\u2013Hike in the next three decisions (Sep\u2013Oct\u2013Dec)?"
+   },
+   "cids": [
+    "0x19383006e0698d09c73ce34cd933f10a4ac4fb51555d23b220969d1590828365",
+    "0x9b1a03b41a1a68c209e9c3caf3d8af3f878420d6dbe8cb8afffd66049e73b114"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E008",
+    "E049"
+   ],
+   "group": "x007",
+   "constraint": "M9 -> M1",
+   "markets": {
+    "M1": "Fed rate cut by March 2027 meeting?",
+    "M9": "Will the Fed decrease interest rates by 50+ bps after the March 2027 meeting?"
+   },
+   "cids": [
+    "0x1007def1d4c6a24fed07e3149d7794c9bf8971eb344691259992a21968d434c8",
+    "0x7bb48add7156e9b385622245a0a6f6e816d34e746ca76a99b07e25b73b416aa6"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E008",
+    "E049"
+   ],
+   "group": "x007",
+   "constraint": "M10 -> M1",
+   "markets": {
+    "M1": "Fed rate cut by March 2027 meeting?",
+    "M10": "Will the Fed decrease interest rates by 25 bps after the March 2027 meeting?"
+   },
+   "cids": [
+    "0x1007def1d4c6a24fed07e3149d7794c9bf8971eb344691259992a21968d434c8",
+    "0x8139036a2e0b369bc65e1f85c7857e22b0b9345964f1fa225b772a82f555c0b5"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E008",
+    "E051"
+   ],
+   "group": "x008",
+   "constraint": "M7 -> M6",
+   "markets": {
+    "M6": "Fed rate cut by April 2027 meeting?",
+    "M7": "Will the Fed decrease interest rates by 50+ bps after the April 2027 meeting?"
+   },
+   "cids": [
+    "0x29bac54c808714e8cd14cb6f3624e7c37540709069cb942264b56b874ec3c0cc",
+    "0xee626bbe5e0c1e5d29e5f0b0155d09b5c980774bfe7fcaed6ff0e11976f3ef4c"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E008",
+    "E051"
+   ],
+   "group": "x008",
+   "constraint": "M11 -> M6",
+   "markets": {
+    "M11": "Will the Fed decrease interest rates by 25 bps after the April 2027 meeting?",
+    "M6": "Fed rate cut by April 2027 meeting?"
+   },
+   "cids": [
+    "0xc863296c2162d2a51fc609d50b919364abafb9d6c05e7f6b39d7a052873bf22f",
+    "0xee626bbe5e0c1e5d29e5f0b0155d09b5c980774bfe7fcaed6ff0e11976f3ef4c"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E008",
+    "E121"
+   ],
+   "group": "x009",
+   "constraint": "M8 -> M1",
+   "markets": {
+    "M1": "Fed rate cut by March 2027 meeting?",
+    "M8": "Will the Fed pause-pause-cut in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x1007def1d4c6a24fed07e3149d7794c9bf8971eb344691259992a21968d434c8",
+    "0x7400b325a10902e7db540233a1e517c86b3218ba53826cf1403187033e7f8615"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E008",
+    "E121"
+   ],
+   "group": "x009",
+   "constraint": "M13 -> M1",
+   "markets": {
+    "M1": "Fed rate cut by March 2027 meeting?",
+    "M13": "Will the Fed hike-pause-cut in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x1007def1d4c6a24fed07e3149d7794c9bf8971eb344691259992a21968d434c8",
+    "0xfc27fb9dbd5a286b79a9f3a6541fd00e481123e22a6c968158d28907381a7dee"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E008",
+    "E184"
+   ],
+   "group": "x011",
+   "constraint": "M11 -> M4",
+   "markets": {
+    "M11": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+    "M4": "Fed rate cut by December 2026 meeting?"
+   },
+   "cids": [
+    "0xc60022fe066abd6f96c375adb09f38d92c4931f09c10b805354581b4e5465e93",
+    "0xf17ad24eb4ad57926495b114149c765b9b95bc286eadc91cbbfa901ceb10d0b8"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E008",
+    "E184"
+   ],
+   "group": "x011",
+   "constraint": "M10 -> M4",
+   "markets": {
+    "M10": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+    "M4": "Fed rate cut by December 2026 meeting?"
+   },
+   "cids": [
+    "0xb9aee520bf51ac5f00b5c43e54ef9245bc9fcdef866ce8a33025f9a441cc651d",
+    "0xc60022fe066abd6f96c375adb09f38d92c4931f09c10b805354581b4e5465e93"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E008",
+    "E185"
+   ],
+   "group": "x012",
+   "constraint": "M7 -> M5",
+   "markets": {
+    "M5": "Fed rate cut by January 2027 meeting?",
+    "M7": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?"
+   },
+   "cids": [
+    "0x0bbe79a986a3f84ea82ebe714159fcfaa488f80df878599e2cd9297ea57ee60f",
+    "0xe67323c3396c4732f6d811877cf6e4c1bb8fabe5e2386d4459cd0a6f8c162576"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E008",
+    "E185"
+   ],
+   "group": "x012",
+   "constraint": "M11 -> M5",
+   "markets": {
+    "M11": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
+    "M5": "Fed rate cut by January 2027 meeting?"
+   },
+   "cids": [
+    "0xe67323c3396c4732f6d811877cf6e4c1bb8fabe5e2386d4459cd0a6f8c162576",
+    "0xfd0fb47daa40f79ed1bd8a0645d028c4583391b70860e4447f93b3b9fe797865"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E184"
+   ],
+   "group": "x016",
+   "constraint": "M2 -> M6",
+   "markets": {
+    "M2": "Will the Fed Pause-Pause-Pause in the next three decisions (Oct-Dec-Jan)?",
+    "M6": "Will there be no change in Fed interest rates after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x0f8976be03402bbad4a325957dd3fc59555ab868f53107c76531ba955068bc16",
+    "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E184"
+   ],
+   "group": "x016",
+   "constraint": "M5 -> M6",
+   "markets": {
+    "M5": "Will the Fed Pause-Pause-Hike in the next three decisions (Oct-Dec-Jan)?",
+    "M6": "Will there be no change in Fed interest rates after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0",
+    "0xda7d0fff095ba30a8d8ab398386ee90f2788abc020f8b329e3ba307e4b684ee7"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E184"
+   ],
+   "group": "x016",
+   "constraint": "M1 -> M7 or M8",
+   "markets": {
+    "M1": "Will the Fed Pause-Hike-Pause in the next three decisions (Oct-Dec-Jan)?",
+    "M7": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+    "M8": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x0ed81a5cff079ade379c350e5cb0f7ab3f1457194e20005fc2c32b85e80fbe9f",
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E184"
+   ],
+   "group": "x016",
+   "constraint": "M4 -> M7 or M8",
+   "markets": {
+    "M4": "Will the Fed Pause-Hike-Hike in the next three decisions (Oct-Dec-Jan)?",
+    "M7": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+    "M8": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x779e9022514a2c7fd96cc7238e3cee653346c0ebc8597a76e34be8945b7a960e",
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E185"
+   ],
+   "group": "x017",
+   "constraint": "M1 -> M9",
+   "markets": {
+    "M1": "Will the Fed Pause-Hike-Pause in the next three decisions (Oct-Dec-Jan)?",
+    "M9": "Will there be no change in Fed interest rates after the January 2027 meeting?"
+   },
+   "cids": [
+    "0x0ed81a5cff079ade379c350e5cb0f7ab3f1457194e20005fc2c32b85e80fbe9f",
+    "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E185"
+   ],
+   "group": "x017",
+   "constraint": "M2 -> M9",
+   "markets": {
+    "M2": "Will the Fed Pause-Pause-Pause in the next three decisions (Oct-Dec-Jan)?",
+    "M9": "Will there be no change in Fed interest rates after the January 2027 meeting?"
+   },
+   "cids": [
+    "0x0f8976be03402bbad4a325957dd3fc59555ab868f53107c76531ba955068bc16",
+    "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E185"
+   ],
+   "group": "x017",
+   "constraint": "M4 -> M8 or M7",
+   "markets": {
+    "M4": "Will the Fed Pause-Hike-Hike in the next three decisions (Oct-Dec-Jan)?",
+    "M7": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+    "M8": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?"
+   },
+   "cids": [
+    "0x21cd6160d9de634104b719d50afa4a8ebfa3d0cd10609bf752c77b66f7bbd6a7",
+    "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4",
+    "0x779e9022514a2c7fd96cc7238e3cee653346c0ebc8597a76e34be8945b7a960e"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E185"
+   ],
+   "group": "x017",
+   "constraint": "M5 -> M8 or M7",
+   "markets": {
+    "M5": "Will the Fed Pause-Pause-Hike in the next three decisions (Oct-Dec-Jan)?",
+    "M7": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+    "M8": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?"
+   },
+   "cids": [
+    "0x21cd6160d9de634104b719d50afa4a8ebfa3d0cd10609bf752c77b66f7bbd6a7",
+    "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4",
+    "0xda7d0fff095ba30a8d8ab398386ee90f2788abc020f8b329e3ba307e4b684ee7"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E013",
+    "E201"
+   ],
+   "group": "x018",
+   "constraint": "at_most_one(M6, M1)",
+   "markets": {
+    "M1": "Will the Fed Pause-Hike-Pause in the next three decisions (Oct-Dec-Jan)?",
+    "M6": "Will the Fed Hike\u2013Pause\u2013Pause in the next three decisions (Sep\u2013Oct\u2013Dec)?"
+   },
+   "cids": [
+    "0x0803a58234321c233638a03d046447ed6915a5b94ca2e5ff01b215fd2ada868b",
+    "0x0ed81a5cff079ade379c350e5cb0f7ab3f1457194e20005fc2c32b85e80fbe9f"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E013",
+    "E201"
+   ],
+   "group": "x018",
+   "constraint": "at_most_one(M6, M4)",
+   "markets": {
+    "M4": "Will the Fed Pause-Hike-Hike in the next three decisions (Oct-Dec-Jan)?",
+    "M6": "Will the Fed Hike\u2013Pause\u2013Pause in the next three decisions (Sep\u2013Oct\u2013Dec)?"
+   },
+   "cids": [
+    "0x0803a58234321c233638a03d046447ed6915a5b94ca2e5ff01b215fd2ada868b",
+    "0x779e9022514a2c7fd96cc7238e3cee653346c0ebc8597a76e34be8945b7a960e"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E013",
+    "E201"
+   ],
+   "group": "x018",
+   "constraint": "at_most_one(M7, M2)",
+   "markets": {
+    "M2": "Will the Fed Pause-Pause-Pause in the next three decisions (Oct-Dec-Jan)?",
+    "M7": "Will the Fed Hike\u2013Pause\u2013Hike in the next three decisions (Sep\u2013Oct\u2013Dec)?"
+   },
+   "cids": [
+    "0x0f8976be03402bbad4a325957dd3fc59555ab868f53107c76531ba955068bc16",
+    "0x19383006e0698d09c73ce34cd933f10a4ac4fb51555d23b220969d1590828365"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E013",
+    "E201"
+   ],
+   "group": "x018",
+   "constraint": "at_most_one(M7, M5)",
+   "markets": {
+    "M5": "Will the Fed Pause-Pause-Hike in the next three decisions (Oct-Dec-Jan)?",
+    "M7": "Will the Fed Hike\u2013Pause\u2013Hike in the next three decisions (Sep\u2013Oct\u2013Dec)?"
+   },
+   "cids": [
+    "0x19383006e0698d09c73ce34cd933f10a4ac4fb51555d23b220969d1590828365",
+    "0xda7d0fff095ba30a8d8ab398386ee90f2788abc020f8b329e3ba307e4b684ee7"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E025",
+    "E092"
+   ],
+   "group": "x019",
+   "constraint": "M11 -> M6",
+   "markets": {
+    "M11": "Will the 2-year Treasury yield hit 5.02% in November?",
+    "M6": "Will the 2-year Treasury yield hit 5.00% before 2027?"
+   },
+   "cids": [
+    "0xc1915f0c9dd497c9ddcdd17d92dd75dc94efa1a8d68a6c15769ad9d5d8dfe6fa",
+    "0xd06b34f9b0d7427927caec442462b6461813f3155dac3563174ac58acec37638"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E025",
+    "E092"
+   ],
+   "group": "x019",
+   "constraint": "M9 -> M8",
+   "markets": {
+    "M8": "Will the 2-year Treasury yield hit 4.90% before 2027?",
+    "M9": "Will the 2-year Treasury yield hit 4.92% in November?"
+   },
+   "cids": [
+    "0x08857492464d157036dffa2959f3c4435b096ae9404fbe0b75f9b7ca54953ee5",
+    "0xea2590e990456ee92ecdce851ccce6f0164c46b39044f308da5e84e75e443c57"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E025",
+    "E092"
+   ],
+   "group": "x019",
+   "constraint": "M10 -> M8",
+   "markets": {
+    "M10": "Will the 2-year Treasury yield hit 4.97% in November?",
+    "M8": "Will the 2-year Treasury yield hit 4.90% before 2027?"
+   },
+   "cids": [
+    "0x38b498d053a901a34a01b8b6000be8beba493a93d4c89aaa27ca79298cba4192",
+    "0xea2590e990456ee92ecdce851ccce6f0164c46b39044f308da5e84e75e443c57"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E026",
+    "E096"
+   ],
+   "group": "x020",
+   "constraint": "M14 -> M1",
+   "markets": {
+    "M1": "Will the 2-year Treasury yield dip below 4.20% before 2027?",
+    "M14": "Will the 2-year Treasury yield dip below 4.18% in November?"
+   },
+   "cids": [
+    "0x20e3a80fc231577cf278ddea1b39734a84225d118982deab4373b1714c7932bd",
+    "0xdfd8654040cd9f97315352b46cf74ba4fe8aed3671f0ecb81446062f9b3a6b2c"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E026",
+    "E096"
+   ],
+   "group": "x020",
+   "constraint": "M8 -> M3",
+   "markets": {
+    "M3": "Will the 2-year Treasury yield dip below 4.30% before 2027?",
+    "M8": "Will the 2-year Treasury yield dip below 4.22% in November?"
+   },
+   "cids": [
+    "0x297445b76f5cd7e70e5bc79d70e41ec60e40ce24fb5cd6ebc71a1db71bf79216",
+    "0x7f7608692ac3e7b42e7065711555aac66e90f3854232289e3739c0995057cfc1"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E026",
+    "E096"
+   ],
+   "group": "x020",
+   "constraint": "M15 -> M3",
+   "markets": {
+    "M15": "Will the 2-year Treasury yield dip below 4.26% in November?",
+    "M3": "Will the 2-year Treasury yield dip below 4.30% before 2027?"
+   },
+   "cids": [
+    "0x7f7608692ac3e7b42e7065711555aac66e90f3854232289e3739c0995057cfc1",
+    "0xe900cf5fc1df474d336197448d3f0b353a57b6f07a5c1f78f9bae7bfc971944c"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E026",
+    "E096"
+   ],
+   "group": "x020",
+   "constraint": "M7 -> M3",
+   "markets": {
+    "M3": "Will the 2-year Treasury yield dip below 4.30% before 2027?",
+    "M7": "Will the 2-year Treasury yield dip below 4.29% in November?"
+   },
+   "cids": [
+    "0x1306bb60e7ada28be00cb2430b42bad5b5aa77f62be802d8860d46a986b99985",
+    "0x7f7608692ac3e7b42e7065711555aac66e90f3854232289e3739c0995057cfc1"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E026",
+    "E096"
+   ],
+   "group": "x020",
+   "constraint": "M12 -> M2",
+   "markets": {
+    "M12": "Will the 2-year Treasury yield dip below 4.32% in November?",
+    "M2": "Will the 2-year Treasury yield dip below 4.40% before 2027?"
+   },
+   "cids": [
+    "0x4e315963ad8e7616243ade550951e28c5e7f4a241bfaec272a3d5481b316e3ed",
+    "0x9850461c426fdedf7ead4d68b8cce88c83cf452730a9189341ac7092cf32f639"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E026",
+    "E096"
+   ],
+   "group": "x020",
+   "constraint": "M13 -> M2",
+   "markets": {
+    "M13": "Will the 2-year Treasury yield dip below 4.35% in November?",
+    "M2": "Will the 2-year Treasury yield dip below 4.40% before 2027?"
+   },
+   "cids": [
+    "0x4e315963ad8e7616243ade550951e28c5e7f4a241bfaec272a3d5481b316e3ed",
+    "0xb21d889301ccef68ad41b7547110553e04a20c3708e8cc340a0e60dd4aea3eb2"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E026",
+    "E096"
+   ],
+   "group": "x020",
+   "constraint": "M11 -> M2",
+   "markets": {
+    "M11": "Will the 2-year Treasury yield dip below 4.38% in November?",
+    "M2": "Will the 2-year Treasury yield dip below 4.40% before 2027?"
+   },
+   "cids": [
+    "0x4e315963ad8e7616243ade550951e28c5e7f4a241bfaec272a3d5481b316e3ed",
+    "0x848a3394fb63a5130c7aaa3c7a78be38618630b027995933a0db72a79b3ed8cd"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E049",
+    "E121"
+   ],
+   "group": "x021",
+   "constraint": "M6 -> M1",
+   "markets": {
+    "M1": "Will there be no change in Fed interest rates after the March 2027 meeting?",
+    "M6": "Will the Fed hike-hike-pause in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x279208e845b9601db9b4aef96ef3f709b6a89af9445e1cb040307b6f2f378130",
+    "0x473aa7f3b03f4bcb2fec9481ab6116e25e0a2cfbfb6781c01386e611427efc92"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E049",
+    "E121"
+   ],
+   "group": "x021",
+   "constraint": "M10 -> M1",
+   "markets": {
+    "M1": "Will there be no change in Fed interest rates after the March 2027 meeting?",
+    "M10": "Will the Fed hike-pause-pause in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x473aa7f3b03f4bcb2fec9481ab6116e25e0a2cfbfb6781c01386e611427efc92",
+    "0xca515688259e095c8940ae295e750582607b146f2802c7cfde30387fa340da15"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E049",
+    "E121"
+   ],
+   "group": "x021",
+   "constraint": "M7 -> M4 or M3",
+   "markets": {
+    "M3": "Will the Fed decrease interest rates by 50+ bps after the March 2027 meeting?",
+    "M4": "Will the Fed decrease interest rates by 25 bps after the March 2027 meeting?",
+    "M7": "Will the Fed pause-pause-cut in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x7400b325a10902e7db540233a1e517c86b3218ba53826cf1403187033e7f8615",
+    "0x7bb48add7156e9b385622245a0a6f6e816d34e746ca76a99b07e25b73b416aa6",
+    "0x8139036a2e0b369bc65e1f85c7857e22b0b9345964f1fa225b772a82f555c0b5"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E049",
+    "E121"
+   ],
+   "group": "x021",
+   "constraint": "M12 -> M4 or M3",
+   "markets": {
+    "M12": "Will the Fed hike-pause-cut in the next three decisions (Dec-Jan-Mar)?",
+    "M3": "Will the Fed decrease interest rates by 50+ bps after the March 2027 meeting?",
+    "M4": "Will the Fed decrease interest rates by 25 bps after the March 2027 meeting?"
+   },
+   "cids": [
+    "0x7bb48add7156e9b385622245a0a6f6e816d34e746ca76a99b07e25b73b416aa6",
+    "0x8139036a2e0b369bc65e1f85c7857e22b0b9345964f1fa225b772a82f555c0b5",
+    "0xfc27fb9dbd5a286b79a9f3a6541fd00e481123e22a6c968158d28907381a7dee"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E049",
+    "E121"
+   ],
+   "group": "x021",
+   "constraint": "M8 -> M5 or M2",
+   "markets": {
+    "M2": "Will the Fed increase interest rates by 50+ bps after the March 2027 meeting?",
+    "M5": "Will the Fed increase interest rates by 25 bps after the March 2027 meeting?",
+    "M8": "Will the Fed hike-pause-hike in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x68c657018c77e98e182e92faf4c6d28a4bff2cf603a9ba8bf94f2a03c26d05e7",
+    "0x7e684ab115c59cfeb76baa20c74c6c1fce3d68c06d9e8c2e68334a2cedb4c658",
+    "0xb1a8312921fde446e0a20c3c0a4f84add9b481e9ea720a638205fe3ebc94f581"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E049",
+    "E121"
+   ],
+   "group": "x021",
+   "constraint": "M9 -> M5 or M2",
+   "markets": {
+    "M2": "Will the Fed increase interest rates by 50+ bps after the March 2027 meeting?",
+    "M5": "Will the Fed increase interest rates by 25 bps after the March 2027 meeting?",
+    "M9": "Will the Fed hike-hike-hike in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x68c657018c77e98e182e92faf4c6d28a4bff2cf603a9ba8bf94f2a03c26d05e7",
+    "0xb1a8312921fde446e0a20c3c0a4f84add9b481e9ea720a638205fe3ebc94f581",
+    "0xc98928904d91c44bdc4af3d70d0e08f1199aa8aae3e879e197ae38f0e93eab44"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E084",
+    "E124"
+   ],
+   "group": "x022",
+   "constraint": "M18 -> M8",
+   "markets": {
+    "M18": "Will US gas hit $3.90 (High) the week of November 16?",
+    "M8": "Will US gas hit $3.90 (High) in November?"
+   },
+   "cids": [
+    "0x7657fae5d55aa9ec0f7ab20bfc32fda00a8126bb5958d4a5d338ef73a5c4df24",
+    "0x9691c37d0c14ed543bee51297d52e67c773027b12dd584d2a8cddf9953f4892a"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E084",
+    "E124"
+   ],
+   "group": "x022",
+   "constraint": "M25 -> M6",
+   "markets": {
+    "M25": "Will US gas hit $3.74 (Low) the week of November 16?",
+    "M6": "Will US gas hit $3.75 (Low) in November?"
+   },
+   "cids": [
+    "0x4cbfafee27d51d49475c37123f35480154db1eb8730617ef5e2252349fdb50e9",
+    "0xef2a5cd6037c888e000cf5756163d26ac56c1c29ab560ddb4186704a01b23bed"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E085",
+    "E086"
+   ],
+   "group": "x023",
+   "constraint": "M1 or M2 <-> M3 or M4",
+   "markets": {
+    "M1": "Will the Democrats sweep the House and Senate and the US not enter a recession by the end of 2027?",
+    "M2": "Will the Democrats sweep the House and Senate and the US enter a recession by the end of 2027?",
+    "M3": "Will the Democrats sweep the House and Senate and US gas hit $4.50 by the end of 2026?",
+    "M4": "Will the Democrats sweep the House and Senate and US gas not hit $4.50 by the end of 2026?"
+   },
+   "cids": [
+    "0x7792ac948fb4883019481e5b446d777a0be2e23b60496a90e7c312bf36f43708",
+    "0x8849f81a7d0a42510c1a6c06fb05b1ba7f2efd328b0366e0d8f4ca5600e473e3",
+    "0x88704c10a0ba58efb8b343237fe354eb8118f935923462529f2a05547081c627",
+    "0xd48eaf32001b655ff7dff1820bb733ae59372ba201c051ea6e71fbb39d344243"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E085",
+    "E087"
+   ],
+   "group": "x024",
+   "constraint": "M1 or M2 <-> M3 or M4",
+   "markets": {
+    "M1": "Will the Democrats sweep the House and Senate and the US not enter a recession by the end of 2027?",
+    "M2": "Will the Democrats sweep the House and Senate and the US enter a recession by the end of 2027?",
+    "M3": "Will the Democrats sweep the House and Senate and US gas not hit $3.50 by the end of 2026?",
+    "M4": "Will the Democrats sweep the House and Senate and US gas hit $3.50 by the end of 2026?"
+   },
+   "cids": [
+    "0x03457eafa1d210879cd263c2fdc240aecbb2e47216214a7653fdc6680b054825",
+    "0x7792ac948fb4883019481e5b446d777a0be2e23b60496a90e7c312bf36f43708",
+    "0x8849f81a7d0a42510c1a6c06fb05b1ba7f2efd328b0366e0d8f4ca5600e473e3",
+    "0xd375f87d0501e67cb1bda2a5a531cf973ef586388ffe09029ff86a557d7db601"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E085",
+    "E160"
+   ],
+   "group": "x025",
+   "constraint": "M3 -> not M1",
+   "markets": {
+    "M1": "Will the Democrats sweep the House and Senate and the US not enter a recession by the end of 2027?",
+    "M3": "US recession by end of 2026?"
+   },
+   "cids": [
+    "0x7792ac948fb4883019481e5b446d777a0be2e23b60496a90e7c312bf36f43708",
+    "0xfdc73f10edf0266756686f35b5712cffa828b0940fc015e0426c76c934c2105d"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E085",
+    "E196"
+   ],
+   "group": "x026",
+   "constraint": "M2 -> M3",
+   "markets": {
+    "M2": "Will the Democrats sweep the House and Senate and the US enter a recession by the end of 2027?",
+    "M3": "US recession by end of 2027?"
+   },
+   "cids": [
+    "0x3407f91ec33975dff75a9ef4054d40d1bf73a64fbb09a4b40026639f46f8a577",
+    "0x8849f81a7d0a42510c1a6c06fb05b1ba7f2efd328b0366e0d8f4ca5600e473e3"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E085",
+    "E196"
+   ],
+   "group": "x026",
+   "constraint": "at_most_one(M1, M3)",
+   "markets": {
+    "M1": "Will the Democrats sweep the House and Senate and the US not enter a recession by the end of 2027?",
+    "M3": "US recession by end of 2027?"
+   },
+   "cids": [
+    "0x3407f91ec33975dff75a9ef4054d40d1bf73a64fbb09a4b40026639f46f8a577",
+    "0x7792ac948fb4883019481e5b446d777a0be2e23b60496a90e7c312bf36f43708"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E086",
+    "E087"
+   ],
+   "group": "x027",
+   "constraint": "M1 or M2 <-> M3 or M4",
+   "markets": {
+    "M1": "Will the Democrats sweep the House and Senate and US gas hit $4.50 by the end of 2026?",
+    "M2": "Will the Democrats sweep the House and Senate and US gas not hit $4.50 by the end of 2026?",
+    "M3": "Will the Democrats sweep the House and Senate and US gas not hit $3.50 by the end of 2026?",
+    "M4": "Will the Democrats sweep the House and Senate and US gas hit $3.50 by the end of 2026?"
+   },
+   "cids": [
+    "0x03457eafa1d210879cd263c2fdc240aecbb2e47216214a7653fdc6680b054825",
+    "0x88704c10a0ba58efb8b343237fe354eb8118f935923462529f2a05547081c627",
+    "0xd375f87d0501e67cb1bda2a5a531cf973ef586388ffe09029ff86a557d7db601",
+    "0xd48eaf32001b655ff7dff1820bb733ae59372ba201c051ea6e71fbb39d344243"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M1, M22)",
+   "markets": {
+    "M1": "Will Saudi Aramco be the largest company in the world by market cap on November 30, 2026?",
+    "M22": "Will Saudi Aramco be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x0e37cbe41389bcd8d7615613126dccb1f9251264ba9a5a0c711c913c48a72478",
+    "0xf099f42746f2d9ca46428257efda6e7be53cae2f7357495ad31cca626031cb36"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M2, M15)",
+   "markets": {
+    "M15": "Will SpaceX be the third-largest company in the world by market cap on November 30, 2026?",
+    "M2": "Will SpaceX be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x108865275c92cf96be642b8d2a270df874738ee707c70eede214df5edbee599a",
+    "0x7c71976075ee0431f5333c870a8fbfaebf0d2633645c08ced853762abb6d4a43"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M3, M17)",
+   "markets": {
+    "M17": "Will Amazon be the third-largest company in the world by market cap on November 30, 2026?",
+    "M3": "Will Amazon be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x12b1d8ebd3402f16912fe505d81bd047665b86a7a780dd916b50b64c1f44697f",
+    "0xa7fa9c3586a6af0beb0baa483956ddb9bf7683712a7747801d7ef523d85bf01d"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M4, M13)",
+   "markets": {
+    "M13": "Will Alphabet be the third-largest company in the world by market cap on November 30, 2026?",
+    "M4": "Will Alphabet be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x25b94ff5dcb793e6f671858298eeaee4bb7e28160142351ac1fc6cdfbb2d6e58",
+    "0x58bc51f94c4d38c1be22a4bd694019431154e112bafbe355836fb0a9d93b1382"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M5, M19)",
+   "markets": {
+    "M19": "Will NVIDIA be the third-largest company in the world by market cap on November 30, 2026?",
+    "M5": "Will NVIDIA be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x5ba0ab625bef5dbcf97b86882f4d2de35b926474a3f6223e05fcea955f6ce8ba",
+    "0xba06aa8c40122a8778bfe147df224415ffefd5c559c305d12067212d38f77a6e"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M6, M20)",
+   "markets": {
+    "M20": "Will Meta be the third-largest company in the world by market cap on November 30, 2026?",
+    "M6": "Will Meta be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x6b5438c2b7a7343df185d96fc8806a0bb1df923bca5c407324b64c196cba1d1f",
+    "0xd1351f08d27f2cbff5b126a3d17164d8a8c7bf24eb56391a81523bb20ed4804c"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M7, M16)",
+   "markets": {
+    "M16": "Will Tesla be the third-largest company in the world by market cap on November 30, 2026?",
+    "M7": "Will Tesla be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x79c705c4102b9bb1dff0dadf00f904d2268bb7f613af57cc7b098b60d36de589",
+    "0xa635cd651b9a90a3b4d8486cb2bda3f461d800d009a4f823a04cac8bbd84742a"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M8, M12)",
+   "markets": {
+    "M12": "Will Apple be the third-largest company in the world by market cap on November 30, 2026?",
+    "M8": "Will Apple be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x19550af4cde45d8f5141ec03f8ca5bb9255fff3ff7ce9aaf39d4d557961034fe",
+    "0xb02c1ad730cc59e19e2bf0b908b851c79e0a83f41f04f2538ed7705bc0e3eeb3"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M9, M21)",
+   "markets": {
+    "M21": "Will Broadcom be the third-largest company in the world by market cap on November 30, 2026?",
+    "M9": "Will Broadcom be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0xd4e02987647f61e42eb63e0c4bb65793b4943f3d7c00741663c3e9909d871366",
+    "0xd764948db642c7371d99ef08359f911da14575887d8b4c9eacf805046edd4bb1"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M10, M18)",
+   "markets": {
+    "M10": "Will Microsoft be the largest company in the world by market cap on November 30, 2026?",
+    "M18": "Will Microsoft be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0xb7f81a401f6cd82442e9576bf17049f239b04cacebaf3341db28352803811575",
+    "0xeaaaca3eedb473a08e4f3256d9a714833d82f2c0dbec30b2c5e22360b2b737c5"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "group": "x028",
+   "constraint": "at_most_one(M11, M14)",
+   "markets": {
+    "M11": "Will TSMC be the largest company in the world by market cap on November 30, 2026?",
+    "M14": "Will TSMC be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x60928e82fb4eed7ee9af528a82e821acf82638c61405bad0b46eadd576f84d2a",
+    "0xf2be35ccf80c6a86f486a70d75deb5e1054cda06016bf82e4d20e430ec37b65f"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M1, M14)",
+   "markets": {
+    "M1": "Will Saudi Aramco be the largest company in the world by market cap on November 30, 2026?",
+    "M14": "Will Saudi Aramco be the second-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x07bdd76fa0914ed482b00e410af85370973e80cef84eb0888fd0b4401624d7a9",
+    "0x0e37cbe41389bcd8d7615613126dccb1f9251264ba9a5a0c711c913c48a72478"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M2, M13)",
+   "markets": {
+    "M13": "Will SpaceX be the second-largest company in the world by market cap on November 30, 2026?",
+    "M2": "Will SpaceX be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x0560e7e21fa579599b6e9ec88985ed5ff8b2d665af48569994bdd8f0ed4fc727",
+    "0x108865275c92cf96be642b8d2a270df874738ee707c70eede214df5edbee599a"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M3, M17)",
+   "markets": {
+    "M17": "Will Amazon be the second-largest company in the world by market cap on November 30, 2026?",
+    "M3": "Will Amazon be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x12b1d8ebd3402f16912fe505d81bd047665b86a7a780dd916b50b64c1f44697f",
+    "0x3bbb1dc6276f96411c1ce857d0ae83634a3c987f90f9dbeed669b3f605fc9437"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M4, M16)",
+   "markets": {
+    "M16": "Will Alphabet be the second-largest company in the world by market cap on November 30, 2026?",
+    "M4": "Will Alphabet be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x3281325a6cdbf92dd9bae4d4d399ba8573cdaf967ed28fdf9247f89f85d8f91b",
+    "0x58bc51f94c4d38c1be22a4bd694019431154e112bafbe355836fb0a9d93b1382"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M5, M22)",
+   "markets": {
+    "M22": "Will NVIDIA be the second-largest company in the world by market cap on November 30, 2026?",
+    "M5": "Will NVIDIA be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x5ba0ab625bef5dbcf97b86882f4d2de35b926474a3f6223e05fcea955f6ce8ba",
+    "0x9543fdb0f63767dfef7a023fa3e314e7e2987d1a017a212d228919afb16a53ef"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M6, M21)",
+   "markets": {
+    "M21": "Will Meta be the second-largest company in the world by market cap on November 30, 2026?",
+    "M6": "Will Meta be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x6b5438c2b7a7343df185d96fc8806a0bb1df923bca5c407324b64c196cba1d1f",
+    "0x7c12a24723d6895c208e2a3c571ec52181cc17bb447a61393766266f27411c25"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M7, M12)",
+   "markets": {
+    "M12": "Will Tesla be the second-largest company in the world by market cap on November 30, 2026?",
+    "M7": "Will Tesla be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x047745971021dd6308152c2f2369c787de8ce72cf36e4ae56f1f2afbdc44a6d4",
+    "0x79c705c4102b9bb1dff0dadf00f904d2268bb7f613af57cc7b098b60d36de589"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M8, M18)",
+   "markets": {
+    "M18": "Will Apple be the second-largest company in the world by market cap on November 30, 2026?",
+    "M8": "Will Apple be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x46181b7d948c411016e517cc9502c4c7bb284bc6d61d390e0bf8bbc1c6c86cc6",
+    "0xb02c1ad730cc59e19e2bf0b908b851c79e0a83f41f04f2538ed7705bc0e3eeb3"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M9, M19)",
+   "markets": {
+    "M19": "Will Broadcom be the second-largest company in the world by market cap on November 30, 2026?",
+    "M9": "Will Broadcom be the largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x71b2debb54528755ebfecb96f9c75af1aa46ada7ea5a94d179dc76cb8220cc42",
+    "0xd764948db642c7371d99ef08359f911da14575887d8b4c9eacf805046edd4bb1"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M10, M20)",
+   "markets": {
+    "M10": "Will Microsoft be the largest company in the world by market cap on November 30, 2026?",
+    "M20": "Will Microsoft be the second-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x766afa9a398fb8c4502e0c562f1ee591babd02b0dfa75aae11f324221d08b80b",
+    "0xeaaaca3eedb473a08e4f3256d9a714833d82f2c0dbec30b2c5e22360b2b737c5"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "group": "x029",
+   "constraint": "at_most_one(M11, M15)",
+   "markets": {
+    "M11": "Will TSMC be the largest company in the world by market cap on November 30, 2026?",
+    "M15": "Will TSMC be the second-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x2ff801a466a92e9940e5d799eaf6f1bcb8bcb7fec9bbe4954e606c27ac716d34",
+    "0xf2be35ccf80c6a86f486a70d75deb5e1054cda06016bf82e4d20e430ec37b65f"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M1, M18)",
+   "markets": {
+    "M1": "Will Apple be the third-largest company in the world by market cap on November 30, 2026?",
+    "M18": "Will Apple be the second-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x19550af4cde45d8f5141ec03f8ca5bb9255fff3ff7ce9aaf39d4d557961034fe",
+    "0x46181b7d948c411016e517cc9502c4c7bb284bc6d61d390e0bf8bbc1c6c86cc6"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M2, M16)",
+   "markets": {
+    "M16": "Will Alphabet be the second-largest company in the world by market cap on November 30, 2026?",
+    "M2": "Will Alphabet be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x25b94ff5dcb793e6f671858298eeaee4bb7e28160142351ac1fc6cdfbb2d6e58",
+    "0x3281325a6cdbf92dd9bae4d4d399ba8573cdaf967ed28fdf9247f89f85d8f91b"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M3, M15)",
+   "markets": {
+    "M15": "Will TSMC be the second-largest company in the world by market cap on November 30, 2026?",
+    "M3": "Will TSMC be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x2ff801a466a92e9940e5d799eaf6f1bcb8bcb7fec9bbe4954e606c27ac716d34",
+    "0x60928e82fb4eed7ee9af528a82e821acf82638c61405bad0b46eadd576f84d2a"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M4, M13)",
+   "markets": {
+    "M13": "Will SpaceX be the second-largest company in the world by market cap on November 30, 2026?",
+    "M4": "Will SpaceX be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x0560e7e21fa579599b6e9ec88985ed5ff8b2d665af48569994bdd8f0ed4fc727",
+    "0x7c71976075ee0431f5333c870a8fbfaebf0d2633645c08ced853762abb6d4a43"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M5, M12)",
+   "markets": {
+    "M12": "Will Tesla be the second-largest company in the world by market cap on November 30, 2026?",
+    "M5": "Will Tesla be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x047745971021dd6308152c2f2369c787de8ce72cf36e4ae56f1f2afbdc44a6d4",
+    "0xa635cd651b9a90a3b4d8486cb2bda3f461d800d009a4f823a04cac8bbd84742a"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M6, M17)",
+   "markets": {
+    "M17": "Will Amazon be the second-largest company in the world by market cap on November 30, 2026?",
+    "M6": "Will Amazon be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x3bbb1dc6276f96411c1ce857d0ae83634a3c987f90f9dbeed669b3f605fc9437",
+    "0xa7fa9c3586a6af0beb0baa483956ddb9bf7683712a7747801d7ef523d85bf01d"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M7, M20)",
+   "markets": {
+    "M20": "Will Microsoft be the second-largest company in the world by market cap on November 30, 2026?",
+    "M7": "Will Microsoft be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x766afa9a398fb8c4502e0c562f1ee591babd02b0dfa75aae11f324221d08b80b",
+    "0xb7f81a401f6cd82442e9576bf17049f239b04cacebaf3341db28352803811575"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M8, M22)",
+   "markets": {
+    "M22": "Will NVIDIA be the second-largest company in the world by market cap on November 30, 2026?",
+    "M8": "Will NVIDIA be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x9543fdb0f63767dfef7a023fa3e314e7e2987d1a017a212d228919afb16a53ef",
+    "0xba06aa8c40122a8778bfe147df224415ffefd5c559c305d12067212d38f77a6e"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M9, M21)",
+   "markets": {
+    "M21": "Will Meta be the second-largest company in the world by market cap on November 30, 2026?",
+    "M9": "Will Meta be the third-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x7c12a24723d6895c208e2a3c571ec52181cc17bb447a61393766266f27411c25",
+    "0xd1351f08d27f2cbff5b126a3d17164d8a8c7bf24eb56391a81523bb20ed4804c"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M10, M19)",
+   "markets": {
+    "M10": "Will Broadcom be the third-largest company in the world by market cap on November 30, 2026?",
+    "M19": "Will Broadcom be the second-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x71b2debb54528755ebfecb96f9c75af1aa46ada7ea5a94d179dc76cb8220cc42",
+    "0xd4e02987647f61e42eb63e0c4bb65793b4943f3d7c00741663c3e9909d871366"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "group": "x030",
+   "constraint": "at_most_one(M11, M14)",
+   "markets": {
+    "M11": "Will Saudi Aramco be the third-largest company in the world by market cap on November 30, 2026?",
+    "M14": "Will Saudi Aramco be the second-largest company in the world by market cap on November 30, 2026?"
+   },
+   "cids": [
+    "0x07bdd76fa0914ed482b00e410af85370973e80cef84eb0888fd0b4401624d7a9",
+    "0xf099f42746f2d9ca46428257efda6e7be53cae2f7357495ad31cca626031cb36"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E097",
+    "E206"
+   ],
+   "group": "x031",
+   "constraint": "M9 -> M11",
+   "markets": {
+    "M11": "Will the 5-year Treasury yield dip below 4.35% before 2027?",
+    "M9": "Will the 5-year Treasury yield dip below 4.33% in November?"
+   },
+   "cids": [
+    "0x36e9b793d1bd2ab2eaf577609374eb46037a8e2d38c259f8c25507ae780b0d07",
+    "0xf9333cab4f26317204cb818740ad8fa87f993d4d13e36046248e76d3e5aa138f"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E097",
+    "E206"
+   ],
+   "group": "x031",
+   "constraint": "M1 -> M15",
+   "markets": {
+    "M1": "Will the 5-year Treasury yield dip below 4.37% in November?",
+    "M15": "Will the 5-year Treasury yield dip below 4.40% before 2027?"
+   },
+   "cids": [
+    "0x074c7a3b5db56865dd90d109a9788e36fb48174059fede2b02a7ace42f8b701c",
+    "0x8d531109232b328d5b6b93448630fe9da77f1bd9fda341c4be446457bbf9986e"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E097",
+    "E206"
+   ],
+   "group": "x031",
+   "constraint": "M7 -> M14",
+   "markets": {
+    "M14": "Will the 5-year Treasury yield dip below 4.45% before 2027?",
+    "M7": "Will the 5-year Treasury yield dip below 4.41% in November?"
+   },
+   "cids": [
+    "0x696f452c786fbb6017c29be17d0d91cdf504983acdc5e8a501e2736a155bba18",
+    "0xa0cb901f9c6f6a854b73b56ba5dd8aa329c3ac4a74fbecf13d8c57357dca7ce0"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E097",
+    "E206"
+   ],
+   "group": "x031",
+   "constraint": "M3 -> M14",
+   "markets": {
+    "M14": "Will the 5-year Treasury yield dip below 4.45% before 2027?",
+    "M3": "Will the 5-year Treasury yield dip below 4.44% in November?"
+   },
+   "cids": [
+    "0x54ea7747faa550843e7c531bfb2e63c0ce6fa81536ef8f771f4f1cfad35598d8",
+    "0x696f452c786fbb6017c29be17d0d91cdf504983acdc5e8a501e2736a155bba18"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E097",
+    "E206"
+   ],
+   "group": "x031",
+   "constraint": "M8 -> M10",
+   "markets": {
+    "M10": "Will the 5-year Treasury yield dip below 4.50% before 2027?",
+    "M8": "Will the 5-year Treasury yield dip below 4.47% in November?"
+   },
+   "cids": [
+    "0x334931805ae11470f59f662e303a65f7c196e2f934749b3fcf0540c959b27b5a",
+    "0xf38a5f53d1c34fa04113b4a9494be25f086e2616256645fc3b0c27bfaf65d744"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E097",
+    "E206"
+   ],
+   "group": "x031",
+   "constraint": "M6 -> M10",
+   "markets": {
+    "M10": "Will the 5-year Treasury yield dip below 4.50% before 2027?",
+    "M6": "Will the 5-year Treasury yield dip below 4.50% in November?"
+   },
+   "cids": [
+    "0x334931805ae11470f59f662e303a65f7c196e2f934749b3fcf0540c959b27b5a",
+    "0x977b1e155b43c11376b407381c928b34b8c36224acda566eab23442218794640"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E097",
+    "E206"
+   ],
+   "group": "x031",
+   "constraint": "M5 -> M19",
+   "markets": {
+    "M19": "Will the 5-year Treasury yield dip below 4.55% before 2027?",
+    "M5": "Will the 5-year Treasury yield dip below 4.53% in November?"
+   },
+   "cids": [
+    "0x5eeccbbc6a677c4087a6c13229d7e27677e25b412b3d638e2fa5ed7a44d1b7d0",
+    "0xf4123c71f7f1b37d53be909c409a4d5503e7988ff0d21106d2fefefac055cd30"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M5 -> M7",
+   "markets": {
+    "M5": "Will the 5-year Treasury yield hit 5.17% in November?",
+    "M7": "Will the 5-year Treasury yield hit 5.15% before 2027?"
+   },
+   "cids": [
+    "0x75fe53f55d40082ae061ef50c1af81f79592e397ccee2332de070072fe55d0c9",
+    "0xb6c731aa956d360d1699af9207806d42901a6accb12067e82c16b12bd2149886"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M5 -> M8",
+   "markets": {
+    "M5": "Will the 5-year Treasury yield hit 5.17% in November?",
+    "M8": "Will the 5-year Treasury yield hit 5.10% before 2027?"
+   },
+   "cids": [
+    "0x8934fde98c0de180274d65947e23dd30d5d2fd12b7b89f008d635cf5b87917aa",
+    "0xb6c731aa956d360d1699af9207806d42901a6accb12067e82c16b12bd2149886"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M5 -> M10",
+   "markets": {
+    "M10": "Will the 5-year Treasury yield hit 5.05% before 2027?",
+    "M5": "Will the 5-year Treasury yield hit 5.17% in November?"
+   },
+   "cids": [
+    "0xb6c731aa956d360d1699af9207806d42901a6accb12067e82c16b12bd2149886",
+    "0xe83778c342c966289dbbc33bbc53851ae057ed77b8e497fd8aaf0fb1142f3b5a"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M5 -> M6",
+   "markets": {
+    "M5": "Will the 5-year Treasury yield hit 5.17% in November?",
+    "M6": "Will the 5-year Treasury yield hit 5.00% before 2027?"
+   },
+   "cids": [
+    "0x240a543e8137917193717da1217bc549cd9c5b35a92dd03e427e0637e5ad6d27",
+    "0xb6c731aa956d360d1699af9207806d42901a6accb12067e82c16b12bd2149886"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M1 -> M8",
+   "markets": {
+    "M1": "Will the 5-year Treasury yield hit 5.12% in November?",
+    "M8": "Will the 5-year Treasury yield hit 5.10% before 2027?"
+   },
+   "cids": [
+    "0x4e81bfdb85b4c7a40e942f94c49da0588de19ada074e92a98d7f5e0d06ff4cd2",
+    "0x8934fde98c0de180274d65947e23dd30d5d2fd12b7b89f008d635cf5b87917aa"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M1 -> M10",
+   "markets": {
+    "M1": "Will the 5-year Treasury yield hit 5.12% in November?",
+    "M10": "Will the 5-year Treasury yield hit 5.05% before 2027?"
+   },
+   "cids": [
+    "0x4e81bfdb85b4c7a40e942f94c49da0588de19ada074e92a98d7f5e0d06ff4cd2",
+    "0xe83778c342c966289dbbc33bbc53851ae057ed77b8e497fd8aaf0fb1142f3b5a"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M1 -> M6",
+   "markets": {
+    "M1": "Will the 5-year Treasury yield hit 5.12% in November?",
+    "M6": "Will the 5-year Treasury yield hit 5.00% before 2027?"
+   },
+   "cids": [
+    "0x240a543e8137917193717da1217bc549cd9c5b35a92dd03e427e0637e5ad6d27",
+    "0x4e81bfdb85b4c7a40e942f94c49da0588de19ada074e92a98d7f5e0d06ff4cd2"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M3 -> M10",
+   "markets": {
+    "M10": "Will the 5-year Treasury yield hit 5.05% before 2027?",
+    "M3": "Will the 5-year Treasury yield hit 5.07% in November?"
+   },
+   "cids": [
+    "0x820905804e405603070d367dc54d905457c5e99d25617b9dcd984560190716b7",
+    "0xe83778c342c966289dbbc33bbc53851ae057ed77b8e497fd8aaf0fb1142f3b5a"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M3 -> M6",
+   "markets": {
+    "M3": "Will the 5-year Treasury yield hit 5.07% in November?",
+    "M6": "Will the 5-year Treasury yield hit 5.00% before 2027?"
+   },
+   "cids": [
+    "0x240a543e8137917193717da1217bc549cd9c5b35a92dd03e427e0637e5ad6d27",
+    "0x820905804e405603070d367dc54d905457c5e99d25617b9dcd984560190716b7"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "group": "x032",
+   "constraint": "M4 -> M6",
+   "markets": {
+    "M4": "Will the 5-year Treasury yield hit 5.03% in November?",
+    "M6": "Will the 5-year Treasury yield hit 5.00% before 2027?"
+   },
+   "cids": [
+    "0x240a543e8137917193717da1217bc549cd9c5b35a92dd03e427e0637e5ad6d27",
+    "0x8d61236617b5bdc869df1edfa81b20994eea29de32659fabff8bfcd3b53299d4"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M6 -> M15",
+   "markets": {
+    "M15": "Will the 30-year Treasury yield dip below 5.00% before 2027?",
+    "M6": "Will the 30-year Treasury yield dip below 4.96% in November?"
+   },
+   "cids": [
+    "0x7ab265e9a58ec0156aea39a95b14676a02e1a51496fe8f9e46753a41f75c5be3",
+    "0x8ccde12a75d0e5da055ed79f5a0e4d986336408a4c7ef0f3b1a76adb33809efb"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M5 -> M15",
+   "markets": {
+    "M15": "Will the 30-year Treasury yield dip below 5.00% before 2027?",
+    "M5": "Will the 30-year Treasury yield dip below 4.99% in November?"
+   },
+   "cids": [
+    "0x6c6ba1e7ae2564a0244db92585cc47a2ffe1df1729e57dd96d7aa989ccf3fc63",
+    "0x7ab265e9a58ec0156aea39a95b14676a02e1a51496fe8f9e46753a41f75c5be3"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M1 -> M12",
+   "markets": {
+    "M1": "Will the 30-year Treasury yield dip below 5.02% in November?",
+    "M12": "Will the 30-year Treasury yield dip below 5.05% before 2027?"
+   },
+   "cids": [
+    "0x31b0f36bcd6d0763587dbe5bb2bb78f310241c8575b4ae9fd11e2ec79eb778ea",
+    "0x4461c900715c311e70ebcfe25267ad1d63f5df1fefe391ef15240cda44fe575f"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M8 -> M12",
+   "markets": {
+    "M12": "Will the 30-year Treasury yield dip below 5.05% before 2027?",
+    "M8": "Will the 30-year Treasury yield dip below 5.05% in November?"
+   },
+   "cids": [
+    "0x4461c900715c311e70ebcfe25267ad1d63f5df1fefe391ef15240cda44fe575f",
+    "0xf246a57bbb8ee4fddc0a3307819ea714e7301d3d722f4a5be3b83983f94a26df"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M2 -> M13",
+   "markets": {
+    "M13": "Will the 30-year Treasury yield dip below 5.10% before 2027?",
+    "M2": "Will the 30-year Treasury yield dip below 5.08% in November?"
+   },
+   "cids": [
+    "0x342c91beb67aa5273a703b8457c0363e94153e1c1ffdcc7f73a24440b1f22b24",
+    "0x59be54505cd36e662b07939039e13c12ad757ae8a79183ef3fa3ebdd1c67608f"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M4 -> M14",
+   "markets": {
+    "M14": "Will the 30-year Treasury yield dip below 5.15% before 2027?",
+    "M4": "Will the 30-year Treasury yield dip below 5.11% in November?"
+   },
+   "cids": [
+    "0x5adc169f91a4b0c52574b42e26ed3e9ecc076f39048b0dc541ed51a27ce5d3e7",
+    "0x68a180ed856f8cca423d4ead77691be2468b73c519b4078865d177000a96a208"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M3 -> M14",
+   "markets": {
+    "M14": "Will the 30-year Treasury yield dip below 5.15% before 2027?",
+    "M3": "Will the 30-year Treasury yield dip below 5.14% in November?"
+   },
+   "cids": [
+    "0x38190acab2c6286ace45c3b6a6d06b549a5cc3e9262e841f5c880579a8735ada",
+    "0x68a180ed856f8cca423d4ead77691be2468b73c519b4078865d177000a96a208"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M9 -> M17",
+   "markets": {
+    "M17": "Will the 30-year Treasury yield dip below 5.20% before 2027?",
+    "M9": "Will the 30-year Treasury yield dip below 5.17% in November?"
+   },
+   "cids": [
+    "0xb30a9b4cd13eb8f6ea55ba8f836cd89d9d112cd422a1cd7b762329ef1cba70df",
+    "0xfbf7e1b3e855ad1568804a1705b5e72882d6658f37cd108ca731053880a52ded"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "group": "x033",
+   "constraint": "M7 -> M17",
+   "markets": {
+    "M17": "Will the 30-year Treasury yield dip below 5.20% before 2027?",
+    "M7": "Will the 30-year Treasury yield dip below 5.20% in November?"
+   },
+   "cids": [
+    "0xa079fccdc94fac92d1dacff949a19071b7e198c53a16126d9ecacf8525c8f32d",
+    "0xb30a9b4cd13eb8f6ea55ba8f836cd89d9d112cd422a1cd7b762329ef1cba70df"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E100",
+    "E203"
+   ],
+   "group": "x034",
+   "constraint": "M2 -> M12",
+   "markets": {
+    "M12": "Will the 30-year Treasury yield hit 5.70% before 2027?",
+    "M2": "Will the 30-year Treasury yield hit 5.73% in November?"
+   },
+   "cids": [
+    "0x5a8c03b78fdd17bd83d95f48afd6162797e999ebb0b319c7f015af7b2548abbf",
+    "0xda546092a75bd4894ddacb2aba229d1bd71f2735107cd0821bbe64225c2d45cb"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E100",
+    "E203"
+   ],
+   "group": "x034",
+   "constraint": "M6 -> M11",
+   "markets": {
+    "M11": "Will the 30-year Treasury yield hit 5.60% before 2027?",
+    "M6": "Will the 30-year Treasury yield hit 5.61% in November?"
+   },
+   "cids": [
+    "0xa41bae4f00d92a09a3165a358777c80b19b11d8f7a0e4ae7666ff1c2fde78da0",
+    "0xd890d14db469342993029280ae0ba98a45fbc63de128990295c09984e09a6226"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E100",
+    "E203"
+   ],
+   "group": "x034",
+   "constraint": "M1 -> M10",
+   "markets": {
+    "M1": "Will the 30-year Treasury yield hit 5.53% in November?",
+    "M10": "Will the 30-year Treasury yield hit 5.50% before 2027?"
+   },
+   "cids": [
+    "0x20d48b5eedf343e438600aab425f18ad8afb0a3b09368a23085948eeaaab0be0",
+    "0x56470b680e8a61b00f5a688cfede0525969568f0f56a3cfd4002d7b4dad06296"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E101",
+    "E188"
+   ],
+   "group": "x035",
+   "constraint": "M8 -> M13",
+   "markets": {
+    "M13": "Will the 10-year Treasury yield dip below 4.6% before 2027?",
+    "M8": "Will the 10-year Treasury yield dip below 4.57% in November?"
+   },
+   "cids": [
+    "0x1fe6d77fdefb404ad02e08544db5e8d270fe91443d6daf068e08b53661c56715",
+    "0xf4fae6f736e003e7721efa43d386cfe2c6d9927874079177b358cc3865b681a1"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E101",
+    "E188"
+   ],
+   "group": "x035",
+   "constraint": "M8 -> M16",
+   "markets": {
+    "M16": "Will the 10-year Treasury yield dip below 4.7% before 2027?",
+    "M8": "Will the 10-year Treasury yield dip below 4.57% in November?"
+   },
+   "cids": [
+    "0x2e752b255c47874ce91a6c7aa4ecde625d19b6314cb7b65fd8560b4434dbf0e9",
+    "0xf4fae6f736e003e7721efa43d386cfe2c6d9927874079177b358cc3865b681a1"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E101",
+    "E188"
+   ],
+   "group": "x035",
+   "constraint": "M3 -> M16",
+   "markets": {
+    "M16": "Will the 10-year Treasury yield dip below 4.7% before 2027?",
+    "M3": "Will the 10-year Treasury yield dip below 4.61% in November?"
+   },
+   "cids": [
+    "0x2e752b255c47874ce91a6c7aa4ecde625d19b6314cb7b65fd8560b4434dbf0e9",
+    "0x8980dc9e55e471ef6cf28bd6aa43c9cada9377f0980fdc330aadf1176c00b038"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E101",
+    "E188"
+   ],
+   "group": "x035",
+   "constraint": "M5 -> M16",
+   "markets": {
+    "M16": "Will the 10-year Treasury yield dip below 4.7% before 2027?",
+    "M5": "Will the 10-year Treasury yield dip below 4.64% in November?"
+   },
+   "cids": [
+    "0x2e752b255c47874ce91a6c7aa4ecde625d19b6314cb7b65fd8560b4434dbf0e9",
+    "0xb98f28718f083fbe380f4acb93276f98ceb0dec27458f6c10169315c3e4dc9ed"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E101",
+    "E188"
+   ],
+   "group": "x035",
+   "constraint": "M1 -> M16",
+   "markets": {
+    "M1": "Will the 10-year Treasury yield dip below 4.67% in November?",
+    "M16": "Will the 10-year Treasury yield dip below 4.7% before 2027?"
+   },
+   "cids": [
+    "0x2a732f10473d2531665a12eabb912bedda73e2896a83b1a254419d52f08b922d",
+    "0x2e752b255c47874ce91a6c7aa4ecde625d19b6314cb7b65fd8560b4434dbf0e9"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E101",
+    "E188"
+   ],
+   "group": "x035",
+   "constraint": "M4 -> M16",
+   "markets": {
+    "M16": "Will the 10-year Treasury yield dip below 4.7% before 2027?",
+    "M4": "Will the 10-year Treasury yield dip below 4.70% in November?"
+   },
+   "cids": [
+    "0x2e752b255c47874ce91a6c7aa4ecde625d19b6314cb7b65fd8560b4434dbf0e9",
+    "0x96471e96ddc495d1d5912e1438d7d5af7595bbc7dd79fb811fb02a05800bcb02"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E102",
+    "E187"
+   ],
+   "group": "x036",
+   "constraint": "M1 -> M11",
+   "markets": {
+    "M1": "Will the 10-year Treasury yield hit 5.38% in November?",
+    "M11": "Will the 10-year Treasury yield hit 5.3% before 2027?"
+   },
+   "cids": [
+    "0x3f0841afd6d91f160ee3f2627de8eefd4995d90354dd5eaf832d06fec1892dd3",
+    "0xba7cafaad7a16eb6f9df2905bd063b2ce8ef271a0b7e9a2c0354a38c930ebf73"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E102",
+    "E187"
+   ],
+   "group": "x036",
+   "constraint": "M6 -> M11",
+   "markets": {
+    "M11": "Will the 10-year Treasury yield hit 5.3% before 2027?",
+    "M6": "Will the 10-year Treasury yield hit 5.33% in November?"
+   },
+   "cids": [
+    "0xba7cafaad7a16eb6f9df2905bd063b2ce8ef271a0b7e9a2c0354a38c930ebf73",
+    "0xf7bb1c1dda13210a7a7060653e7317abedb79718a10d1a02f43631a16a076fc7"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E121",
+    "E184"
+   ],
+   "group": "x037",
+   "constraint": "M1 -> M9 or M10",
+   "markets": {
+    "M1": "Will the Fed hike-hike-pause in the next three decisions (Dec-Jan-Mar)?",
+    "M10": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+    "M9": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x279208e845b9601db9b4aef96ef3f709b6a89af9445e1cb040307b6f2f378130",
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E184"
+   ],
+   "group": "x037",
+   "constraint": "M3 -> M9 or M10",
+   "markets": {
+    "M10": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+    "M3": "Will the Fed hike-pause-hike in the next three decisions (Dec-Jan-Mar)?",
+    "M9": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x7e684ab115c59cfeb76baa20c74c6c1fce3d68c06d9e8c2e68334a2cedb4c658",
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E184"
+   ],
+   "group": "x037",
+   "constraint": "M4 -> M9 or M10",
+   "markets": {
+    "M10": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+    "M4": "Will the Fed hike-hike-hike in the next three decisions (Dec-Jan-Mar)?",
+    "M9": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+    "0xc98928904d91c44bdc4af3d70d0e08f1199aa8aae3e879e197ae38f0e93eab44"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E184"
+   ],
+   "group": "x037",
+   "constraint": "M5 -> M9 or M10",
+   "markets": {
+    "M10": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+    "M5": "Will the Fed hike-pause-pause in the next three decisions (Dec-Jan-Mar)?",
+    "M9": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+    "0xca515688259e095c8940ae295e750582607b146f2802c7cfde30387fa340da15"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E184"
+   ],
+   "group": "x037",
+   "constraint": "M7 -> M9 or M10",
+   "markets": {
+    "M10": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+    "M7": "Will the Fed hike-pause-cut in the next three decisions (Dec-Jan-Mar)?",
+    "M9": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+    "0xfc27fb9dbd5a286b79a9f3a6541fd00e481123e22a6c968158d28907381a7dee"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E184"
+   ],
+   "group": "x037",
+   "constraint": "M2 -> M8",
+   "markets": {
+    "M2": "Will the Fed pause-pause-cut in the next three decisions (Dec-Jan-Mar)?",
+    "M8": "Will there be no change in Fed interest rates after the December 2026 meeting?"
+   },
+   "cids": [
+    "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0",
+    "0x7400b325a10902e7db540233a1e517c86b3218ba53826cf1403187033e7f8615"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E185"
+   ],
+   "group": "x038",
+   "constraint": "M2 -> M11",
+   "markets": {
+    "M11": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+    "M2": "Will the Fed pause-pause-cut in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x7400b325a10902e7db540233a1e517c86b3218ba53826cf1403187033e7f8615",
+    "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E185"
+   ],
+   "group": "x038",
+   "constraint": "M3 -> M11",
+   "markets": {
+    "M11": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+    "M3": "Will the Fed hike-pause-hike in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0x7e684ab115c59cfeb76baa20c74c6c1fce3d68c06d9e8c2e68334a2cedb4c658",
+    "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E185"
+   ],
+   "group": "x038",
+   "constraint": "M5 -> M11",
+   "markets": {
+    "M11": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+    "M5": "Will the Fed hike-pause-pause in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0xca515688259e095c8940ae295e750582607b146f2802c7cfde30387fa340da15",
+    "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E185"
+   ],
+   "group": "x038",
+   "constraint": "M7 -> M11",
+   "markets": {
+    "M11": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+    "M7": "Will the Fed hike-pause-cut in the next three decisions (Dec-Jan-Mar)?"
+   },
+   "cids": [
+    "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
+    "0xfc27fb9dbd5a286b79a9f3a6541fd00e481123e22a6c968158d28907381a7dee"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E185"
+   ],
+   "group": "x038",
+   "constraint": "M1 -> M10 or M9",
+   "markets": {
+    "M1": "Will the Fed hike-hike-pause in the next three decisions (Dec-Jan-Mar)?",
+    "M10": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+    "M9": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?"
+   },
+   "cids": [
+    "0x21cd6160d9de634104b719d50afa4a8ebfa3d0cd10609bf752c77b66f7bbd6a7",
+    "0x279208e845b9601db9b4aef96ef3f709b6a89af9445e1cb040307b6f2f378130",
+    "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E185"
+   ],
+   "group": "x038",
+   "constraint": "M4 -> M10 or M9",
+   "markets": {
+    "M10": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+    "M4": "Will the Fed hike-hike-hike in the next three decisions (Dec-Jan-Mar)?",
+    "M9": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?"
+   },
+   "cids": [
+    "0x21cd6160d9de634104b719d50afa4a8ebfa3d0cd10609bf752c77b66f7bbd6a7",
+    "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4",
+    "0xc98928904d91c44bdc4af3d70d0e08f1199aa8aae3e879e197ae38f0e93eab44"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E121",
+    "E185"
+   ],
+   "group": "x038",
+   "constraint": "M8 or M12 -> M6",
+   "markets": {
+    "M12": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
+    "M6": "Will the Fed decide differently in the next three decisions (Dec-Jan-Mar)?",
+    "M8": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?"
+   },
+   "cids": [
+    "0x0bbe79a986a3f84ea82ebe714159fcfaa488f80df878599e2cd9297ea57ee60f",
+    "0xeaee6b7a3bc466ffafb18b39567c02387811d50ddcbeab2c1657cd7390c0d7f5",
+    "0xfd0fb47daa40f79ed1bd8a0645d028c4583391b70860e4447f93b3b9fe797865"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E122",
+    "E157"
+   ],
+   "group": "x040",
+   "constraint": "M8 -> M5",
+   "markets": {
+    "M5": "Will US unemployment reach at least 5.0% in 2026?",
+    "M8": "Will the US economy have slack at the end of 2026?"
+   },
+   "cids": [
+    "0x53ba15f24a0194c2ef422cc023d26e86ab03a7fd36a62cb8c0eacf5c2a22cae0",
+    "0xf7cb64502151bde17648b90f53abc3e5338b4193d14a636e225dffcb245b5c16"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E122",
+    "E157"
+   ],
+   "group": "x040",
+   "constraint": "M9 -> M5",
+   "markets": {
+    "M5": "Will US unemployment reach at least 5.0% in 2026?",
+    "M9": "Will the US economy be in stagflation at the end of 2026?"
+   },
+   "cids": [
+    "0x9b1804352d6246bc8b609bc05a3021134269c133bda15e76e05f844539b59774",
+    "0xf7cb64502151bde17648b90f53abc3e5338b4193d14a636e225dffcb245b5c16"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E123",
+    "E124"
+   ],
+   "group": "x041",
+   "constraint": "M3 -> M9",
+   "markets": {
+    "M3": "Will the US national average gas price be $3.8400+ on November 16?",
+    "M9": "Will US gas hit $3.84 (High) the week of November 16?"
+   },
+   "cids": [
+    "0x2133040ebd05f10c4f2207e192ba575101b99f4eb689e3e69e43c4b7ff994d5c",
+    "0x544f0aaae4d4f21df52de73cdfdd1dd7ed8448d641828417c4560e7b9c8ab5c9"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E123",
+    "E124"
+   ],
+   "group": "x041",
+   "constraint": "M6 -> M18",
+   "markets": {
+    "M18": "Will US gas hit $3.80 (Low) the week of November 16?",
+    "M6": "Will the US national average gas price be less than $3.8000 on November 16?"
+   },
+   "cids": [
+    "0xf3f70207ded42ea3e11914ab24af3bf907239a10a57c99ee3b0d553517947354",
+    "0xfb80dbacf0939e977f146b1c25b3d9279c9de3900ddb3f0b854d4bc24d0bbb10"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E123",
+    "E124"
+   ],
+   "group": "x041",
+   "constraint": "M2 -> M16",
+   "markets": {
+    "M16": "Will US gas hit $3.82 (Low) the week of November 16?",
+    "M2": "Will the US national average gas price be between $3.8000 and $3.8099 on November 16?"
+   },
+   "cids": [
+    "0x249b028e05b2448b08f145a2006b439a62c0485bbf0c3c6336c89f27482e85d4",
+    "0xe004ba1e5f4850530fdfccad48227b30a10a54ae6033021f976b61346d4ac58e"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E123",
+    "E124"
+   ],
+   "group": "x041",
+   "constraint": "M5 -> M16",
+   "markets": {
+    "M16": "Will US gas hit $3.82 (Low) the week of November 16?",
+    "M5": "Will the US national average gas price be between $3.8100 and $3.8199 on November 16?"
+   },
+   "cids": [
+    "0xe004ba1e5f4850530fdfccad48227b30a10a54ae6033021f976b61346d4ac58e",
+    "0xe414f7d2b8ffd01e1eb522540e0677d777b1c1beef16d65215239391ba32d845"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E135",
+    "E140"
+   ],
+   "group": "x042",
+   "constraint": "M8 <-> not M12",
+   "markets": {
+    "M12": "Will the official USD to ARS exchange rate be less than 1600.00 at the end of December 2026?",
+    "M8": "Will the official USD to ARS exchange rate be 1600.00 or higher at the end of December 2026?"
+   },
+   "cids": [
+    "0xb6e3089d9a6c38959e09c4d381be1966e6b818c7a1bc84de1da38363ea08fd4f",
+    "0xdc5cd3816f6273546e45c0db4cf10b6788119a5f28a7148fe3471a83d6360ca7"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E147",
+    "E148"
+   ],
+   "group": "x043",
+   "constraint": "M1 -> M2",
+   "markets": {
+    "M1": "Will Stripe acquire Paypal in 2026?",
+    "M2": "Will Stripe acquire any part of Paypal in 2026?"
+   },
+   "cids": [
+    "0x57eb29c8fc0e9bbb8b988d80a38276492e2ae412bca9a62af7da55fc59d993e0",
+    "0x74681cc13dc54fa347507d7ab57b66ea8c0e8c4ff9fb5a589583239c774f65aa"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E160",
+    "E196"
+   ],
+   "group": "x045",
+   "constraint": "M1 -> M2",
+   "markets": {
+    "M1": "US recession by end of 2026?",
+    "M2": "US recession by end of 2027?"
+   },
+   "cids": [
+    "0x3407f91ec33975dff75a9ef4054d40d1bf73a64fbb09a4b40026639f46f8a577",
+    "0xfdc73f10edf0266756686f35b5712cffa828b0940fc015e0426c76c934c2105d"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E162",
+    "E184"
+   ],
+   "group": "x046",
+   "constraint": "M18 -> not M10",
+   "markets": {
+    "M10": "Will no Fed rate cuts happen in 2026?",
+    "M18": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0xd4e77ba6f29fc093509d24f508631abd445ecf506bbdc9c4c80e60256a318527",
+    "0xf17ad24eb4ad57926495b114149c765b9b95bc286eadc91cbbfa901ceb10d0b8"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E162",
+    "E184"
+   ],
+   "group": "x046",
+   "constraint": "M17 -> not M10",
+   "markets": {
+    "M10": "Will no Fed rate cuts happen in 2026?",
+    "M17": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?"
+   },
+   "cids": [
+    "0xb9aee520bf51ac5f00b5c43e54ef9245bc9fcdef866ce8a33025f9a441cc651d",
+    "0xd4e77ba6f29fc093509d24f508631abd445ecf506bbdc9c4c80e60256a318527"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E176",
+    "E198"
+   ],
+   "group": "x049",
+   "constraint": "M1 -> M2",
+   "markets": {
+    "M1": "Will Trump cut long term capital gains tax before 2027?",
+    "M2": "Federal capital gains taxes be cut by 2026?"
+   },
+   "cids": [
+    "0x0e447f6d7435af8eb5ab4ff629d5b71c936062c9528de3dbaf1e0ff57cfdf8c5",
+    "0x366bbd0dcb0cd2fb21ae311838a6b4465f9d690743f945ec24db442a1c4dd1fc"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E184",
+    "E201"
+   ],
+   "group": "x051",
+   "constraint": "M6 -> M1",
+   "markets": {
+    "M1": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+    "M6": "Will the Fed Hike\u2013Pause\u2013Pause in the next three decisions (Sep\u2013Oct\u2013Dec)?"
+   },
+   "cids": [
+    "0x0803a58234321c233638a03d046447ed6915a5b94ca2e5ff01b215fd2ada868b",
+    "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E184",
+    "E201"
+   ],
+   "group": "x051",
+   "constraint": "M7 -> M2 or M3",
+   "markets": {
+    "M2": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+    "M3": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+    "M7": "Will the Fed Hike\u2013Pause\u2013Hike in the next three decisions (Sep\u2013Oct\u2013Dec)?"
+   },
+   "cids": [
+    "0x19383006e0698d09c73ce34cd933f10a4ac4fb51555d23b220969d1590828365",
+    "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+    "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e"
+   ],
+   "covered": false
+  },
+  {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "group": "x052",
+   "constraint": "at_most_one(M1, M14)",
+   "markets": {
+    "M1": "Will Tesla be the largest company in the world by market cap on December 31?",
+    "M14": "Will Tesla be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x1f403ffb53e114cbc81c5f07a0f3971886c67b67af7c260f0117d3f63ba54af4",
+    "0xb7760ea49836be32e7109175fb47e8393911ffc3f0ce22801a7e9fdeaaf2c753"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "group": "x052",
+   "constraint": "at_most_one(M2, M12)",
+   "markets": {
+    "M12": "Will Alphabet be the second-largest company in the world by market cap on December 31?",
+    "M2": "Will Alphabet be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x39676b9161ea372b38115423a5de8f700f1888c35dd0fb2be07d96510ec28f7c",
+    "0x94c02c64c9bcd04beb0dcbdc647f5a2badde6bdfb240ea452c455a7646b9d0dc"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "group": "x052",
+   "constraint": "at_most_one(M3, M11)",
+   "markets": {
+    "M11": "Will Apple be the second-largest company in the world by market cap on December 31?",
+    "M3": "Will Apple be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x55a5a4b50b7947482e95af8f638fa0b8d9a46740c5cd04c6799443e83565176a",
+    "0x5f6a7b61c0d5c70860e7538932e122a0392cc7f93ab568008770315883cc5de0"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "group": "x052",
+   "constraint": "at_most_one(M4, M15)",
+   "markets": {
+    "M15": "Will NVIDIA be the second-largest company in the world by market cap on December 31?",
+    "M4": "Will NVIDIA be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x684e5b72d4e407695397a79ed75ef37273c2655ca2548791a4153233d3744696",
+    "0xb90a585d0af393cc034eb1f506cb6630e4f98003763dcf6e97cc8031eac9cdf3"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "group": "x052",
+   "constraint": "at_most_one(M5, M17)",
+   "markets": {
+    "M17": "Will Microsoft be the second-largest company in the world by market cap on December 31?",
+    "M5": "Will Microsoft be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x6b978bfe3f8b58edd400556fa8d1f582d4b4f60d12286245af249fa8a6446bca",
+    "0xdd751986c995ee50b01b5fdcdc1ac5f3f017393494943f50958fff4105f2323b"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "group": "x052",
+   "constraint": "at_most_one(M6, M9)",
+   "markets": {
+    "M6": "Will Saudi Aramco be the largest company in the world by market cap on December 31?",
+    "M9": "Will Saudi Aramco be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x2d2b5431a64c1eeb4aaf58df60b6f0d6a96d2043fcbbaef7d38190bf855dbf03",
+    "0x899f8c70dae5b6d09a19ebe324e248ce8bf48002f06216fa7d937b935f4c1734"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "group": "x052",
+   "constraint": "at_most_one(M7, M13)",
+   "markets": {
+    "M13": "Will Amazon be the second-largest company in the world by market cap on December 31?",
+    "M7": "Will Amazon be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0xa0bc0c7db051defd2425c4d79fbfa1a0252cec4a987572562038a090922d412e",
+    "0xa68af33013c75dd47a862b30fcb8aa3005ef5fa2fb68311e55c1e5a090310327"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "group": "x052",
+   "constraint": "at_most_one(M8, M10)",
+   "markets": {
+    "M10": "Will SpaceX be the second-largest company in the world by market cap on December 31?",
+    "M8": "Will SpaceX be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x3c1bd5c2d7093ed163342da2dab2ede58f690bcfc0853dd376037098ce2c587c",
+    "0xa226daf1b12a3c4f7ff6c71c4cf6cd1e51d31833ff49a67210ed81db5a813574"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "group": "x053",
+   "constraint": "at_most_one(M1, M17)",
+   "markets": {
+    "M1": "Will Tesla be the largest company in the world by market cap on December 31?",
+    "M17": "Will Tesla be the third-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x1f403ffb53e114cbc81c5f07a0f3971886c67b67af7c260f0117d3f63ba54af4",
+    "0xfd41d7b90d4a56b0fb46f144a29b9b5dffdfb15bed248edec7b96eaf1c4e0a0c"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "group": "x053",
+   "constraint": "at_most_one(M2, M15)",
+   "markets": {
+    "M15": "Will Alphabet be the third-largest company in the world by market cap on December 31?",
+    "M2": "Will Alphabet be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x39676b9161ea372b38115423a5de8f700f1888c35dd0fb2be07d96510ec28f7c",
+    "0xd3e48c21dfeeedf4ef53ce5a850223f851975a8766196696a07eef0ea68dabc8"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "group": "x053",
+   "constraint": "at_most_one(M3, M13)",
+   "markets": {
+    "M13": "Will Apple be the third-largest company in the world by market cap on December 31?",
+    "M3": "Will Apple be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x55a5a4b50b7947482e95af8f638fa0b8d9a46740c5cd04c6799443e83565176a",
+    "0x808f8504753545401b096f1e53d6a519b83af31bebd8656a1b3c7e0b4aeee73c"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "group": "x053",
+   "constraint": "at_most_one(M4, M9)",
+   "markets": {
+    "M4": "Will NVIDIA be the largest company in the world by market cap on December 31?",
+    "M9": "Will NVIDIA be the third-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x2150a1cd14f1fd0aaf092f74bb38c4adc17c0e876e62b1a24f79f1ab66ad2871",
+    "0x684e5b72d4e407695397a79ed75ef37273c2655ca2548791a4153233d3744696"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "group": "x053",
+   "constraint": "at_most_one(M5, M14)",
+   "markets": {
+    "M14": "Will Microsoft be the third-largest company in the world by market cap on December 31?",
+    "M5": "Will Microsoft be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x6b978bfe3f8b58edd400556fa8d1f582d4b4f60d12286245af249fa8a6446bca",
+    "0x9f5001a1e6542f81fc296bfcf73764a1c7ab2767d8c036441ab222a01da585e9"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "group": "x053",
+   "constraint": "at_most_one(M6, M16)",
+   "markets": {
+    "M16": "Will Saudi Aramco be the third-largest company in the world by market cap on December 31?",
+    "M6": "Will Saudi Aramco be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x899f8c70dae5b6d09a19ebe324e248ce8bf48002f06216fa7d937b935f4c1734",
+    "0xe8c3b22d9bced7d4de3a28fcbcd71c29ce6f62270f5095f375df77369cbc2cee"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "group": "x053",
+   "constraint": "at_most_one(M7, M10)",
+   "markets": {
+    "M10": "Will Amazon be the third-largest company in the world by market cap on December 31?",
+    "M7": "Will Amazon be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x2767f1d61a14589ac2734d4816db07ee6ac93dae0bb88e19e1c4397bb1d9a60f",
+    "0xa0bc0c7db051defd2425c4d79fbfa1a0252cec4a987572562038a090922d412e"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "group": "x053",
+   "constraint": "at_most_one(M8, M12)",
+   "markets": {
+    "M12": "Will SpaceX be the third-largest company in the world by market cap on December 31?",
+    "M8": "Will SpaceX be the largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x47ac87778d1661bc57319bc7984b9ca0a0e50c1f21490708b4c493f877b31940",
+    "0xa226daf1b12a3c4f7ff6c71c4cf6cd1e51d31833ff49a67210ed81db5a813574"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E190",
+    "E192"
+   ],
+   "group": "x054",
+   "constraint": "M7 -> M3",
+   "markets": {
+    "M3": "Will US GDP growth in 2026 be less than 0.5%?",
+    "M7": "Negative GDP growth in 2026?"
+   },
+   "cids": [
+    "0x6ae072980c3a34f776b1bb0d252cff1222ebf223866c1097937d1c5b46274dca",
+    "0xd8c1b0a73653b1fb4fb6e8d13d0063d25810870d7ddf83e61fffb4de4522edf1"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M1, M17)",
+   "markets": {
+    "M1": "Will Saudi Aramco be the second-largest company in the world by market cap on December 31?",
+    "M17": "Will Saudi Aramco be the third-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x2d2b5431a64c1eeb4aaf58df60b6f0d6a96d2043fcbbaef7d38190bf855dbf03",
+    "0xe8c3b22d9bced7d4de3a28fcbcd71c29ce6f62270f5095f375df77369cbc2cee"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M2, M13)",
+   "markets": {
+    "M13": "Will SpaceX be the third-largest company in the world by market cap on December 31?",
+    "M2": "Will SpaceX be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x3c1bd5c2d7093ed163342da2dab2ede58f690bcfc0853dd376037098ce2c587c",
+    "0x47ac87778d1661bc57319bc7984b9ca0a0e50c1f21490708b4c493f877b31940"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M3, M14)",
+   "markets": {
+    "M14": "Will Apple be the third-largest company in the world by market cap on December 31?",
+    "M3": "Will Apple be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x5f6a7b61c0d5c70860e7538932e122a0392cc7f93ab568008770315883cc5de0",
+    "0x808f8504753545401b096f1e53d6a519b83af31bebd8656a1b3c7e0b4aeee73c"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M4, M16)",
+   "markets": {
+    "M16": "Will Alphabet be the third-largest company in the world by market cap on December 31?",
+    "M4": "Will Alphabet be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x94c02c64c9bcd04beb0dcbdc647f5a2badde6bdfb240ea452c455a7646b9d0dc",
+    "0xd3e48c21dfeeedf4ef53ce5a850223f851975a8766196696a07eef0ea68dabc8"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M5, M11)",
+   "markets": {
+    "M11": "Will Amazon be the third-largest company in the world by market cap on December 31?",
+    "M5": "Will Amazon be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x2767f1d61a14589ac2734d4816db07ee6ac93dae0bb88e19e1c4397bb1d9a60f",
+    "0xa68af33013c75dd47a862b30fcb8aa3005ef5fa2fb68311e55c1e5a090310327"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M6, M18)",
+   "markets": {
+    "M18": "Will Tesla be the third-largest company in the world by market cap on December 31?",
+    "M6": "Will Tesla be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0xb7760ea49836be32e7109175fb47e8393911ffc3f0ce22801a7e9fdeaaf2c753",
+    "0xfd41d7b90d4a56b0fb46f144a29b9b5dffdfb15bed248edec7b96eaf1c4e0a0c"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M7, M10)",
+   "markets": {
+    "M10": "Will NVIDIA be the third-largest company in the world by market cap on December 31?",
+    "M7": "Will NVIDIA be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x2150a1cd14f1fd0aaf092f74bb38c4adc17c0e876e62b1a24f79f1ab66ad2871",
+    "0xb90a585d0af393cc034eb1f506cb6630e4f98003763dcf6e97cc8031eac9cdf3"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M8, M12)",
+   "markets": {
+    "M12": "Will Broadcom be the third-largest company in the world by market cap on December 31?",
+    "M8": "Will Broadcom be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x4091cb706056d580171fcd31af7f14bdd459d9421d457a91aed148beeeca54ce",
+    "0xd32482f96a09c29f3f178fbc5b1523f2f4fc95bc30b7c6fe69806ea20b50b499"
+   ],
+   "covered": true
+  },
+  {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "group": "x055",
+   "constraint": "at_most_one(M9, M15)",
+   "markets": {
+    "M15": "Will Microsoft be the third-largest company in the world by market cap on December 31?",
+    "M9": "Will Microsoft be the second-largest company in the world by market cap on December 31?"
+   },
+   "cids": [
+    "0x9f5001a1e6542f81fc296bfcf73764a1c7ab2767d8c036441ab222a01da585e9",
+    "0xdd751986c995ee50b01b5fdcdc1ac5f3f017393494943f50958fff4105f2323b"
+   ],
+   "covered": true
+  }
+ ],
+ "pairs": {
+  "x001": {
+   "pair": [
+    "E001",
+    "E036"
+   ],
+   "titles": [
+    "ECB Interest Rates: December 2026",
+    "ECB rate cut in 2026?"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x002": {
+   "pair": [
+    "E003",
+    "E013"
+   ],
+   "titles": [
+    "Another Fed rate hike in 2026?",
+    "Fed decisions (Oct-Jan)"
+   ],
+   "cross": 2,
+   "covered": 2
+  },
+  "x003": {
+   "pair": [
+    "E003",
+    "E121"
+   ],
+   "titles": [
+    "Another Fed rate hike in 2026?",
+    "Fed decisions December 2026 to March 2027?"
+   ],
+   "cross": 5,
+   "covered": 5
+  },
+  "x004": {
+   "pair": [
+    "E003",
+    "E184"
+   ],
+   "titles": [
+    "Another Fed rate hike in 2026?",
+    "Fed Decision in December?"
+   ],
+   "cross": 2,
+   "covered": 0
+  },
+  "x005": {
+   "pair": [
+    "E003",
+    "E201"
+   ],
+   "titles": [
+    "Another Fed rate hike in 2026?",
+    "Fed decisions (Sep\u2013Dec)"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x006": {
+   "pair": [
+    "E008",
+    "E013"
+   ],
+   "titles": [
+    "Fed rate cut by...?",
+    "Fed decisions (Oct-Jan)"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x007": {
+   "pair": [
+    "E008",
+    "E049"
+   ],
+   "titles": [
+    "Fed rate cut by...?",
+    "Fed Decision in March?"
+   ],
+   "cross": 2,
+   "covered": 0
+  },
+  "x008": {
+   "pair": [
+    "E008",
+    "E051"
+   ],
+   "titles": [
+    "Fed rate cut by...?",
+    "Fed Decision in April?"
+   ],
+   "cross": 2,
+   "covered": 2
+  },
+  "x009": {
+   "pair": [
+    "E008",
+    "E121"
+   ],
+   "titles": [
+    "Fed rate cut by...?",
+    "Fed decisions December 2026 to March 2027?"
+   ],
+   "cross": 2,
+   "covered": 0
+  },
+  "x010": {
+   "pair": [
+    "E008",
+    "E162"
+   ],
+   "titles": [
+    "Fed rate cut by...?",
+    "How many Fed rate cuts in 2026?"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x011": {
+   "pair": [
+    "E008",
+    "E184"
+   ],
+   "titles": [
+    "Fed rate cut by...?",
+    "Fed Decision in December?"
+   ],
+   "cross": 2,
+   "covered": 0
+  },
+  "x012": {
+   "pair": [
+    "E008",
+    "E185"
+   ],
+   "titles": [
+    "Fed rate cut by...?",
+    "Fed Decision in January?"
+   ],
+   "cross": 2,
+   "covered": 0
+  },
+  "x013": {
+   "pair": [
+    "E008",
+    "E201"
+   ],
+   "titles": [
+    "Fed rate cut by...?",
+    "Fed decisions (Sep\u2013Dec)"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x014": {
+   "pair": [
+    "E012",
+    "E154"
+   ],
+   "titles": [
+    "US bank failure by December 31, 2026?",
+    "Which banks will fail by end of 2026?"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x015": {
+   "pair": [
+    "E013",
+    "E121"
+   ],
+   "titles": [
+    "Fed decisions (Oct-Jan)",
+    "Fed decisions December 2026 to March 2027?"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x016": {
+   "pair": [
+    "E013",
+    "E184"
+   ],
+   "titles": [
+    "Fed decisions (Oct-Jan)",
+    "Fed Decision in December?"
+   ],
+   "cross": 4,
+   "covered": 0
+  },
+  "x017": {
+   "pair": [
+    "E013",
+    "E185"
+   ],
+   "titles": [
+    "Fed decisions (Oct-Jan)",
+    "Fed Decision in January?"
+   ],
+   "cross": 4,
+   "covered": 0
+  },
+  "x018": {
+   "pair": [
+    "E013",
+    "E201"
+   ],
+   "titles": [
+    "Fed decisions (Oct-Jan)",
+    "Fed decisions (Sep\u2013Dec)"
+   ],
+   "cross": 4,
+   "covered": 4
+  },
+  "x019": {
+   "pair": [
+    "E025",
+    "E092"
+   ],
+   "titles": [
+    "How high will 2-year Treasury yield go before 2027?",
+    "How high will 2-year Treasury yield go in November?"
+   ],
+   "cross": 3,
+   "covered": 3
+  },
+  "x020": {
+   "pair": [
+    "E026",
+    "E096"
+   ],
+   "titles": [
+    "How low will 2-year Treasury yield get before 2027?",
+    "How low will 2-year Treasury yield get in November?"
+   ],
+   "cross": 7,
+   "covered": 7
+  },
+  "x021": {
+   "pair": [
+    "E049",
+    "E121"
+   ],
+   "titles": [
+    "Fed Decision in March?",
+    "Fed decisions December 2026 to March 2027?"
+   ],
+   "cross": 6,
+   "covered": 0
+  },
+  "x022": {
+   "pair": [
+    "E084",
+    "E124"
+   ],
+   "titles": [
+    "What will gas hit by end of November?",
+    "What will gas hit the week of November 16?"
+   ],
+   "cross": 2,
+   "covered": 1
+  },
+  "x023": {
+   "pair": [
+    "E085",
+    "E086"
+   ],
+   "titles": [
+    "Dem sweep & US recession by end of 2027?",
+    "Dem sweep & Gas hits $4.50 by end of 2026?"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x024": {
+   "pair": [
+    "E085",
+    "E087"
+   ],
+   "titles": [
+    "Dem sweep & US recession by end of 2027?",
+    "Dem sweep & Gas hits $3.50 by end of 2026?"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x025": {
+   "pair": [
+    "E085",
+    "E160"
+   ],
+   "titles": [
+    "Dem sweep & US recession by end of 2027?",
+    "US recession by end of 2026?"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x026": {
+   "pair": [
+    "E085",
+    "E196"
+   ],
+   "titles": [
+    "Dem sweep & US recession by end of 2027?",
+    "US recession by end of 2027?"
+   ],
+   "cross": 2,
+   "covered": 2
+  },
+  "x027": {
+   "pair": [
+    "E086",
+    "E087"
+   ],
+   "titles": [
+    "Dem sweep & Gas hits $4.50 by end of 2026?",
+    "Dem sweep & Gas hits $3.50 by end of 2026?"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x028": {
+   "pair": [
+    "E089",
+    "E090"
+   ],
+   "titles": [
+    "Largest Company end of November 2026?",
+    "3rd Largest Company end of November 2026?"
+   ],
+   "cross": 11,
+   "covered": 10
+  },
+  "x029": {
+   "pair": [
+    "E089",
+    "E091"
+   ],
+   "titles": [
+    "Largest Company end of November 2026?",
+    "2nd Largest Company end of November 2026?"
+   ],
+   "cross": 11,
+   "covered": 10
+  },
+  "x030": {
+   "pair": [
+    "E090",
+    "E091"
+   ],
+   "titles": [
+    "3rd Largest Company end of November 2026?",
+    "2nd Largest Company end of November 2026?"
+   ],
+   "cross": 11,
+   "covered": 10
+  },
+  "x031": {
+   "pair": [
+    "E097",
+    "E206"
+   ],
+   "titles": [
+    "How low will 5-year Treasury yield get in November?",
+    "How low will 5-year Treasury yield get before 2027?"
+   ],
+   "cross": 7,
+   "covered": 7
+  },
+  "x032": {
+   "pair": [
+    "E098",
+    "E205"
+   ],
+   "titles": [
+    "How high will 5-year Treasury yield go in November?",
+    "How high will 5-year Treasury yield go before 2027?"
+   ],
+   "cross": 10,
+   "covered": 10
+  },
+  "x033": {
+   "pair": [
+    "E099",
+    "E204"
+   ],
+   "titles": [
+    "How low will 30-year Treasury yield get in November?",
+    "How low will 30-year Treasury yield get before 2027?"
+   ],
+   "cross": 9,
+   "covered": 9
+  },
+  "x034": {
+   "pair": [
+    "E100",
+    "E203"
+   ],
+   "titles": [
+    "How high will 30-year Treasury yield go in November?",
+    "How high will 30-year Treasury yield go before 2027?"
+   ],
+   "cross": 3,
+   "covered": 3
+  },
+  "x035": {
+   "pair": [
+    "E101",
+    "E188"
+   ],
+   "titles": [
+    "How low will 10-year Treasury yield get in November?",
+    "How low will 10-year Treasury yield get before 2027?"
+   ],
+   "cross": 6,
+   "covered": 6
+  },
+  "x036": {
+   "pair": [
+    "E102",
+    "E187"
+   ],
+   "titles": [
+    "How high will 10-year Treasury yield go in November?",
+    "How high will 10-year Treasury yield go before 2027?"
+   ],
+   "cross": 2,
+   "covered": 2
+  },
+  "x037": {
+   "pair": [
+    "E121",
+    "E184"
+   ],
+   "titles": [
+    "Fed decisions December 2026 to March 2027?",
+    "Fed Decision in December?"
+   ],
+   "cross": 6,
+   "covered": 0
+  },
+  "x038": {
+   "pair": [
+    "E121",
+    "E185"
+   ],
+   "titles": [
+    "Fed decisions December 2026 to March 2027?",
+    "Fed Decision in January?"
+   ],
+   "cross": 7,
+   "covered": 0
+  },
+  "x039": {
+   "pair": [
+    "E121",
+    "E201"
+   ],
+   "titles": [
+    "Fed decisions December 2026 to March 2027?",
+    "Fed decisions (Sep\u2013Dec)"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x040": {
+   "pair": [
+    "E122",
+    "E157"
+   ],
+   "titles": [
+    "How high will US unemployment go in 2026?",
+    "US economic state at the end of 2026?"
+   ],
+   "cross": 2,
+   "covered": 2
+  },
+  "x041": {
+   "pair": [
+    "E123",
+    "E124"
+   ],
+   "titles": [
+    "Gas prices on November 16?",
+    "What will gas hit the week of November 16?"
+   ],
+   "cross": 4,
+   "covered": 4
+  },
+  "x042": {
+   "pair": [
+    "E135",
+    "E140"
+   ],
+   "titles": [
+    "Argentina Official USD Exchange Rate end of 2026?",
+    "Argentina Official USD Exchange Rate end of 2026? (Higher Brackets)"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x043": {
+   "pair": [
+    "E147",
+    "E148"
+   ],
+   "titles": [
+    "Will Stripe acquire Paypal in 2026?",
+    "Will Stripe acquire any part of Paypal in 2026?"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x044": {
+   "pair": [
+    "E154",
+    "E171"
+   ],
+   "titles": [
+    "Which banks will fail by end of 2026?",
+    "JPMorgan (JPM) closes at $1T+ market cap by\u2026?"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x045": {
+   "pair": [
+    "E160",
+    "E196"
+   ],
+   "titles": [
+    "US recession by end of 2026?",
+    "US recession by end of 2027?"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x046": {
+   "pair": [
+    "E162",
+    "E184"
+   ],
+   "titles": [
+    "How many Fed rate cuts in 2026?",
+    "Fed Decision in December?"
+   ],
+   "cross": 2,
+   "covered": 0
+  },
+  "x047": {
+   "pair": [
+    "E162",
+    "E189"
+   ],
+   "titles": [
+    "How many Fed rate cuts in 2026?",
+    "Fed emergency rate cut before 2027?"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x048": {
+   "pair": [
+    "E175",
+    "E181"
+   ],
+   "titles": [
+    "Fed abolished before 2027?",
+    "Warsh out as Fed Chair by\u2026?"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x049": {
+   "pair": [
+    "E176",
+    "E198"
+   ],
+   "titles": [
+    "Will Trump cut long term capital gains tax before 2027?",
+    "Federal capital gains taxes be cut by 2026?"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x050": {
+   "pair": [
+    "E179",
+    "E180"
+   ],
+   "titles": [
+    "US defaults on debt by 2027?",
+    "Another US debt downgrade before 2027?"
+   ],
+   "cross": 0,
+   "covered": 0
+  },
+  "x051": {
+   "pair": [
+    "E184",
+    "E201"
+   ],
+   "titles": [
+    "Fed Decision in December?",
+    "Fed decisions (Sep\u2013Dec)"
+   ],
+   "cross": 2,
+   "covered": 0
+  },
+  "x052": {
+   "pair": [
+    "E186",
+    "E194"
+   ],
+   "titles": [
+    "Largest Company end of December 2026?",
+    "2nd Largest Company end of December 2026?"
+   ],
+   "cross": 8,
+   "covered": 8
+  },
+  "x053": {
+   "pair": [
+    "E186",
+    "E195"
+   ],
+   "titles": [
+    "Largest Company end of December 2026?",
+    "3rd Largest Company end of December 2026?"
+   ],
+   "cross": 8,
+   "covered": 8
+  },
+  "x054": {
+   "pair": [
+    "E190",
+    "E192"
+   ],
+   "titles": [
+    "GDP growth in 2026",
+    "Negative GDP growth in 2026?"
+   ],
+   "cross": 1,
+   "covered": 1
+  },
+  "x055": {
+   "pair": [
+    "E194",
+    "E195"
+   ],
+   "titles": [
+    "2nd Largest Company end of December 2026?",
+    "3rd Largest Company end of December 2026?"
+   ],
+   "cross": 9,
+   "covered": 9
+  }
+ }
+}

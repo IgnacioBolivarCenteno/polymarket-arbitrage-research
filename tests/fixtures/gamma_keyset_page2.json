@@ -1,0 +1,57 @@
+{
+  "events": [
+    {
+      "id": "103",
+      "slug": "event-three",
+      "title": "Event three",
+      "active": true,
+      "closed": false,
+      "negRisk": false,
+      "liquidity": "1000",
+      "volume": "2000",
+      "markets": [
+        {
+          "id": "1030",
+          "question": "Event three?",
+          "conditionId": "0x340a2257d9375902783dfd100a0d21f944ae396f1696b00c81d51993d40fcb3b",
+          "outcomes": "[\"Yes\", \"No\"]",
+          "clobTokenIds": "[\"86775615044553006029578950147036666247094746803947935747132811530680018540103\", \"1925832235971794171610470427630402332912127759686907254373015251399601515204\"]",
+          "outcomePrices": "[\"0.5\", \"0.5\"]",
+          "active": true,
+          "closed": false,
+          "enableOrderBook": true,
+          "acceptingOrders": true,
+          "orderPriceMinTickSize": 0.01,
+          "orderMinSize": 5
+        }
+      ]
+    },
+    {
+      "id": "104",
+      "slug": "event-four",
+      "title": "Event four",
+      "active": true,
+      "closed": false,
+      "negRisk": false,
+      "liquidity": "1000",
+      "volume": "2000",
+      "markets": [
+        {
+          "id": "1040",
+          "question": "Event four?",
+          "conditionId": "0x07004fe2c24f68fe0c4f07b48326e22f0463b9a7c3f2614014b31e4c6b52f48e",
+          "outcomes": "[\"Yes\", \"No\"]",
+          "clobTokenIds": "[\"96912776352255241636875836183528523712764261772923921952529877549744680272983\", \"56100022410189385186013835380344054265718450614423817801647595163973572737574\"]",
+          "outcomePrices": "[\"0.5\", \"0.5\"]",
+          "active": true,
+          "closed": false,
+          "enableOrderBook": true,
+          "acceptingOrders": true,
+          "orderPriceMinTickSize": 0.01,
+          "orderMinSize": 5
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTA0"
+}

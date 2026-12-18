@@ -1,0 +1,62 @@
+EVENTS (id | title | end date | its markets). Each market is a yes/no question; an "outcome list"
+event has one market per listed outcome.
+E001 | ECB Interest Rates: December 2026 | ends 2026-12-17 | 5 markets (outcome list, at most one resolves YES): 50+ bps decrease; 25 bps increase; No change; 25 bps decrease; 50+ bps increase
+E002 | Bank of Russia decision in December? | ends 2026-12-18 | 5 markets (outcome list, at most one resolves YES): 50+ bps increase; 25 bps decrease; 25 bps increase; No change; 50+ bps decrease
+E003 | Another Fed rate hike in 2026? | ends 2026-12-10 | 1 market
+E004 | Trump publicly insults Warsh by...? | ends 2027-01-01 | 2 markets (separate yes/no markets): December 31; November 30
+E005 | Trump issues AI Restrictions Executive Order by...? | ends 2027-01-01 | 2 markets (separate yes/no markets): December 31; November 30
+E006 | Bank of Japan Decision in December? | ends 2026-12-18 | 5 markets (outcome list, at most one resolves YES): No change; 25 bps increase; 25 bps decrease; 50+ bps decrease; 50+ bps increase
+E007 | Bank of Brazil decision in December? | ends 2026-12-09 | 5 markets (outcome list, at most one resolves YES): 25 bps increase; 50+ bps increase; 50+ bps decrease; 25 bps decrease; No Change
+E008 | Fed rate cut by...? | ends 2028-01-29 | 6 markets (separate yes/no markets): March 2027 Meeting; July 2027 Meeting; June 2027 Meeting; December 2026 Meeting; January 2027 Meeting; April 2027 Meeting
+E009 | Swiss National Bank decision in December? | ends 2026-12-10 | 5 markets (outcome list, at most one resolves YES): 25 bps increase; 50+ bps increase; 50+ bps decrease; 25 bps decrease; No Change
+E010 | South African Reserve Bank Decision in November? | ends 2026-11-19 | 5 markets (outcome list, at most one resolves YES): 25 bps increase; 50+ bps decrease; 50+ bps increase; No Change; 25 bps decrease
+E011 | Mortgage delinquency rate exceeds 3% by end of Q4 2027? | ends 2028-04-01 | 1 market
+E012 | US bank failure by December 31, 2026? | ends 2027-01-01 | 1 market
+E013 | Fed decisions (Oct-Jan) | ends 2027-01-27 | 5 markets (outcome list, at most one resolves YES): Pause-Hike-Pause; Pause-Pause-Pause; Other; Pause-Hike-Hike; Pause-Pause-Hike
+E014 | US imposes new sanctions on China by...? | ends 2026-12-01 | 1 market: US imposes new sanctions on China by November 30, 2026?
+E015 | What will the median home value in Miami be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): $809K - $830K; $788K - $809K; $767K - $788K; $851K - $870K; <$767K; $830K - $851K; $870K+
+E016 | What will the median home value in the LA Metro area be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): $1.115M - $1.126M; $1.137M - $1.148M; $1.148M - $1.159M; $1.159M - $1.168M; <$1.115M; $1.168M+; $1.126M - $1.137M
+E017 | What will the median home value in the US be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): $419K - $423K; $423K+; $407K - $411K; $411K - $415K; <$403K; $415K - $419K; $403K - $407K
+E018 | What will the median home value in New York City be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): <$445K; $445K - $458K; $471K - $484K; $458K - $471K; $484K - $497K; $510K+; $497K - $510K
+E019 | What will the median home value in the Austin Metro area be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): $427K - $437K; $397K - $407K; $417K - $427K; $407K - $417K; <$397K; $446K+; $437K - $446K
+E020 | What will the median home value in the SF Metro area be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): <$1.062M; $1.165M+; $1.083M - $1.104M; $1.104M - $1.125M; $1.125M - $1.146M; $1.062M - $1.083M; $1.146M - $1.165M
+E021 | What will the median home value in the DC Metro area be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): $511K - $515K; <$503K; $515K - $519K; $507K - $511K; $519K - $521K; $521K+; $503K - $507K
+E022 | What will the median home value in Chicago Metro be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): <$303K; $313K - $318K; $318K - $323K; $323K - $327K; $308K - $313K; $327K+; $303K - $308K
+E023 | What will the median home value in the Denver Metro area be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): $473K - $478K; $482K+; $463K - $468K; $468K - $473K; $458K - $463K; <$458K; $478K - $482K
+E024 | What will the median home value in the Dallas Metro area be on December 31? | ends 2027-01-11 | 7 markets (outcome list, at most one resolves YES): $391K - $395K; <$379K; $383K - $387K; $379K - $383K; $399K+; $387K - $391K; $395K - $399K
+E025 | How high will 2-year Treasury yield go before 2027? | ends 2027-01-01 | 8 markets (separate yes/no markets): 5.20%; 5.30%; 5.10%; 5.65%; 5.40%; 5.00%; 5.50%; 4.90%
+E026 | How low will 2-year Treasury yield get before 2027? | ends 2027-01-01 | 6 markets (separate yes/no markets): Below 4.20%; Below 4.40%; Below 4.30%; Below 3.90%; Below 4.00%; Below 4.10%
+E027 | Reserve Bank of India decision in December | ends 2026-12-04 | 5 markets (outcome list, at most one resolves YES): 50+ bps decrease; 50+ bps increase; 25 bps decrease; 25 bps increase; No Change
+E028 | EU emergency diesel stocks end of December 2026? | ends 2027-01-01 | 8 markets (separate yes/no markets): 30M+; 36M+; 32M+; 33M+; 34M+; 35M+; 31M+; 37M+
+E029 | EU emergency diesel stocks end of October 2026? | ends 2026-11-01 | 8 markets (separate yes/no markets): 33M+; 30M+; 34M+; 31M+; 32M+; 37M+; 36M+; 35M+
+E030 | EU emergency diesel stocks end of November 2026? | ends 2026-12-01 | 8 markets (separate yes/no markets): 31M+; 34M+; 32M+; 30M+; 33M+; 36M+; 37M+; 35M+
+E031 | People's Bank of China rate change by December 31? | ends 2026-12-31 | 3 markets (outcome list, at most one resolves YES): No Change; Decrease; Increase
+E032 | Reserve Bank of Australia Decision in December | ends 2026-12-08 | 5 markets (outcome list, at most one resolves YES): 25 bps decrease; 25 bps increase; No change; 50+ bps increase; 50+ bps decrease
+E033 | Will Starbucks acquire Chipotle in 2026? | ends 2027-01-01 | 1 market
+E034 | Moody's or S&P downgrades France by...? | ends 2026-12-01 | 1 market: Moody's or S&P downgrades France by November 30, 2026?
+E035 | Will Swiss Parliament pass the UBS capital law by June 30, 2027? | ends 2027-07-01 | 1 market
+E036 | ECB rate cut in 2026? | ends 2027-01-01 | 1 market
+E037 | Central Bank of Chile decision in December | ends 2026-12-15 | 5 markets (outcome list, at most one resolves YES): 50+ bps increase; 25 bps increase; No change; 50+ bps decrease; 25 bps decrease
+E038 | October Inflation US - Annual | ends 2026-11-11 | 12 markets (outcome list, at most one resolves YES): 3.9%; ≤3.2%; 3.6%; 3.8%; 4.2%; 3.5%; 4.1%; 3.4%; ≥4.3%; 3.3%; 4.0%; 3.7%
+E039 | Core CPI YoY - October 2026 | ends 2026-11-11 | 10 markets (outcome list, at most one resolves YES): 2.3%; 2.8%; ≥3.1%; 2.7%; 2.6%; ≤2.2%; 2.9%; 2.4%; 2.5%; 3.0%
+E040 | Bank of England decision in December? | ends 2026-12-17 | 5 markets (outcome list, at most one resolves YES): 50+ bps increase; 25 bps decrease; No change; 25 bps increase; 50+ bps decrease
+E041 | Bank of Mexico Decision in December? | ends 2026-12-17 | 5 markets (outcome list, at most one resolves YES): No change; 50+ bps decrease; 25 bps increase; 50+ bps increase; 25 bps decrease
+E042 | Central Bank of Colombia decision in December | ends 2026-12-18 | 5 markets (outcome list, at most one resolves YES): 25 bps decrease; 50+ bps increase; 50+ bps decrease; No change; 25 bps increase
+E043 | Oracle downgraded to junk by Moody's or S&P by...? | ends 2027-07-01 | 2 markets (separate yes/no markets): December 31, 2026; June 30, 2027
+E044 | CoreWeave downgraded by Moody's or S&P by...? | ends 2027-07-01 | 3 markets (separate yes/no markets): June 30, 2027; December 31, 2026; March 31, 2027
+E045 | China GDP growth (Y/Y) in Q4 2026? | ends 2027-02-01 | 9 markets (outcome list, at most one resolves YES): 4.0-4.3%; 5.5%+; <3.4%; 4.6-4.9%; 3.7-4.0%; 5.2-5.5%; 4.9-5.2%; 3.4-3.7%; 4.3-4.6%
+E046 | France defaults on debt by December 31, 2027? | ends 2028-01-01 | 1 market
+E047 | 1 million American kids get SpaceX shares by December 31, 2027? | ends 2028-01-01 | 1 market
+E048 | University of Michigan Consumer Sentiment - November 2026 | ends 2026-11-20 | 7 markets (outcome list, at most one resolves YES): 40.0 to 42.9; 46.0 to 48.9; 49.0 to 51.9; <40.0; 43.0 to 45.9; 52.0 to 54.9; 55.0+
+E049 | Fed Decision in March? | ends 2027-03-18 | 5 markets (outcome list, at most one resolves YES): No change; 50+ bps increase; 50+ bps decrease; 25 bps decrease; 25 bps increase
+E050 | How many US births in 2026? | ends 2027-05-01 | 7 markets (outcome list, at most one resolves YES): 3.53M–3.56M; 3.65M+; 3.50M–3.53M; <3.50M; 3.56M–3.59M; 3.59M–3.62M; 3.62M–3.65M
+E051 | Fed Decision in April? | ends 2027-04-28 | 5 markets (outcome list, at most one resolves YES): 50+ bps decrease; 25 bps increase; No change; 50+ bps increase; 25 bps decrease
+E052 | US Birth Rate in 2026? (Per 1000 Women) | ends 2027-05-01 | 5 markets (separate yes/no markets): 52.0+; 51.0+; 53.0+; 51.5+; 52.5+
+E053 | Israel tourism plunges below 40K by January? | ends 2027-02-01 | 1 market
+E054 | Next ECB President? | ends 2027-02-08 | 7 markets (outcome list, at most one resolves YES): Fabio Panetta; Klaas Knot; Joachim Nagel; Nadia Calviño; François Villeroy de Galhau; Olli Rehn; Pablo Hernández de Cos
+E055 | Core PCE MoM - October 2026 | ends 2026-11-25 | 7 markets (outcome list, at most one resolves YES): 0.4%; 0.5%; ≤0.0%; 0.1%; 0.3%; 0.6%+; 0.2%
+E056 | Core PCE YoY - October 2026 | ends 2026-11-25 | 7 markets (outcome list, at most one resolves YES): 3.0%; 3.3%; 2.9%; 3.1%; 3.4%+; ≤2.8%; 3.2%
+E057 | US GDP growth in Q4 2026? | ends 2027-01-29 | 7 markets (outcome list, at most one resolves YES): 1.5% to 2.0%; 3.5% to 4.0%; 2.5% to 3.0%; <1.5%; 2.0% to 2.5%; ≥4.0%; 3.0% to 3.5%
+E058 | Bank of Israel Decision in November? | ends 2026-11-23 | 5 markets (outcome list, at most one resolves YES): No Change; 50+ bps decrease; 25 bps decrease; 50+ bps increase; 25 bps increase
+E059 | Bank of Israel Decision in January? | ends 2027-01-04 | 5 markets (outcome list, at most one resolves YES): 50+ bps increase; 50+ bps decrease; 25 bps decrease; No Change; 25 bps increase
+E060 | Bank of Japan Decision in January? | ends 2027-01-22 | 5 markets (outcome list, at most one resolves YES): 25 bps decrease; 25 bps increase; 50+ bps decrease; 50+ bps increase; No Change

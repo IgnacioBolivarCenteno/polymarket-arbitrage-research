@@ -1,0 +1,3007 @@
+{
+ "s001.c1": {
+  "group": "s001",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s001.c2": {
+  "group": "s001",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s002.c1": {
+  "group": "s002",
+  "constraint": "M5 -> M4",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s002.c2": {
+  "group": "s002",
+  "constraint": "M4 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s002.c3": {
+  "group": "s002",
+  "constraint": "M3 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s002.c4": {
+  "group": "s002",
+  "constraint": "M2 -> M1",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s003.c1": {
+  "group": "s003",
+  "constraint": "M3 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s003.c2": {
+  "group": "s003",
+  "constraint": "M2 -> M1",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c1": {
+  "group": "s004",
+  "constraint": "M11 -> M10",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c2": {
+  "group": "s004",
+  "constraint": "M10 -> M9",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c3": {
+  "group": "s004",
+  "constraint": "M9 -> M8",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c4": {
+  "group": "s004",
+  "constraint": "M8 -> M7",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c5": {
+  "group": "s004",
+  "constraint": "M7 -> M6",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c6": {
+  "group": "s004",
+  "constraint": "M6 -> M5",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c7": {
+  "group": "s004",
+  "constraint": "M5 -> M4",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c8": {
+  "group": "s004",
+  "constraint": "M4 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c9": {
+  "group": "s004",
+  "constraint": "M3 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s004.c10": {
+  "group": "s004",
+  "constraint": "M2 -> M1",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c1": {
+  "group": "s005",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c2": {
+  "group": "s005",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c3": {
+  "group": "s005",
+  "constraint": "M3 -> M4",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c4": {
+  "group": "s005",
+  "constraint": "M4 -> M5",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c5": {
+  "group": "s005",
+  "constraint": "M5 -> M6",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c6": {
+  "group": "s005",
+  "constraint": "M6 -> M7",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c7": {
+  "group": "s005",
+  "constraint": "M7 -> M8",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c8": {
+  "group": "s005",
+  "constraint": "M2 -> M5",
+  "sources": [
+   "h_live_os#3",
+   "h_live_os_nr#1",
+   "h_live_os_nr#3"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c9": {
+  "group": "s005",
+  "constraint": "M6 -> M8",
+  "sources": [
+   "h_live_os#3",
+   "h_live_os_nr#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c10": {
+  "group": "s005",
+  "constraint": "M1 -> M5",
+  "sources": [
+   "h_live_os#3",
+   "h_live_os_nr#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s005.c11": {
+  "group": "s005",
+  "constraint": "M2 -> M4",
+  "sources": [
+   "h_live_os_nr#2"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s006.c1": {
+  "group": "s006",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c1": {
+  "group": "s007",
+  "constraint": "M9 -> M8",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c2": {
+  "group": "s007",
+  "constraint": "M8 -> M7",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c3": {
+  "group": "s007",
+  "constraint": "M7 -> M6",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c4": {
+  "group": "s007",
+  "constraint": "M6 -> M5",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c5": {
+  "group": "s007",
+  "constraint": "M5 -> M4",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c6": {
+  "group": "s007",
+  "constraint": "M4 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c7": {
+  "group": "s007",
+  "constraint": "M3 -> M2",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c8": {
+  "group": "s007",
+  "constraint": "M2 -> M1",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s007.c9": {
+  "group": "s007",
+  "constraint": "M3 -> M1",
+  "sources": [
+   "code"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c1": {
+  "group": "s008",
+  "constraint": "M2 -> M1",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c2": {
+  "group": "s008",
+  "constraint": "M4 -> M5",
+  "sources": [
+   "h_all#1",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c3": {
+  "group": "s008",
+  "constraint": "M5 -> M9",
+  "sources": [
+   "h_all#1",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c4": {
+  "group": "s008",
+  "constraint": "M9 -> M7",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c5": {
+  "group": "s008",
+  "constraint": "M7 -> M6",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c6": {
+  "group": "s008",
+  "constraint": "M6 -> M3",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c7": {
+  "group": "s008",
+  "constraint": "M4 -> M3",
+  "sources": [
+   "h_all#2",
+   "h_all#3"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c8": {
+  "group": "s008",
+  "constraint": "M5 -> M3",
+  "sources": [
+   "h_all#2",
+   "h_all#3"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c9": {
+  "group": "s008",
+  "constraint": "M9 -> M6",
+  "sources": [
+   "h_all#3"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c10": {
+  "group": "s008",
+  "constraint": "M9 -> M3",
+  "sources": [
+   "h_all#3"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c11": {
+  "group": "s008",
+  "constraint": "M7 -> M3",
+  "sources": [
+   "h_all#3"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s008.c12": {
+  "group": "s008",
+  "constraint": "M1 -> M4",
+  "sources": [
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s009.c1": {
+  "group": "s009",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s010.c1": {
+  "group": "s010",
+  "constraint": "M2 -> M1",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s010.c2": {
+  "group": "s010",
+  "constraint": "M4 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s010.c3": {
+  "group": "s010",
+  "constraint": "M3 -> M6",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s010.c4": {
+  "group": "s010",
+  "constraint": "M6 -> M5",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s010.c5": {
+  "group": "s010",
+  "constraint": "M4 -> M1",
+  "sources": [
+   "h_all#1",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s010.c6": {
+  "group": "s010",
+  "constraint": "M2 -> M4",
+  "sources": [
+   "opus#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s010.c7": {
+  "group": "s010",
+  "constraint": "M1 -> M3",
+  "sources": [
+   "opus#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s010.c8": {
+  "group": "s010",
+  "constraint": "M3 -> M5",
+  "sources": [
+   "code"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s011.c1": {
+  "group": "s011",
+  "constraint": "not (M1 and M2 and M3)",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s011.c2": {
+  "group": "s011",
+  "constraint": "not (M1 and M2 and M4)",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s011.c3": {
+  "group": "s011",
+  "constraint": "not (M1 and M3 and M4)",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s011.c4": {
+  "group": "s011",
+  "constraint": "not (M2 and M3 and M4)",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s012.c1": {
+  "group": "s012",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "h_all#1",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s013.c1": {
+  "group": "s013",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s013.c2": {
+  "group": "s013",
+  "constraint": "M4 -> M5",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s013.c3": {
+  "group": "s013",
+  "constraint": "M3 -> M4",
+  "sources": [
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s014.c1": {
+  "group": "s014",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s014.c2": {
+  "group": "s014",
+  "constraint": "M3 -> M4",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s014.c3": {
+  "group": "s014",
+  "constraint": "M5 -> M6",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s014.c4": {
+  "group": "s014",
+  "constraint": "M7 -> M8",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s015.c1": {
+  "group": "s015",
+  "constraint": "M4 -> M3",
+  "sources": [
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s016.c1": {
+  "group": "s016",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s016.c2": {
+  "group": "s016",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "h_live_os#1"
+  ],
+  "final": "uncertain",
+  "how": "majority",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   },
+   {
+    "verdict": "uncertain",
+    "confidence": "medium",
+    "counterexample": "Only M2 says that staying on as acting or caretaker prime minister is not leaving office. A formal cessation after an election, with a caretaker period after it, could make M1 Yes and M2 No. M1's window also starts earlier than M2's."
+   },
+   {
+    "verdict": "uncertain",
+    "confidence": "medium",
+    "counterexample": "An election before December 31 followed by a caretaker period could make M1 Yes (no caretaker clause) and M2 No (caretaker is not a cessation); every other route makes both Yes."
+   }
+  ]
+ },
+ "s017.c1": {
+  "group": "s017",
+  "constraint": "M3 -> M4",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s017.c2": {
+  "group": "s017",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s017.c3": {
+  "group": "s017",
+  "constraint": "M2 -> M4",
+  "sources": [
+   "opus#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s017.c4": {
+  "group": "s017",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s017.c5": {
+  "group": "s017",
+  "constraint": "M1 -> M3",
+  "sources": [
+   "opus#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s017.c6": {
+  "group": "s017",
+  "constraint": "M1 -> M4",
+  "sources": [
+   "opus#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s018.c1": {
+  "group": "s018",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s018.c2": {
+  "group": "s018",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s018.c3": {
+  "group": "s018",
+  "constraint": "M4 -> M5",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s018.c4": {
+  "group": "s018",
+  "constraint": "M6 -> M7",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s018.c5": {
+  "group": "s018",
+  "constraint": "M7 -> M8",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s019.c1": {
+  "group": "s019",
+  "constraint": "M3 -> M4",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s019.c2": {
+  "group": "s019",
+  "constraint": "M4 -> M5",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s020.c1": {
+  "group": "s020",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s020.c2": {
+  "group": "s020",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s020.c3": {
+  "group": "s020",
+  "constraint": "M5 -> M6",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s020.c4": {
+  "group": "s020",
+  "constraint": "M4 -> M5",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s020.c5": {
+  "group": "s020",
+  "constraint": "M7 -> M8",
+  "sources": [
+   "h_all#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s020.c6": {
+  "group": "s020",
+  "constraint": "M3 -> M8",
+  "sources": [
+   "h_all#2",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s020.c7": {
+  "group": "s020",
+  "constraint": "M7 -> M3",
+  "sources": [
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s021.c1": {
+  "group": "s021",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s021.c2": {
+  "group": "s021",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s021.c3": {
+  "group": "s021",
+  "constraint": "M4 -> M5",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s021.c4": {
+  "group": "s021",
+  "constraint": "M6 -> M7",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s021.c5": {
+  "group": "s021",
+  "constraint": "M7 -> M8",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s021.c6": {
+  "group": "s021",
+  "constraint": "M8 -> M9",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s021.c7": {
+  "group": "s021",
+  "constraint": "M10 -> M11",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s021.c8": {
+  "group": "s021",
+  "constraint": "M11 -> M12",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s022.c1": {
+  "group": "s022",
+  "constraint": "at_most_one(M1, M2)",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s022.c2": {
+  "group": "s022",
+  "constraint": "M4 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s023.c1": {
+  "group": "s023",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s024.c1": {
+  "group": "s024",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s024.c2": {
+  "group": "s024",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s025.c1": {
+  "group": "s025",
+  "constraint": "M3 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s025.c2": {
+  "group": "s025",
+  "constraint": "M2 -> M1",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s026.c1": {
+  "group": "s026",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s027.c1": {
+  "group": "s027",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s028.c1": {
+  "group": "s028",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s028.c2": {
+  "group": "s028",
+  "constraint": "M2 -> M4",
+  "sources": [
+   "h_all#1",
+   "h_all#2"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s028.c3": {
+  "group": "s028",
+  "constraint": "M3 -> M4",
+  "sources": [
+   "code",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s028.c4": {
+  "group": "s028",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "majority",
+  "votes": [
+   {
+    "verdict": "uncertain",
+    "confidence": "medium",
+    "counterexample": "If the token was minted before the later markets were created and only becomes tradable later, the two markets can date the launch differently; their definitions of an eligible token also differ."
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "medium",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s029.c1": {
+  "group": "s029",
+  "constraint": "M4 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s029.c2": {
+  "group": "s029",
+  "constraint": "M3 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s029.c3": {
+  "group": "s029",
+  "constraint": "M2 -> M1",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s030.c1": {
+  "group": "s030",
+  "constraint": "M1 -> M2",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ },
+ "s030.c2": {
+  "group": "s030",
+  "constraint": "M2 -> M3",
+  "sources": [
+   "code",
+   "h_all#1",
+   "h_all#2",
+   "h_all#3",
+   "opus#1",
+   "sonnet#1"
+  ],
+  "final": "valid",
+  "how": "agreed",
+  "votes": [
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   },
+   {
+    "verdict": "valid",
+    "confidence": "high",
+    "counterexample": ""
+   }
+  ]
+ }
+}

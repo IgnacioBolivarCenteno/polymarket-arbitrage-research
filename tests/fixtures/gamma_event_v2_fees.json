@@ -1,0 +1,125 @@
+{
+  "id": "91001",
+  "slug": "bitcoin-above-on-november-30",
+  "title": "Bitcoin above ___ on November 30?",
+  "description": "Ladder of BTC price thresholds.",
+  "endDate": "2026-11-30T17:00:00Z",
+  "active": true,
+  "closed": false,
+  "negRisk": false,
+  "enableNegRisk": false,
+  "negRiskAugmented": false,
+  "cumulativeMarkets": true,
+  "version": "v2",
+  "liquidity": "10643",
+  "volume": "176000.5",
+  "liquidityNum": 10643,
+  "tags": [
+    {
+      "id": "21",
+      "label": "Crypto",
+      "slug": "crypto"
+    },
+    {
+      "id": "235",
+      "label": "Bitcoin",
+      "slug": "bitcoin"
+    }
+  ],
+  "markets": [
+    {
+      "id": "700001",
+      "question": "Will Bitcoin be above $110,000 on November 30?",
+      "conditionId": "0xcb7988fbb39fa5dcd91304b64182743cf81b0db43cd932f3695367bd1f372327",
+      "slug": "will-bitcoin-be-above-$110,000-on-november-30",
+      "description": "This market resolves to \"Yes\" if the Binance BTC/USDT 1 minute candle close... (Will Bitcoin be above $110,000 on November 30?)",
+      "resolutionSource": "https://www.binance.com/en/trade/BTC_USDT",
+      "endDate": "2026-11-30T17:00:00Z",
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\".62\", \".38\"]",
+      "clobTokenIds": null,
+      "version": "v2",
+      "positionIds": [
+        "754425457511549303106763814837708939912605609056313103582565302582009397248",
+        "754425457511549303106763814837708939912605609056313103582565302582009397249"
+      ],
+      "onchainEventId": "0x1ae8b615410e50a05a6c35ce9abfc8a3847077a4bffd14bd4af46c3635ad5324",
+      "requestId": "0x51ae6909cd66f0fcd95065ecc50e0b639a8ee5d290279640dfcc47caa4923795",
+      "resolutionStatus": "active",
+      "questionID": "0x89a5f6b789544f24e9bf241c23957dc6c88d25654cee90e4d0add643b8ac0ab8",
+      "negRisk": false,
+      "negRiskMarketID": "",
+      "negRiskRequestID": "",
+      "groupItemTitle": "30",
+      "active": true,
+      "closed": false,
+      "enableOrderBook": true,
+      "acceptingOrders": true,
+      "orderPriceMinTickSize": 0.01,
+      "orderMinSize": 5,
+      "feesEnabled": true,
+      "feeType": "crypto_fees",
+      "feeSchedule": {
+        "exponent": 1,
+        "rate": 0.07,
+        "rebateRate": 0.2,
+        "takerOnly": true
+      },
+      "makerBaseFee": 1000,
+      "takerBaseFee": 1000,
+      "umaResolutionStatus": null,
+      "liquidity": "5321.5",
+      "volume": "88000",
+      "tags": [
+        {
+          "id": "21",
+          "label": "Crypto",
+          "slug": "crypto"
+        }
+      ]
+    },
+    {
+      "id": "700002",
+      "question": "Will Bitcoin be above $120,000 on November 30?",
+      "conditionId": "0x480e730b563c12aa4ef1d0ed831ed5e33ec6c8882a95e164d5ae359f74fc2afc",
+      "slug": "will-bitcoin-be-above-$120,000-on-november-30",
+      "description": "This market resolves to \"Yes\" if the Binance BTC/USDT 1 minute candle close... (Will Bitcoin be above $120,000 on November 30?)",
+      "resolutionSource": "https://www.binance.com/en/trade/BTC_USDT",
+      "endDate": "2026-11-30T17:00:00Z",
+      "outcomes": "[\"Yes\", \"No\"]",
+      "outcomePrices": "[\".62\", \".38\"]",
+      "clobTokenIds": null,
+      "version": "v2",
+      "positionIds": "[\"763046181955558008192889523796629751784735901064286322826798715031009624064\", \"763046181955558008192889523796629751784735901064286322826798715031009624065\"]",
+      "onchainEventId": "0xc2144bc275327cc3d867ed1f29d884d3cb01dc78193dcee075b8991c831da175",
+      "requestId": "0xeb6fdb53e25ac9d94f59170b131a2cdce0efb1534b65b72865b7d17a7ade985d",
+      "resolutionStatus": "active",
+      "questionID": "0x907fd8b63617e0c89fb7d3ecb4e757283ac20bfc4454d69ebb24693819754388",
+      "negRisk": false,
+      "negRiskMarketID": "",
+      "negRiskRequestID": "",
+      "groupItemTitle": "30",
+      "active": true,
+      "closed": false,
+      "enableOrderBook": true,
+      "acceptingOrders": true,
+      "orderPriceMinTickSize": 0.01,
+      "orderMinSize": 5,
+      "feesEnabled": true,
+      "feeType": "crypto_fees",
+      "feeSchedule": null,
+      "makerBaseFee": 1000,
+      "takerBaseFee": 1000,
+      "umaResolutionStatus": null,
+      "liquidity": "5321.5",
+      "volume": "88000",
+      "tags": [
+        {
+          "id": "21",
+          "label": "Crypto",
+          "slug": "crypto"
+        }
+      ]
+    }
+  ]
+}

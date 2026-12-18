@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local runtime state - never commit
+.env
+*.env
+!.env.example
+config.toml
+data/
+logs/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Secrets - never commit
+*.key
+*.pem
+secrets/
+
+# compiled core (rust/apab_core): build output is never committed
+rust/apab_core/target/
+target/
+*.so
+*.pyd
+*.dylib
+*.whl

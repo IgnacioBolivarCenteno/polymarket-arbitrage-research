@@ -1,0 +1,7 @@
+screen: block 30, min similarity 0.1, min strength likely, runs 2
+events the screen reads now: 4689; recorded as screened: 7121
+survey: cross-event relationships 42873; left out: {'3 events': 93, '4 events': 62, 'a market the screen does not read now': 20055}
+  found by code: pairs of events 640; screen: likely 523; screen: possible 83; screen: not flagged 34; below the meeting similarity 0; similarity <0.05 0; similarity 0.05-0.1 0; similarity 0.1-0.2 0; similarity 0.2-0.5 241; similarity >=0.5 399
+  found by import:opus_only_v1: pairs of events 71; screen: likely 57; screen: possible 8; screen: not flagged 6; below the meeting similarity 1; similarity <0.05 0; similarity 0.05-0.1 1; similarity 0.1-0.2 9; similarity 0.2-0.5 33; similarity >=0.5 28
+  found by llm: pairs of events 1656; screen: likely 1656; screen: possible 0; screen: not flagged 0; below the meeting similarity 7; similarity <0.05 0; similarity 0.05-0.1 7; similarity 0.1-0.2 86; similarity 0.2-0.5 547; similarity >=0.5 1016
+all screen_pairs by strength: likely 4716, possible 6346

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "apab_core"
+version = "0.3.0"
+description = "Compiled core of the apab observer's feed path (optional; apab runs without it)"
+requires-python = ">=3.11"
+
+[tool.maturin]
+features = ["python"]
+module-name = "apab_core"

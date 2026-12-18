@@ -1,0 +1,510 @@
+study economics: 154171 windows, 5.66 days (2026-12-05 .. 2026-12-10 UTC)
+verdicts: 1369 relationships judged; doubtful above peak_roi 0.5
+--cases-from: 106 relationships from 1 file(s); 103 rejected with a case checked 'breaks' re-classed window by window (valid_basket / valid_remote / invalid by each window's own basket; 0 windows without legs keep the row's verdict, 0 cautious); windows by class: valid 123579, valid_basket 385, valid_remote 2397, valid_doubtful 320, invalid 26668, uncertain 15, not_judged 1, partition 806; the new classes are never added into valid
+detail rolled off for 4 day(s); files read 4; 2026-12-05 file, 2026-12-06 file, 2026-12-07 file, 2026-12-08 file
+
+1. COUNTS (windows; relationships (with a window in the period); opportunities (windows whose baskets share a token and whose times [opened, end] intersect, chained: one trade, as the estimators' section 6.3); a relationship whose windows were classed by their own basket (--cases-from) counts in each class it has a window in)
+  all: windows 154171, relationships 1336, opportunities 34852
+  valid           windows   123579 relationships    943 opportunities   15627
+  valid_basket    windows      385 relationships      9 opportunities     141
+  valid_remote    windows     2397 relationships     37 opportunities    1552
+  valid_doubtful  windows      320 relationships      1 opportunities     319
+  invalid         windows    26668 relationships     66 opportunities   16801
+  uncertain       windows       15 relationships      2 opportunities      14
+  not_judged      windows        1 relationships      1 opportunities       1
+  partition       windows      806 relationships    285 opportunities     397
+  by UTC day (windows / relationships / opportunities per class):
+    2026-12-05 valid 11155/258/1059; valid_basket 79/3/39; valid_remote 197/15/116; valid_doubtful 41/1/41; invalid 1720/21/1092; partition 35/24/16
+    2026-12-06 valid 30421/339/4539; valid_basket 32/4/14; valid_remote 415/24/297; valid_doubtful 63/1/63; invalid 4698/35/2900; uncertain 6/2/5; partition 93/53/40
+    2026-12-07 valid 26616/248/3107; valid_basket 208/6/53; valid_remote 530/18/399; valid_doubtful 87/1/87; invalid 4908/36/3258; uncertain 1/1/1; not_judged 1/1/1; partition 128/62/75
+    2026-12-08 valid 30781/325/2379; valid_basket 7/3/2; valid_remote 674/13/474; valid_doubtful 57/1/57; invalid 4240/43/2651; uncertain 4/1/4; partition 198/74/94
+    2026-12-09 valid 9163/283/1717; valid_basket 6/3/3; valid_remote 340/9/176; valid_doubtful 33/1/33; invalid 5920/53/3901; uncertain 3/2/3; partition 186/77/77
+    2026-12-10 valid 15443/238/2826; valid_basket 53/6/30; valid_remote 241/10/90; valid_doubtful 39/1/38; invalid 5182/57/2999; uncertain 1/1/1; partition 166/53/95
+
+2. SUMS BY CLASS (USDC at the probe budget, after the modelled taker fees)
+  class                 open       peak         tw       USDC-s | best/rel open      peak | per opportunity open      peak
+  valid               22,289     43,495     27,942   46,210,946 |         1,513     2,385 |                6,484     9,890
+  valid_basket        480.32     826.40     666.55   15,899,580 |        102.59    141.83 |               241.92    411.99
+  valid_remote       387,780    682,750    615,998  381,057,789 |         5,061     5,997 |              289,559   499,639
+  valid_doubtful     129,443    215,396    194,729  255,494,681 |         1,927     2,171 |              129,383   214,957
+  invalid          4,250,168  6,970,519  5,803,455 3,932,407,498 |        67,592    84,279 |            2,786,530 4,608,814
+  uncertain             2.59       4.83       3.51       69,059 |          0.45      1.31 |                 2.50      4.35
+  not_judged            0.32       0.79       0.71       12,976 |          0.32      0.79 |                 0.32      0.79
+  partition           348.91     377.95     345.97        39.37 |        220.95    247.27 |               144.83    171.58
+  (every_window: the sum over every window (a standing gap re-opening counts each time))
+  (each_relationship_once_at_its_best: per relationship its largest open_profit / peak_profit over its windows in the period)
+  (each_opportunity_once: per opportunity (one trade) the window with the largest peak_profit)
+
+3. DISTRIBUTIONS, plain valid (per window: each window; per relationship: its window with the largest peak_profit. Profit in USDC at the probe budget; open_edge = profit / payout (the gap); returns = profit / cost after fees)
+ per window:
+  open_profit        n  123579 missing     0  p1 0.001213 p5 0.002241 p10 0.004432 p25 0.01135 p50 0.03412 p75 0.1355 p90 0.3584 p95 0.6581 p99 2 max 44.25
+  peak_profit        n  123579 missing     0  p1 0.001265 p5 0.003133 p10 0.006151 p25 0.02023 p50 0.07508 p75 0.285 p90 0.756 p95 1.383 p99 4.269 max 53.34
+  open_edge          n  123579 missing     0  p1 3.1e-05 p5 0.000111 p10 0.000153 p25 0.000409 p50 0.001031 p75 0.002217 p90 0.005085 p95 0.007521 p99 0.01414 max 0.2775
+  open_roi           n  123579 missing     0  p1 3.1e-05 p5 0.000111 p10 0.000153 p25 0.000409 p50 0.001032 p75 0.002221 p90 0.005111 p95 0.007578 p99 0.01435 max 0.3841
+  peak_roi           n  123579 missing     0  p1 4.3e-05 p5 0.000146 p10 0.000253 p25 0.000581 p50 0.00148 p75 0.003427 p90 0.006675 p95 0.009042 p99 0.01791 max 0.3841
+ per relationship:
+  open_profit        n     943 missing     0  p1 0.002866 p5 0.01135 p10 0.02976 p25 0.06564 p50 0.2672 p75 0.8879 p90 2.872 p95 5.083 p99 12.4 max 44.25
+  peak_profit        n     943 missing     0  p1 0.002988 p5 0.02704 p10 0.04497 p25 0.0919 p50 0.5363 p75 2.096 p90 5.375 p95 10.92 p99 32.68 max 53.34
+  open_edge          n     943 missing     0  p1 6e-05 p5 0.000247 p10 0.000426 p25 0.001014 p50 0.003666 p75 0.008613 p90 0.02611 p95 0.04781 p99 0.1538 max 0.2514
+  open_roi           n     943 missing     0  p1 6e-05 p5 0.000248 p10 0.000426 p25 0.001015 p50 0.003679 p75 0.008688 p90 0.02681 p95 0.0502 p99 0.1818 max 0.3359
+  peak_roi           n     943 missing     0  p1 8.9e-05 p5 0.000426 p10 0.000762 p25 0.001444 p50 0.005087 p75 0.0101 p90 0.03163 p95 0.05146 p99 0.1971 max 0.3359
+ ladder budgets, per window (USDC profit, return; missing = no plan at that budget or no ladder):
+  profit@10          n   64035 missing 59544  p1 0.001205 p5 0.001463 p10 0.002443 p25 0.005337 p50 0.01355 p75 0.03333 p90 0.06353 p95 0.0815 p99 0.1819 max 3.356
+  roi@10             n   64035 missing 59544  p1 0.000124 p5 0.000164 p10 0.000262 p25 0.000674 p50 0.001514 p75 0.004053 p90 0.007089 p95 0.008563 p99 0.01845 max 0.3841
+  profit@25          n   70504 missing 53075  p1 0.001156 p5 0.001914 p10 0.003285 p25 0.008312 p50 0.02515 p75 0.06408 p90 0.1518 p95 0.2026 p99 0.3998 max 8.395
+  roi@25             n   70504 missing 53075  p1 5.8e-05 p5 0.00014 p10 0.000232 p25 0.000568 p50 0.001417 p75 0.003949 p90 0.006892 p95 0.008992 p99 0.01791 max 0.3841
+  profit@50          n   81720 missing 41859  p1 0.001327 p5 0.002399 p10 0.00487 p25 0.01176 p50 0.02898 p75 0.09193 p90 0.243 p95 0.3536 p99 0.6374 max 11.65
+  roi@50             n   81720 missing 41859  p1 4.9e-05 p5 0.00014 p10 0.000241 p25 0.000409 p50 0.001167 p75 0.003207 p90 0.006176 p95 0.008191 p99 0.01729 max 0.3841
+  profit@100         n   85173 missing 38406  p1 0.001222 p5 0.002488 p10 0.00513 p25 0.01362 p50 0.03758 p75 0.1313 p90 0.3584 p95 0.55 p99 1.01 max 19.85
+  roi@100            n   85173 missing 38406  p1 4.3e-05 p5 0.000136 p10 0.000236 p25 0.000409 p50 0.001126 p75 0.003114 p90 0.006129 p95 0.008115 p99 0.0167 max 0.3841
+  profit@250         n   87056 missing 36523  p1 0.001244 p5 0.002577 p10 0.005161 p25 0.01433 p50 0.04022 p75 0.1613 p90 0.4095 p95 0.7016 p99 1.577 max 19.85
+  roi@250            n   87056 missing 36523  p1 4.3e-05 p5 0.000136 p10 0.000236 p25 0.000409 p50 0.001042 p75 0.00301 p90 0.006037 p95 0.007928 p99 0.01631 max 0.3841
+  profit@1000        n   87072 missing 36507  p1 0.001244 p5 0.002577 p10 0.005161 p25 0.01433 p50 0.04037 p75 0.1779 p90 0.5015 p95 0.8535 p99 2.467 max 44.25
+  roi@1000           n   87072 missing 36507  p1 4.3e-05 p5 0.000136 p10 0.000236 p25 0.000409 p50 0.001042 p75 0.002968 p90 0.005934 p95 0.007875 p99 0.01617 max 0.3841
+  profit@5000        n   86424 missing 37155  p1 0.001244 p5 0.002545 p10 0.005161 p25 0.01425 p50 0.03959 p75 0.1739 p90 0.4962 p95 0.9119 p99 2.762 max 62.59
+  roi@5000           n   86424 missing 37155  p1 4.3e-05 p5 0.000136 p10 0.000233 p25 0.000409 p50 0.001042 p75 0.002903 p90 0.005884 p95 0.007724 p99 0.01482 max 0.3841
+  capacity@0.0025    n   87072 missing 36507  p1 0 p5 0 p10 0 p25 0 p50 0 p75 9.962 p90 98.88 p95 99.89 p99 448.7 max 5000
+  capacity@0.005     n   87072 missing 36507  p1 0 p5 0 p10 0 p25 0 p50 0 p75 0 p90 29.94 p95 98.99 p99 239.3 max 5000
+  capacity@0.01      n   87072 missing 36507  p1 0 p5 0 p10 0 p25 0 p50 0 p75 0 p90 0 p95 0 p99 98.41 max 5000
+  capacity@0.02      n   87072 missing 36507  p1 0 p5 0 p10 0 p25 0 p50 0 p75 0 p90 0 p95 0 p99 0 max 2174
+  open_roi histogram: <0.25% 95345, 0.25-0.5% 15241, 0.5-1% 10420, 1-2% 1977, 2-5% 429, 5-10% 139, 10-20% 19, 20-50% 9, >50% 0
+ other classes (per window: n, p50, p90, max of open_profit / open_roi):
+  valid_basket    n     385 profit p50 0.01365 p90 0.621 max 46.46; return p50 0.04% p90 0.75% max 6.6%
+  valid_remote    n    2397 profit p50 10.6 p90 585.6 max 4669; return p50 2.44% p90 58.92% max 469.6%
+  valid_doubtful  n     320 profit p50 391.4 p90 674.8 max 1927; return p50 41.57% p90 68.95% max 192.7%
+  invalid         n   26668 profit p50 9.64 p90 526 max 4669; return p50 4.37% p90 62.11% max 570.5%
+  uncertain       n      15 profit p50 0.1878 p90 0.2578 max 0.2628; return p50 0.38% p90 0.48% max 0.5%
+  not_judged      n       1 profit p50 0.3216 p90 0.3216 max 0.3216; return p50 1.63% p90 1.63% max 1.6%
+  partition       n     806 profit p50 0.09321 p90 0.8277 max 19.19; return p50 0.28% p90 1.61% max 33.6%
+ capacity (USDC of cost; per window the cost of the plan at the largest ladder budget whose return is at or above the floor (a lower bound: the true capacity lies below the next budget)). Per floor: the sum of those costs; in brackets the sum of the next budgets of the windows below the top budget, and how many reached the top budget (open-ended)
+  valid           (87072 windows with a ladder) @0.0025 2,763,924 (next 3,219,115, top 24281); @0.005 1,388,647 (next 2,020,805, top 12420); @0.01 344,798 (next 1,755,800, top 1986); @0.02 61,498 (next 1,283,960, top 430)
+  valid_basket    (323 windows with a ladder) @0.0025 40,970 (next 2,250, top 116); @0.005 35,980 (next 2,900, top 73); @0.01 33,047 (next 3,010, top 22); @0.02 32,951 (next 3,040, top 19)
+  valid_remote    (2317 windows with a ladder) @0.0025 4,178,522 (next 262,750, top 1830); @0.005 4,114,785 (next 304,970, top 1713); @0.01 4,005,660 (next 67,300, top 1528); @0.02 3,829,032 (next 234,220, top 1255)
+  valid_doubtful  (320 windows with a ladder) @0.0025 1,283,302 (next 0.00, top 320); @0.005 1,283,302 (next 0.00, top 320); @0.01 1,283,302 (next 0.00, top 320); @0.02 1,274,681 (next 15,000, top 317)
+  invalid         (26534 windows with a ladder) @0.0025 21,283,832 (next 508,120, top 23786); @0.005 20,815,370 (next 627,475, top 18309); @0.01 20,329,856 (next 707,005, top 16526); @0.02 20,036,179 (next 399,325, top 14934)
+  uncertain       (15 windows with a ladder) @0.0025 483.98 (next 60.00, top 9); @0.005 0.00 (next 150.00, top 0); @0.01 0.00 (next 150.00, top 0); @0.02 0.00 (next 150.00, top 0)
+  not_judged      (1 windows with a ladder) @0.0025 19.68 (next 0.00, top 1); @0.005 19.68 (next 0.00, top 1); @0.01 19.68 (next 0.00, top 1); @0.02 0.00 (next 10.00, top 0)
+  partition       (532 windows with a ladder) @0.0025 23,145 (next 13,000, top 265); @0.005 11,155 (next 8,685, top 175); @0.01 5,620 (next 6,670, top 84); @0.02 3,288 (next 5,965, top 31)
+  ladder from: {'delay re-evaluation (first)': 80271, 'none': 37057, 'observe.db (opening)': 36843}; windows without a ladder: {'valid': 36507, 'partition': 274, 'invalid': 134, 'valid_remote': 80, 'valid_basket': 62}
+
+4a. DURATION (windows; seconds from opening to the last sighting; censored = not closed 'gone' (still open, loss of tracking, market end): Kaplan-Meier)
+  valid           windows  123579 censored   1606  KM p25 0 p50 0.238 p75 4.183 p90 39.47 s; profit-weighted median 1.501 s
+  valid_basket    windows     385 censored     15  KM p25 0.363 p50 2.73 p75 25.77 p90 206.6 s; profit-weighted median 3.867e+04 s
+  valid_remote    windows    2397 censored   1350  KM p25 63.22 p50 1241 p75 8907 p90 - s; profit-weighted median 222.2 s
+  valid_doubtful  windows     320 censored    320  KM p25 - p50 - p75 - p90 - s; profit-weighted median 628.6 s
+  invalid         windows   26668 censored  15010  KM p25 18.58 p50 1051 p75 1.2e+04 p90 - s; profit-weighted median 314 s
+  uncertain       windows      15 censored      8  KM p25 811.3 p50 - p75 - p90 - s; profit-weighted median 7746 s
+  not_judged      windows       1 censored      0  KM p25 1.849e+04 p50 1.849e+04 p75 1.849e+04 p90 1.849e+04 s; profit-weighted median 1.849e+04 s
+  partition       windows     806 censored      0  KM p25 0 p50 0 p75 0.187 p90 0.41 s; profit-weighted median 0 s
+4b. TIME TO POCKET (virtual positions opened in the period (each at observe.vp_budget_usd); seconds from the position's opening): 4079 positions {'valid_remote': 87, 'invalid': 2025, 'valid_doubtful': 10, 'valid': 1518, 'partition': 419, 'valid_basket': 15, 'uncertain': 4, 'not_judged': 1}, cost p50 97.84 USDC
+  valid_remote    x 0     reached     58 never    29 (33.3%) p50 1.707e+04 p90 1.041e+05 max 2.002e+05 s; KM p50 6.348e+04 s
+  valid_remote    x 0.25  reached     56 never    31 (35.6%) p50 6.39e+04 p90 1.142e+05 max 1.929e+05 s; KM p50 9.348e+04 s
+  valid_remote    x 0.5   reached     49 never    38 (43.7%) p50 9.494e+04 p90 2.783e+05 max 3.394e+05 s; KM p50 1.829e+05 s
+  valid_remote    x 0.75  reached     31 never    56 (64.4%) p50 1.35e+05 p90 3.389e+05 max 3.493e+05 s; KM p50 - s
+  valid_remote    x 1     reached     14 never    73 (83.9%) p50 9.472e+04 p90 2.346e+05 max 2.367e+05 s; KM p50 - s
+  invalid         x 0     reached    440 never  1585 (78.3%) p50 7.03e+04 p90 2.305e+05 max 4.381e+05 s; KM p50 - s
+  invalid         x 0.25  reached    258 never  1767 (87.3%) p50 1.097e+05 p90 2.323e+05 max 4.378e+05 s; KM p50 - s
+  invalid         x 0.5   reached    144 never  1881 (92.9%) p50 1.225e+05 p90 2.375e+05 max 4.363e+05 s; KM p50 - s
+  invalid         x 0.75  reached     76 never  1949 (96.2%) p50 1.267e+05 p90 3.383e+05 max 3.736e+05 s; KM p50 - s
+  invalid         x 1     reached     13 never  2012 (99.4%) p50 1.455e+05 p90 2.346e+05 max 2.367e+05 s; KM p50 - s
+  valid_doubtful  x 0     reached      9 never     1 (10.0%) p50 2.163e+05 p90 2.515e+05 max 2.515e+05 s; KM p50 2.163e+05 s
+  valid_doubtful  x 0.25  reached      3 never     7 (70.0%) p50 3.027e+05 p90 3.411e+05 max 3.411e+05 s; KM p50 - s
+  valid_doubtful  x 0.5   reached      1 never     9 (90.0%) p50 3.513e+05 p90 3.513e+05 max 3.513e+05 s; KM p50 - s
+  valid_doubtful  x 0.75  reached      0 never    10 (100.0%) p50 - p90 - max - s; KM p50 - s
+  valid_doubtful  x 1     reached      0 never    10 (100.0%) p50 - p90 - max - s; KM p50 - s
+  valid           x 0     reached    977 never   541 (35.6%) p50 1.378e+04 p90 1.625e+05 max 4.257e+05 s; KM p50 7.022e+04 s
+  valid           x 0.25  reached    942 never   576 (37.9%) p50 1.656e+04 p90 1.857e+05 max 4.257e+05 s; KM p50 8.726e+04 s
+  valid           x 0.5   reached    915 never   603 (39.7%) p50 1.611e+04 p90 1.976e+05 max 4.257e+05 s; KM p50 9.626e+04 s
+  valid           x 0.75  reached    862 never   656 (43.2%) p50 1.656e+04 p90 1.632e+05 max 4.329e+05 s; KM p50 1.086e+05 s
+  valid           x 1     reached    780 never   738 (48.6%) p50 1.669e+04 p90 1.498e+05 max 4.347e+05 s; KM p50 1.498e+05 s
+  partition       x 0     reached    330 never    89 (21.2%) p50 6290 p90 7.215e+04 max 2.7e+05 s; KM p50 1.282e+04 s
+  partition       x 0.25  reached    322 never    97 (23.2%) p50 7110 p90 6.989e+04 max 2.7e+05 s; KM p50 1.348e+04 s
+  partition       x 0.5   reached    318 never   101 (24.1%) p50 7534 p90 6.722e+04 max 2.7e+05 s; KM p50 1.635e+04 s
+  partition       x 0.75  reached    311 never   108 (25.8%) p50 8640 p90 6.696e+04 max 2.7e+05 s; KM p50 1.92e+04 s
+  partition       x 1     reached    271 never   148 (35.3%) p50 8055 p90 6.631e+04 max 2.7e+05 s; KM p50 3.125e+04 s
+  valid_basket    x 0     reached     12 never     3 (20.0%) p50 2.362e+04 p90 2.468e+05 max 2.884e+05 s; KM p50 5.732e+04 s
+  valid_basket    x 0.25  reached     12 never     3 (20.0%) p50 5.734e+04 p90 2.468e+05 max 2.884e+05 s; KM p50 5.841e+04 s
+  valid_basket    x 0.5   reached     12 never     3 (20.0%) p50 5.74e+04 p90 2.468e+05 max 2.884e+05 s; KM p50 5.841e+04 s
+  valid_basket    x 0.75  reached     10 never     5 (33.3%) p50 6.024e+04 p90 2.468e+05 max 2.884e+05 s; KM p50 1.419e+05 s
+  valid_basket    x 1     reached      8 never     7 (46.7%) p50 6.571e+04 p90 2.884e+05 max 2.884e+05 s; KM p50 2.884e+05 s
+  uncertain       x 0     reached      2 never     2 (50.0%) p50 269.7 p90 4.226e+04 max 4.226e+04 s; KM p50 4.226e+04 s
+  uncertain       x 0.25  reached      2 never     2 (50.0%) p50 269.7 p90 4.226e+04 max 4.226e+04 s; KM p50 4.226e+04 s
+  uncertain       x 0.5   reached      2 never     2 (50.0%) p50 269.7 p90 4.226e+04 max 4.226e+04 s; KM p50 4.226e+04 s
+  uncertain       x 0.75  reached      2 never     2 (50.0%) p50 269.7 p90 4.226e+04 max 4.226e+04 s; KM p50 4.226e+04 s
+  uncertain       x 1     reached      2 never     2 (50.0%) p50 269.7 p90 4.226e+04 max 4.226e+04 s; KM p50 4.226e+04 s
+  not_judged      x 0     reached      0 never     1 (100.0%) p50 - p90 - max - s; KM p50 - s
+  not_judged      x 0.25  reached      0 never     1 (100.0%) p50 - p90 - max - s; KM p50 - s
+  not_judged      x 0.5   reached      0 never     1 (100.0%) p50 - p90 - max - s; KM p50 - s
+  not_judged      x 0.75  reached      0 never     1 (100.0%) p50 - p90 - max - s; KM p50 - s
+  not_judged      x 1     reached      0 never     1 (100.0%) p50 - p90 - max - s; KM p50 - s
+4c. DAYS TO RESOLUTION (windows; days from opening to the resolution date (deadline_ms); annualized = open_roi * 365 / max(days, 1))
+  days_to_resolution n  123576 missing     3  p1 0.1087 p5 21.56 p10 21.67 p25 23.58 p50 24.54 p75 25.74 p90 26.46 p95 111.7 p99 702.3 max 1484
+  annualized_return  n  123576 missing     3  p1 0.000383 p5 0.001112 p10 0.002129 p25 0.005548 p50 0.0146 p75 0.03204 p90 0.067 p95 0.1101 p99 2.06 max 122.6
+4d. RETURN PER DAY OF CAPITAL LOCKED (virtual positions with a known resolution date; aggregate = sum of profit / sum of cost x days locked; median of each position's own return per day)
+  valid           positions 1458: hold 0.005%/day; narrow:0 0.002%/day (sold 896); narrow:0.25 0.004%/day (sold 863); narrow:0.5 0.006%/day (sold 839); narrow:0.75 0.007%/day (sold 786); narrow:1 0.008%/day (sold 719)
+  valid_basket    positions 15: hold 0.007%/day; narrow:0 0.002%/day (sold 12); narrow:0.25 0.013%/day (sold 12); narrow:0.5 0.023%/day (sold 12); narrow:0.75 0.018%/day (sold 10); narrow:1 0.020%/day (sold 8)
+  valid_remote    positions 87: hold 0.246%/day; narrow:0 0.003%/day (sold 58); narrow:0.25 0.103%/day (sold 56); narrow:0.5 0.202%/day (sold 49); narrow:0.75 0.336%/day (sold 31); narrow:1 0.330%/day (sold 14)
+  valid_doubtful  positions 10: hold 2.215%/day; narrow:0 0.189%/day (sold 9); narrow:0.25 2.211%/day (sold 3); narrow:0.5 2.048%/day (sold 1); narrow:0.75 2.215%/day (sold 0); narrow:1 2.215%/day (sold 0)
+  invalid         positions 2025: hold 0.657%/day; narrow:0 0.421%/day (sold 440); narrow:0.25 0.571%/day (sold 258); narrow:0.5 0.643%/day (sold 144); narrow:0.75 0.659%/day (sold 76); narrow:1 0.658%/day (sold 13)
+  uncertain       positions 4: hold 0.006%/day; narrow:0 0.019%/day (sold 2); narrow:0.25 0.021%/day (sold 2); narrow:0.5 0.022%/day (sold 2); narrow:0.75 0.024%/day (sold 2); narrow:1 0.025%/day (sold 2)
+  not_judged      positions 1: hold 0.008%/day; narrow:0 0.008%/day (sold 0); narrow:0.25 0.008%/day (sold 0); narrow:0.5 0.008%/day (sold 0); narrow:0.75 0.008%/day (sold 0); narrow:1 0.008%/day (sold 0)
+  partition       positions 348: hold 0.011%/day; narrow:0 0.005%/day (sold 228); narrow:0.25 0.009%/day (sold 222); narrow:0.5 0.012%/day (sold 220); narrow:0.75 0.015%/day (sold 217); narrow:1 0.017%/day (sold 191)
+4e. SETTLE DELAY (relationships with a window in the period; hours from the deadline (deadline_ms, the latest member end date) to the resolution seen by the recorder (its positions' resolved_ms, else the truth row's learned_ms))
+  resolved at or after the deadline n 380: p10 0.2214 p25 1.792 p50 4.435 p75 12.33 p90 18.73 max 316.2 h; resolved before the deadline 83; resolved without a deadline 1
+  past the deadline at the end of the data and not resolved: 61 (waited so far p50 3.832 h, max 1044 h)
+  by the time from the relationship's first window to its deadline: past the deadline n 58 p50 16.65 h (before 0, unresolved 14); under 1 h n 3 p50 9.859 h (before 0, unresolved 2); 1-24 h n 218 p50 3.913 h (before 7, unresolved 40); 1-7 d n 101 p50 0.9842 h (before 29, unresolved 5); 7-30 d n 0 p50 - h (before 32, unresolved 0); over 30 d n 0 p50 - h (before 15, unresolved 0)
+  D (settle delay used by part 7) = 4.435 h: measured median of 380
+
+5. BANDS OF THE OPENING RETURN (windows by their open_roi band; relationships by each window (a relationship can be in several bands); truth per relationship of the band); windows without a return: 0
+  band        windows   rels  peak USDC  valid% basket% remote%  doubt% invalid%  held  viol   dur s   days  capacity by floor
+  <0.25%        99224    876     41,215   96.1%    0.3%    0.5%    0.0%     2.8%   275     0   0.243  24.23  @0.0025 833,455 @0.005 228,339 @0.01 2,580 @0.02 0.00
+  0.25-0.5%     20986    415     33,133   72.6%    0.2%    0.5%    0.0%    26.0%   112     0    1.55  25.53  @0.0025 1,395,575 @0.005 195,371 @0.01 10,299 @0.02 688.22
+  0.5-1%        12696    533     69,900   82.1%    0.4%    2.2%    0.0%    14.1%   185     0   2.091  25.29  @0.0025 1,198,388 @0.005 1,081,675 @0.01 88,336 @0.02 7,179
+  1-2%           3976    284    107,962   49.7%    0.1%    6.3%    0.0%    41.6%    61     0   23.49  26.56  @0.0025 907,104 @0.005 904,302 @0.01 661,566 @0.02 76,185
+  2-5%           3001    196    327,571   14.3%    0.5%   16.5%    0.8%    66.6%    43     0   122.2  25.29  @0.0025 1,606,413 @0.005 1,606,308 @0.01 1,606,283 @0.02 1,524,244
+  5-10%          2366    110    546,358    5.9%    0.2%   11.6%    2.2%    79.5%    25     0     226  22.63  @0.0025 2,515,770 @0.005 2,515,770 @0.01 2,515,751 @0.02 2,511,882
+  10-20%         2545     63    788,070    0.8%    0.0%    3.6%    1.2%    94.3%     5     0   337.8  22.63  @0.0025 3,116,807 @0.005 3,116,807 @0.01 3,116,807 @0.02 3,116,768
+  20-50%         5182     53  2,199,123    0.2%    0.0%    2.5%    1.9%    95.4%     3     0   387.1  23.28  @0.0025 7,258,164 @0.005 7,258,164 @0.01 7,258,164 @0.02 7,258,164
+  >50%           4195     38  3,800,037    0.0%    0.0%    7.3%    2.7%    90.0%     1     0   306.3  23.67  @0.0025 10,742,524 @0.005 10,742,524 @0.01 10,742,519 @0.02 10,742,519
+ 5b. plain valid windows with 0.005 <= open_roi < 0.1 (part 7's candidates), by the time from their opening to the deadline (deadline_ms); still open at entry = last seen at or after the model's entry time (the complement of closed_before_entry)
+  to deadline         windows   rels  open USDC  peak USDC   dur s  roi p50 open at entry
+  past the deadline       886     26     161.22     188.73   0.836    0.76%           216
+  under 1 h                 7      6       9.16       9.23       0    0.54%             2
+  1-24 h                  421     81     212.49     347.96   0.117    0.63%             3
+  1-7 d                   141     58      87.70      87.75       0    0.65%             2
+  7-30 d                 8010    142      5,400      7,716   0.312    0.70%          1975
+  over 30 d              3499    173      4,216      6,320   28.01    0.86%          2283
+  no date                   1      1       0.12       1.86    2314    0.59%             1
+
+6. THE JUDGE AGAINST HOW IT RESOLVED (relationships (truth states of obs_rel_truth); realised results in USDC)
+  every judged relationship: held / violated / ambiguous / consistent so far / no truth row
+  valid           344 / 0 / 0 / 835 / 73
+  valid_basket    0 / 0 / 0 / 9 / 0
+  valid_remote    1 / 0 / 0 / 36 / 0
+  valid_doubtful  0 / 0 / 0 / 1 / 0
+  invalid         1 / 0 / 0 / 72 / 0
+  uncertain       2 / 0 / 0 / 3 / 0
+  plain valid resolved 344, violated 0: upper 95 % bound on the violated share 0.87%
+  note: one-sided: a wrong 'valid' usually still resolves as claimed (the arbitrage fails only in the worlds that did not happen), so a clean record bounds the detectable error rate from above and the true error rate only from below
+  realised, virtual positions, valid_remote: 1/1 with a final payout, cost 99.59, paid 100.00, realised 0.41 vs promised 0.41, losing 0
+  realised, virtual positions, valid: 404/404 with a final payout, cost 18,837, paid 18,930, realised 92.32 vs promised 87.32, losing 0
+  realised, virtual positions, partition: 257/257 with a final payout, cost 9,926, paid 9,998, realised 72.64 vs promised 67.64, losing 0
+  realised, virtual positions, invalid: 28/28 with a final payout, cost 2,595, paid 4,560, realised 1,965 vs promised 1,965, losing 0
+  realised, window baskets, valid_remote: 30/30 computable (0 could not), cost 2,331, paid 2,338, realised 6.80, losing 0
+  realised, window baskets, valid: 2953/2953 computable (0 could not), cost 193,208, paid 193,718, realised 509.89, losing 0
+  realised, window baskets, partition: 447/447 computable (0 could not), cost 34,194, paid 34,372, realised 177.94, losing 0
+  realised, window baskets, invalid: 415/415 computable (0 could not), cost 165,765, paid 235,468, realised 69,703, losing 0
+
+7. CAPITAL MODEL: plain valid windows with 0.005 <= open_roi < 0.1; entered 5 s after opening (300 s for a relationship's first window ever); one position per relationship and per basket token at a time; the plan taken returns at least 0.005; cap per relationship 0.05, per event 2 x cap; 12965 candidate windows over 5.66 days; ladder at entry from {'detail file ladder': 3431, 'delay re-evaluation': 9305, 'observe.db ladder': 229}
+  (per-month figures: at a finite K the ACCRUED profit (a hold trade's gain accrues evenly from entry to its payout (the release below) and only the part inside the period counts; a sold trade counts whole), because capital locked past the end of the data cannot earn again; at K = inf the BOOKED profit (each trade's whole gain when entered), because without a capital limit it measures the flow of opportunities; every per-month figure is scaled from 5.66 days of data)
+  release of a held trade: a held trade's capital comes back when its payout arrives: the resolution seen by the recorder after the entry (the trade's own virtual position's resolved_ms, else the latest resolved_ms of its relationship's positions, else its truth row's learned_ms); not seen: max(deadline, entry) + D; a deadline + D already past at the end of the data with nothing seen: the end of the data + D (still locked at the end); no deadline and nothing seen: locked for good; D = 4.435 h (measured median of 380)
+  exit hold (max days none):
+           K   basis  trades      /30d   ret/mo booked/30d accrued/30d  lock d locked end   avg use  top10  counts
+       2,000 accrued      35     16.16    0.81%     142.08       16.16   187.8      1,998     1,743    81%  after_end 2, busy 2570, closed_before_entry 8481, hold 35, missed_capital 1877
+       5,000 accrued      51     33.96    0.68%     318.89       33.96   164.5      4,997     4,209    72%  after_end 2, busy 2801, closed_before_entry 8481, hold 51, missed_capital 1630
+      10,000 accrued     102     83.97    0.84%     604.69       83.97     162      9,997     6,539    73%  after_end 2, below_band_at_entry 4, busy 4295, closed_before_entry 8481, hold 102, missed_capital 81, no_resolution_date 1
+      20,000 accrued     111    124.98    0.62%      1,100      124.98   184.3     18,141    11,715    77%  after_end 2, below_band_at_entry 3, busy 4368, closed_before_entry 8481, hold 111, no_resolution_date 1
+      50,000 accrued     111    127.28    0.25%      1,310      127.28   220.6     22,608    14,456    75%  after_end 2, below_band_at_entry 3, busy 4368, closed_before_entry 8481, hold 111, no_resolution_date 1
+    held trades released (K: by a resolution seen [own position / relationship's positions / truth], by deadline + D, past the deadline unresolved at the end (released at end + D), no date; still locked at the end):
+     K 2,000: seen 1 {'own_position': 1}, deadline + D 33, past deadline unresolved 1, no date 0; locked at the end 34 of 35
+     K 5,000: seen 1 {'own_position': 1}, deadline + D 49, past deadline unresolved 1, no date 0; locked at the end 50 of 51
+     K 10,000: seen 4 {'own_position': 4}, deadline + D 96, past deadline unresolved 1, no date 1; locked at the end 98 of 102
+     K 20,000: seen 4 {'own_position': 4}, deadline + D 105, past deadline unresolved 1, no date 1; locked at the end 107 of 111
+     K 50,000: seen 4 {'own_position': 4}, deadline + D 105, past deadline unresolved 1, no date 1; locked at the end 107 of 111
+    what K 2,000 rests on (accrued): the 10 relationships with the most profit (hours to deadline: median from entry, negative = entered after the end date)
+      1. llm-3868f09275cd92ef [llm_2-3of4, pair]: trades 1, profit 0.79 (26%), cost 99.10, lock 26.8 d, to deadline 638.8 h, roi p50 4.34%, released {'deadline_plus_settle': 1}
+         - Reya FDV above $10M one day after launch?
+         - Will Reya launch a token by December 31, 2026?
+      2. llm-e3c5900909124400 [code, other]: trades 1, profit 0.56 (18%), cost 99.90, lock 1.617 d, to deadline 38.57 h, roi p50 0.60%, released {'resolution_seen': 1}
+         - Will the price of Solana be above $60 on December 7?
+         - Will the price of Solana be less than $30 on December 7?
+         - Will the price of Solana be between $30 and $40 on December 7?
+         - Will the price of Solana be between $40 and $50 on December 7?
+         - Will the price of Solana be between $50 and $60 on December 7?
+         - Will the price of Solana be between $60 and $70 on December 7?
+      3. llm-1a56e65bd2d3a8c3 [llm_4of4, pair]: trades 1, profit 0.18 (6%), cost 100.00, lock 26.36 d, to deadline 628.1 h, roi p50 0.98%, released {'deadline_plus_settle': 1}
+         - Trump, Putin, and Zelensky meet together before 2027?
+         - Will Zelenskyy and Putin not meet before 2027?
+      4. llm-52727dacba192fd7 [llm_1of4, other]: trades 1, profit 0.17 (6%), cost 100.00, lock 12.95 d, to deadline 306.4 h, roi p50 0.74%, released {'deadline_plus_settle': 1}
+         - Will "Avengers: Doomsday" Opening Weekend Box Office be at least 400m?
+         - Will "Avengers: Doomsday" Opening Weekend Box Office be less than 400m
+         - Will "Avengers: Doomsday" Opening Weekend Box Office be less than 260m
+         - Will "Avengers: Doomsday" Opening Weekend Box Office be between 260m a
+         - Will "Avengers: Doomsday" Opening Weekend Box Office be between 300m a
+         - Will "Avengers: Doomsday" Opening Weekend Box Office be between 340m a
+         - Will "Avengers: Doomsday" Opening Weekend Box Office be between 360m a
+      5. llm-3a6896212bf2377b [llm_2-3of4, pair]: trades 1, profit 0.16 (5%), cost 22.62, lock 4.824 d, to deadline -667.5 h, roi p50 0.76%, released {'past_deadline_unresolved': 1}
+         - Will National Party be part of the next Government of New Zealand?
+         - Will the next governing coalition of New Zealand include National + AC
+      6. llm-cb9f8905cd07f404 [llm_4of4, pair]: trades 1, profit 0.15 (5%), cost 99.90, lock 26.28 d, to deadline 626.3 h, roi p50 0.90%, released {'deadline_plus_settle': 1}
+         - Will MicroStrategy announce bankruptcy before 2027?
+         - Will MicroStrategy announce bankruptcy before 2027?
+      7. llm-2f6b4953ce06e093 [code+llm, other]: trades 1, profit 0.12 (4%), cost 36.37, lock 26.79 d, to deadline 638.6 h, roi p50 1.73%, released {'deadline_plus_settle': 1}
+         - Will Bitcoin dip to $37,500 in December?
+         - Will Bitcoin dip to $40,000 in December?
+         - Will Bitcoin dip to $42,500 in December?
+         - Will Bitcoin dip to $45,000 in December?
+         - Will Bitcoin dip to $40,000 by December 31, 2026?
+         - Will Bitcoin dip to $45,000 by December 31, 2026?
+      8. llm-36a7fe059538fb14 [llm_1of4, other]: trades 1, profit 0.11 (4%), cost 100.00, lock 26.34 d, to deadline 627.6 h, roi p50 0.64%, released {'deadline_plus_settle': 1}
+         - Will Solana dip to $30 in December?
+         - Will Solana dip to $40 in December?
+         - Will Solana dip to $50 in December?
+         - Will Solana dip to $60 in December?
+         - Will Solana dip to $30 by December 31, 2026?
+         - Will Solana dip to $40 by December 31, 2026?
+         - Will Solana dip to $50 by December 31, 2026?
+         - Will Solana dip to $60 by December 31, 2026?
+      9. llm-2ab14bfe59a75537 [llm_1of4, other]: trades 1, profit 0.11 (4%), cost 89.37, lock 26.85 d, to deadline 639.9 h, roi p50 0.63%, released {'deadline_plus_settle': 1}
+         - Will Solana dip to $60 in December?
+         - Will Solana dip to $50 in December?
+         - Will Solana dip to $40 in December?
+         - Will Solana dip to $30 in December?
+         - Will Solana dip to $20 in December?
+         - Will Solana dip to $10 in December?
+         - Will Solana dip to $60 by December 31, 2026?
+         - Will Solana dip to $40 by December 31, 2026?
+         - Will Solana dip to $20 by December 31, 2026?
+         - Will Solana dip to $50 by December 31, 2026?
+         - Will Solana dip to $30 by December 31, 2026?
+     10. llm-797ae480d52aa9db [llm_1of4, other]: trades 1, profit 0.11 (3%), cost 99.99, lock 26.83 d, to deadline 639.4 h, roi p50 0.57%, released {'deadline_plus_settle': 1}
+         - Will Ethereum dip to $1,000 in December?
+         - Will Ethereum dip to $1,000 by December 31, 2026?
+         - Will Ethereum dip to $800 in December?
+         - Will Ethereum dip to $800 by December 31, 2026?
+    growth per month at K=2,000: 0.81% (from 5.66 d); profit per 30 d at saturation 127.28 (booked, from 5.66 d), needing - USDC in positions at the end of the data (so far: still growing while positions outlive the data); an extra dollar earns less than half the first between K = [20000.0, 50000.0]
+  exit narrow:0.5 (max days none):
+           K   basis  trades      /30d   ret/mo booked/30d accrued/30d  lock d locked end   avg use  top10  counts
+       2,000 accrued      97     67.48    3.37%     215.60       67.48   114.1      2,000     1,700    64%  after_end 2, below_band_at_entry 7, busy 4210, closed_before_entry 8481, hold 48, missed_capital 168, narrowed 49
+       5,000 accrued     121    145.77    2.92%     459.27      145.77   105.7      4,995     4,025    53%  after_end 2, below_band_at_entry 4, busy 4308, closed_before_entry 8481, hold 59, missed_capital 49, narrowed 62, no_resolution_date 1
+      10,000 accrued     132    173.19    1.73%     558.32      173.19   86.44      6,775     4,554    50%  after_end 2, below_band_at_entry 4, busy 4346, closed_before_entry 8481, hold 66, narrowed 66, no_resolution_date 1
+      20,000 accrued     132    242.15    1.21%     982.56      242.15   129.7     11,672     8,260    58%  after_end 2, below_band_at_entry 3, busy 4347, closed_before_entry 8481, hold 66, narrowed 66, no_resolution_date 1
+      50,000 accrued     132    250.11    0.50%      1,155      250.11   174.2     14,929    10,723    58%  after_end 2, below_band_at_entry 3, busy 4347, closed_before_entry 8481, hold 66, narrowed 66, no_resolution_date 1
+    held trades released (K: by a resolution seen [own position / relationship's positions / truth], by deadline + D, past the deadline unresolved at the end (released at end + D), no date; still locked at the end):
+     K 2,000: seen 0 , deadline + D 48, past deadline unresolved 0, no date 0; locked at the end 48 of 48
+     K 5,000: seen 0 , deadline + D 58, past deadline unresolved 0, no date 1; locked at the end 59 of 59
+     K 10,000: seen 0 , deadline + D 65, past deadline unresolved 0, no date 1; locked at the end 66 of 66
+     K 20,000: seen 0 , deadline + D 65, past deadline unresolved 0, no date 1; locked at the end 66 of 66
+     K 50,000: seen 0 , deadline + D 65, past deadline unresolved 0, no date 1; locked at the end 66 of 66
+    what K 2,000 rests on (accrued): the 10 relationships with the most profit (hours to deadline: median from entry, negative = entered after the end date)
+      1. llm-8d24a92605e1f267 [llm_1of4, other]: trades 3, profit 2.04 (16%), cost 284.63, lock 0.931 d, to deadline 9344 h, roi p50 1.01%, released {'sold': 3}
+         - Will Putin and Zelenskyy not meet by December 31, 2027?
+         - Will Putin meet with Zelenskyy by December 31, 2027?
+         - Will Putin meet with Zelenskyy by March 31, 2027?
+         - Will Putin meet with Zelenskyy by June 30, 2027?
+         - Will Putin and Zelenskyy meet next in Turkey?
+         - Will Putin and Zelenskyy meet next in the United States?
+         - Will Putin and Zelenskyy meet next in Russia?
+         - Will Putin and Zelenskyy meet next in Ukraine?
+         - Will Putin and Zelenskyy meet next in Vatican City?
+         - Will Putin and Zelenskyy meet next in another country?
+         - Will Putin and Zelenskyy meet next in another European country?
+         - Will Putin and Zelenskyy meet next in another Middle East/North Africa
+      2. llm-d206be4fb44082d5 [llm_4of4, other]: trades 1, profit 1.73 (14%), cost 86.53, lock 1.978 d, to deadline 9400 h, roi p50 4.01%, released {'sold': 1}
+         - U.S. recognizes Russian sovereignty over Crimea by December 31, 2026?
+         - U.S. recognizes Russian sovereignty over Crimea by June 30, 2027?
+         - U.S. recognizes Russian sovereignty over Crimea by December 31, 2027?
+         - US recognizes Russian sovereignty over Ukraine by December 31, 2026?
+         - US recognizes Russian sovereignty over Ukraine by June 30, 2027?
+         - US recognizes Russian sovereignty over Ukraine by December 31, 2027?
+      3. llm-3868f09275cd92ef [llm_2-3of4, pair]: trades 1, profit 0.79 (6%), cost 99.10, lock 26.8 d, to deadline 638.8 h, roi p50 4.34%, released {'deadline_plus_settle': 1}
+         - Reya FDV above $10M one day after launch?
+         - Will Reya launch a token by December 31, 2026?
+      4. llm-278ceacc413b643a [llm_1of4, other]: trades 1, profit 0.76 (6%), cost 71.39, lock 0.1224 d, to deadline 9351 h, roi p50 1.50%, released {'sold': 1}
+         - Will Ra'am be in the next Israeli government?
+         - Will the next governing coalition of Israel consist of Yashar + Togeth
+         - Will the next governing coalition of Israel consist of Yashar + Togeth
+         - Will the next governing coalition of Israel consist of Yashar + Togeth
+         - Will another result occur for the next governing coalition of Israel?
+      5. llm-2ab14bfe59a75537 [llm_1of4, other]: trades 2, profit 0.61 (5%), cost 189.37, lock 1.091 d, to deadline 633.7 h, roi p50 0.64%, released {'sold': 2}
+         - Will Solana dip to $60 in December?
+         - Will Solana dip to $50 in December?
+         - Will Solana dip to $40 in December?
+         - Will Solana dip to $30 in December?
+         - Will Solana dip to $20 in December?
+         - Will Solana dip to $10 in December?
+         - Will Solana dip to $60 by December 31, 2026?
+         - Will Solana dip to $40 by December 31, 2026?
+         - Will Solana dip to $20 by December 31, 2026?
+         - Will Solana dip to $50 by December 31, 2026?
+         - Will Solana dip to $30 by December 31, 2026?
+      6. llm-1a56e65bd2d3a8c3 [llm_4of4, pair]: trades 1, profit 0.51 (4%), cost 100.00, lock 2.479 d, to deadline 628.1 h, roi p50 0.98%, released {'sold': 1}
+         - Trump, Putin, and Zelensky meet together before 2027?
+         - Will Zelenskyy and Putin not meet before 2027?
+      7. llm-54f85d771957e2ae [code, other]: trades 3, profit 0.45 (4%), cost 155.70, lock 1.063 d, to deadline 581.2 h, roi p50 0.59%, released {'sold': 3}
+         - Will Bitcoin dip to $32,500 in December?
+         - Will Bitcoin dip to $35,000 in December?
+         - Will Bitcoin dip to $35,000 by December 31, 2026?
+      8. llm-cb9f8905cd07f404 [llm_4of4, pair]: trades 1, profit 0.44 (3%), cost 99.90, lock 3.805 d, to deadline 626.3 h, roi p50 0.90%, released {'sold': 1}
+         - Will MicroStrategy announce bankruptcy before 2027?
+         - Will MicroStrategy announce bankruptcy before 2027?
+      9. llm-2f6b4953ce06e093 [code+llm, other]: trades 2, profit 0.42 (3%), cost 61.25, lock 1.698 d, to deadline 618.6 h, roi p50 1.12%, released {'sold': 2}
+         - Will Bitcoin dip to $37,500 in December?
+         - Will Bitcoin dip to $40,000 in December?
+         - Will Bitcoin dip to $42,500 in December?
+         - Will Bitcoin dip to $45,000 in December?
+         - Will Bitcoin dip to $40,000 by December 31, 2026?
+         - Will Bitcoin dip to $45,000 by December 31, 2026?
+     10. llm-fe0369ff9d0b531f [code+llm, ladder]: trades 1, profit 0.39 (3%), cost 100.00, lock 3.34 d, to deadline 9400 h, roi p50 0.77%, released {'sold': 1}
+         - GMGN FDV above $200M one day after launch
+         - GMGN FDV above $300M one day after launch
+         - GMGN FDV above $400M one day after launch
+         - GMGN FDV above $500M one day after launch
+         - GMGN FDV above $600M one day after launch
+         - GMGN FDV above $700M one day after launch
+         - GMGN FDV above $800M one day after launch
+         - GMGN FDV above $900M one day after launch
+         - GMGN FDV above $1B one day after launch
+         - GMGN FDV above $4B one day after launch
+    growth per month at K=2,000: 3.37% (from 5.66 d); profit per 30 d at saturation 250.11 (booked, from 5.66 d), needing - USDC in positions at the end of the data (so far: still growing while positions outlive the data); an extra dollar earns less than half the first between K = [5000.0, 10000.0]
+  STRATEGY by max days to resolution (cap 0.05; the best exit rule's rows; per month from 5.66 d):
+   K 2,000, exit narrow:0.5:
+    max days     1: trades      4, accrued/30d     12.27, ret/mo   0.61%, lock 0.168 d, locked at end 0.00
+    max days     3: trades      5, accrued/30d     13.76, ret/mo   0.69%, lock 0.601 d, locked at end 0.00
+    max days     7: trades      5, accrued/30d     13.76, ret/mo   0.69%, lock 0.601 d, locked at end 0.00
+    max days    30: trades     48, accrued/30d     53.49, ret/mo   2.67%, lock 9.88 d, locked at end 1,348
+    max days    90: trades     73, accrued/30d     86.18, ret/mo   4.31%, lock 16.24 d, locked at end 1,998
+    max days  none: trades     97, accrued/30d     67.48, ret/mo   3.37%, lock 114.1 d, locked at end 2,000
+    BEST at K 2,000: exit narrow:0.5, max days 90, cap 0.05: 4.31% a month (86.18 per 30 d, from 5.66 d)
+   K 5,000, exit narrow:0.5:
+    max days     1: trades      4, accrued/30d     17.60, ret/mo   0.35%, lock 0.104 d, locked at end 0.00
+    max days     3: trades      5, accrued/30d     19.09, ret/mo   0.38%, lock 0.418 d, locked at end 0.00
+    max days     7: trades      5, accrued/30d     19.09, ret/mo   0.38%, lock 0.418 d, locked at end 0.00
+    max days    30: trades     48, accrued/30d     84.09, ret/mo   1.68%, lock 10.88 d, locked at end 2,481
+    max days    90: trades     75, accrued/30d    133.28, ret/mo   2.67%, lock 15.61 d, locked at end 3,552
+    max days  none: trades    121, accrued/30d    145.77, ret/mo   2.92%, lock 105.7 d, locked at end 4,995
+    BEST at K 5,000: exit narrow:0.5, max days none, cap 0.05: 2.92% a month (145.77 per 30 d, from 5.66 d)
+   K 10,000, exit narrow:0.5:
+    max days     1: trades      4, accrued/30d     17.81, ret/mo   0.18%, lock 0.1 d, locked at end 0.00
+    max days     3: trades      5, accrued/30d     19.30, ret/mo   0.19%, lock 0.406 d, locked at end 0.00
+    max days     7: trades      5, accrued/30d     19.30, ret/mo   0.19%, lock 0.406 d, locked at end 0.00
+    max days    30: trades     48, accrued/30d     87.24, ret/mo   0.87%, lock 11.34 d, locked at end 2,911
+    max days    90: trades     75, accrued/30d    138.11, ret/mo   1.38%, lock 16.54 d, locked at end 4,197
+    max days  none: trades    132, accrued/30d    173.19, ret/mo   1.73%, lock 86.44 d, locked at end 6,775
+    BEST at K 10,000: exit narrow:0.5, max days none, cap 0.05: 1.73% a month (173.19 per 30 d, from 5.66 d)
+   K 20,000, exit narrow:0.5:
+    max days     1: trades      4, accrued/30d     25.81, ret/mo   0.13%, lock 0.059 d, locked at end 0.00
+    max days     3: trades      5, accrued/30d     27.30, ret/mo   0.14%, lock 0.184 d, locked at end 0.00
+    max days     7: trades      5, accrued/30d     27.30, ret/mo   0.14%, lock 0.184 d, locked at end 0.00
+    max days    30: trades     48, accrued/30d    138.46, ret/mo   0.69%, lock 11.2 d, locked at end 4,830
+    max days    90: trades     75, accrued/30d    194.64, ret/mo   0.97%, lock 14.27 d, locked at end 6,115
+    max days  none: trades    132, accrued/30d    242.15, ret/mo   1.21%, lock 129.7 d, locked at end 11,672
+    BEST at K 20,000: exit narrow:0.5, max days none, cap 0.05: 1.21% a month (242.15 per 30 d, from 5.66 d)
+   K 50,000, exit narrow:0.5:
+    max days     1: trades      4, accrued/30d     25.81, ret/mo   0.05%, lock 0.059 d, locked at end 0.00
+    max days     3: trades      5, accrued/30d     27.30, ret/mo   0.05%, lock 0.184 d, locked at end 0.00
+    max days     7: trades      5, accrued/30d     27.30, ret/mo   0.05%, lock 0.184 d, locked at end 0.00
+    max days    30: trades     48, accrued/30d    138.46, ret/mo   0.28%, lock 11.2 d, locked at end 4,830
+    max days    90: trades     75, accrued/30d    194.64, ret/mo   0.39%, lock 14.27 d, locked at end 6,115
+    max days  none: trades    132, accrued/30d    250.11, ret/mo   0.50%, lock 174.2 d, locked at end 14,929
+    BEST at K 50,000: exit narrow:0.5, max days none, cap 0.05: 0.50% a month (250.11 per 30 d, from 5.66 d)
+  caps (per relationship; per event as given; at each finite K the max days of that K's best strategy line of the exit rule): profit/30d (from 5.66 d), idle capital, largest single loss (USDC, days of profit)
+  exit hold (max days by K: 2,000 30, 5,000 90, 10,000 none, 20,000 none, 50,000 none):
+    cap 0.005  ev 0.01   K   2,000: /30d     4.35, idle    1,876, loss 10.00 = 68.99 days
+    cap 0.005  ev 0.01   K   5,000: /30d    12.94, idle    4,389, loss 25.00 = 57.97 days
+    cap 0.005  ev 0.01   K  10,000: /30d    26.08, idle    7,959, loss 50.00 = 57.53 days
+    cap 0.005  ev 0.01   K  20,000: /30d    54.35, idle   16,488, loss 100.00 = 55.2 days
+    cap 0.005  ev 0.01   K  50,000: /30d    81.09, idle   43,957, loss 250.00 = 92.49 days
+    cap 0.01   ev 0.02   K   2,000: /30d     4.56, idle    1,850, loss 19.89 = 130.8 days
+    cap 0.01   ev 0.02   K   5,000: /30d    25.39, idle    3,922, loss 50.00 = 59.08 days
+    cap 0.01   ev 0.02   K  10,000: /30d    54.35, idle    6,488, loss 100.00 = 55.2 days
+    cap 0.01   ev 0.02   K  20,000: /30d    57.53, idle   16,227, loss 188.01 = 98.04 days
+    cap 0.01   ev 0.02   K  50,000: /30d    84.09, idle   43,445, loss 464.46 = 165.7 days
+    cap 0.02   ev 0.04   K   2,000: /30d    11.73, idle    1,591, loss 39.80 = 101.8 days
+    cap 0.02   ev 0.04   K   5,000: /30d    53.58, idle    3,001, loss 100.00 = 55.99 days
+    cap 0.02   ev 0.04   K  10,000: /30d    57.53, idle    6,227, loss 188.01 = 98.04 days
+    cap 0.02   ev 0.04   K  20,000: /30d    82.68, idle   13,640, loss 365.23 = 132.5 days
+    cap 0.02   ev 0.04   K  50,000: /30d   124.98, idle   38,285, loss 1,000 = 240 days
+    cap 0.05   ev 0.1    K   2,000: /30d    44.24, idle   562.08, loss 100.00 = 67.81 days
+    cap 0.05   ev 0.1    K   5,000: /30d    78.67, idle    1,470, loss 250.00 = 95.34 days
+    cap 0.05   ev 0.1    K  10,000: /30d    83.97, idle    3,461, loss 464.46 = 165.9 days
+    cap 0.05   ev 0.1    K  20,000: /30d   124.98, idle    8,285, loss 1,000 = 240 days
+    cap 0.05   ev 0.1    K  50,000: /30d   127.28, idle   35,544, loss 2,251 = 530.6 days
+    cap 0.1    ev 0.2    K   2,000: /30d    41.24, idle   496.55, loss 165.84 = 120.6 days
+    cap 0.1    ev 0.2    K   5,000: /30d    79.08, idle    1,234, loss 464.46 = 176.2 days
+    cap 0.1    ev 0.2    K  10,000: /30d    56.29, idle    1,523, loss 999.99 = 532.9 days
+    cap 0.1    ev 0.2    K  20,000: /30d   125.84, idle    7,177, loss 1,882 = 448.7 days
+    cap 0.1    ev 0.2    K  50,000: /30d   143.30, idle   29,882, loss 4,969 = 1040 days
+  exit narrow:0.5 (max days by K: 2,000 90, 5,000 none, 10,000 none, 20,000 none, 50,000 none):
+    cap 0.005  ev 0.01   K   2,000: /30d     8.01, idle    1,912, loss 10.00 = 37.45 days
+    cap 0.005  ev 0.01   K   5,000: /30d    35.57, idle    4,248, loss 25.00 = 21.09 days
+    cap 0.005  ev 0.01   K  10,000: /30d    64.36, idle    8,620, loss 50.00 = 23.31 days
+    cap 0.005  ev 0.01   K  20,000: /30d   108.49, idle   17,547, loss 100.00 = 27.65 days
+    cap 0.005  ev 0.01   K  50,000: /30d   165.19, idle   45,800, loss 250.00 = 45.4 days
+    cap 0.01   ev 0.02   K   2,000: /30d    10.22, idle    1,848, loss 19.89 = 58.41 days
+    cap 0.01   ev 0.02   K   5,000: /30d    64.36, idle    3,620, loss 50.00 = 23.31 days
+    cap 0.01   ev 0.02   K  10,000: /30d   108.49, idle    7,547, loss 100.00 = 27.65 days
+    cap 0.01   ev 0.02   K  20,000: /30d   115.04, idle   17,339, loss 188.01 = 49.03 days
+    cap 0.01   ev 0.02   K  50,000: /30d   173.19, idle   45,446, loss 464.46 = 80.46 days
+    cap 0.02   ev 0.04   K   2,000: /30d    25.97, idle    1,583, loss 39.80 = 45.97 days
+    cap 0.02   ev 0.04   K   5,000: /30d   108.49, idle    2,547, loss 100.00 = 27.65 days
+    cap 0.02   ev 0.04   K  10,000: /30d   115.04, idle    7,339, loss 188.01 = 49.03 days
+    cap 0.02   ev 0.04   K  20,000: /30d   171.79, idle   15,642, loss 365.23 = 63.78 days
+    cap 0.02   ev 0.04   K  50,000: /30d   242.15, idle   41,740, loss 1,000 = 123.9 days
+    cap 0.05   ev 0.1    K   2,000: /30d    86.18, idle   722.37, loss 100.00 = 34.81 days
+    cap 0.05   ev 0.1    K   5,000: /30d   145.77, idle   974.91, loss 250.00 = 51.45 days
+    cap 0.05   ev 0.1    K  10,000: /30d   173.19, idle    5,446, loss 464.46 = 80.46 days
+    cap 0.05   ev 0.1    K  20,000: /30d   242.15, idle   11,740, loss 1,000 = 123.9 days
+    cap 0.05   ev 0.1    K  50,000: /30d   250.11, idle   39,277, loss 2,251 = 270 days
+    cap 0.1    ev 0.2    K   2,000: /30d    99.35, idle   622.20, loss 165.84 = 50.08 days
+    cap 0.1    ev 0.2    K   5,000: /30d   130.17, idle   866.37, loss 464.46 = 107 days
+    cap 0.1    ev 0.2    K  10,000: /30d   211.08, idle    1,908, loss 1,000 = 142.1 days
+    cap 0.1    ev 0.2    K  20,000: /30d   248.67, idle   10,910, loss 1,882 = 227.1 days
+    cap 0.1    ev 0.2    K  50,000: /30d   292.97, idle   34,576, loss 4,969 = 508.9 days
+  judge error (seed 1; profit per 30 d from 5.66 d, on each run's basis: worst case / fair bet):
+    hold K 2,000 (accrued): e 0: drawn 0 16.16 / 16.16, expected 16.16 / 16.16; e 0.0025: drawn 0 16.16 / 16.16, expected -11.69 / 15.77; e 0.005: drawn 0 16.16 / 16.16, expected -39.53 / 15.38; e 0.01: drawn 0 16.16 / 16.16, expected -95.22 / 14.60; e 0.02: drawn 1 -513.92 / 8.37, expected -206.59 / 13.05
+    hold K 5,000 (accrued): e 0: drawn 0 33.96 / 33.96, expected 33.96 / 33.96; e 0.0025: drawn 0 33.96 / 33.96, expected -33.67 / 33.09; e 0.005: drawn 0 33.96 / 33.96, expected -101.29 / 32.22; e 0.01: drawn 1 -1,291 / 14.50, expected -236.53 / 30.49; e 0.02: drawn 1 -1,291 / 14.50, expected -507.02 / 27.02
+    hold K 10,000 (accrued): e 0: drawn 0 83.97 / 83.97, expected 83.97 / 83.97; e 0.0025: drawn 0 83.97 / 83.97, expected -56.15 / 82.27; e 0.005: drawn 1 -109.45 / 80.06, expected -196.26 / 80.57; e 0.01: drawn 1 -109.45 / 80.06, expected -476.49 / 77.18; e 0.02: drawn 2 -1,435 / 51.15, expected -1,037 / 70.39
+    hold K 20,000 (accrued): e 0: drawn 0 124.98 / 124.98, expected 124.98 / 124.98; e 0.0025: drawn 0 124.98 / 124.98, expected -132.99 / 121.96; e 0.005: drawn 1 -68.44 / 121.08, expected -390.97 / 118.94; e 0.01: drawn 1 -68.44 / 121.08, expected -906.92 / 112.90; e 0.02: drawn 2 -5,330 / 20.06, expected -1,939 / 100.81
+    hold K 50,000 (accrued): e 0: drawn 0 127.28 / 127.28, expected 127.28 / 127.28; e 0.0025: drawn 0 127.28 / 127.28, expected -189.89 / 123.73; e 0.005: drawn 1 -66.14 / 123.38, expected -507.07 / 120.19; e 0.01: drawn 1 -66.14 / 123.38, expected -1,141 / 113.09; e 0.02: drawn 2 -11,215 / -6.84, expected -2,410 / 98.90
+    narrow:0.5 K 2,000 (accrued): e 0: drawn 0 67.48 / 67.48, expected 67.48 / 67.48; e 0.0025: drawn 0 67.48 / 67.48, expected 12.01 / 66.64; e 0.005: drawn 0 67.48 / 67.48, expected -43.47 / 65.81; e 0.01: drawn 1 -126.97 / 62.54, expected -154.42 / 64.13; e 0.02: drawn 2 -233.12 / 61.35, expected -376.32 / 60.77
+    narrow:0.5 K 5,000 (accrued): e 0: drawn 0 145.77 / 145.77, expected 145.77 / 145.77; e 0.0025: drawn 0 145.77 / 145.77, expected 12.78 / 143.97; e 0.005: drawn 1 -48.68 / 140.83, expected -120.21 / 142.17; e 0.01: drawn 1 -48.68 / 140.83, expected -386.20 / 138.57; e 0.02: drawn 2 -1,377 / 130.05, expected -918.17 / 131.37
+    narrow:0.5 K 10,000 (accrued): e 0: drawn 0 173.19 / 173.19, expected 173.19 / 173.19; e 0.0025: drawn 0 173.19 / 173.19, expected -3.56 / 171.01; e 0.005: drawn 1 -1,155 / 147.44, expected -180.30 / 168.83; e 0.01: drawn 1 -1,155 / 147.44, expected -533.79 / 164.47; e 0.02: drawn 3 -1,468 / 144.56, expected -1,241 / 155.76
+    narrow:0.5 K 20,000 (accrued): e 0: drawn 0 242.15 / 242.15, expected 242.15 / 242.15; e 0.0025: drawn 0 242.15 / 242.15, expected -47.86 / 238.61; e 0.005: drawn 1 -3,350 / 176.89, expected -337.88 / 235.08; e 0.01: drawn 1 -3,350 / 176.89, expected -917.91 / 228.00; e 0.02: drawn 3 -3,664 / 174.01, expected -2,078 / 213.85
+    narrow:0.5 K 50,000 (accrued): e 0: drawn 0 250.11 / 250.11, expected 250.11 / 250.11; e 0.0025: drawn 0 250.11 / 250.11, expected -89.29 / 246.10; e 0.005: drawn 1 -3,342 / 184.84, expected -428.68 / 242.10; e 0.01: drawn 1 -3,342 / 184.84, expected -1,107 / 234.10; e 0.02: drawn 3 -3,656 / 181.96, expected -2,465 / 218.09
+  LIMITS OF THE MODEL:
+   - depth is known by the ladder budgets only (10 to 5000 USDC): a capacity lies between the budget named and the next one; per-level sizes are not recorded
+   - the bid side (time to pocket, narrow:x exits) comes from the virtual positions at their own budget (observe.vp_budget_usd), scaled to the trade's size; a window without a virtual position is held until its payout
+   - a held trade's payout arrives at the resolution seen by the recorder (up to its check interval late), else at the deadline + D, a measured median: a single market can take much longer; the deadline is the latest member end date, the --max-days filter and part 4c still use it
+   - no competition: every recorded basket is assumed to fill at the recorded ladder price, nobody else takes the same liquidity, and the bid side is still there when sold
+   - the period read is scaled linearly to 30 days (one week does not show the month's variation)
+   - fees as modelled by the recorder (taker fees per leg); no gas, no redemption or transfer costs
+   - per month at a finite K is the ACCRUED profit (a hold gain spread evenly from entry to its payout, only the part inside the period), at K = inf the BOOKED one (each gain whole at entry); a held position is assumed to pay its guaranteed payout (the judge-error rows show what wrong verdicts would cost)
+
+8. BY FINDER (per provenance group (study judge's groups): windows, relationships, sums in USDC; saturation profit per 30 days of the first exit rule at K = the largest capital, cap per relationship as part 7)
+  group            rels  windows  valid  peak USDC valid peak valid best  sat./30d
+  code              522    29889    236     10,772      8,165     299.37      0.00
+  code+llm           80    24895     71  1,582,144      6,225     146.24      0.00
+  import:opus_only_v1     16      776     15     412.15     408.44      45.18      0.00
+  llm_1of4          331    57980    281  2,514,947     16,403     987.52      0.00
+  llm_2-3of4        208    28834    182  1,330,121      9,463     622.06      0.00
+  llm_4of4          179    11797    158  2,474,973      2,830     284.97      0.00
+
+9. BY KIND AND SHAPE (plain valid relationships with a window in the period by group kind|shape (kind from obs_windows.kind: cross_event, intra_event, negrisk_partition, else unknown; shape from the panel stratum as study judge: ladder, pair, other; partition for a negRisk partition; else unknown); USDC at the probe budget; always every relationship (not restricted by --only))
+  group                         rels  windows   opps  open USDC  peak USDC | best/rel open      peak | roi p50     p90
+  cross_event|pair               164    19422   3821      3,897      7,902 |        411.75    664.25 |   0.11%   0.61%
+  cross_event|other              408    98894   9371     16,096     32,745 |        750.31     1,305 |   0.10%   0.48%
+  intra_event|ladder              87     2444   1743     821.48      1,084 |         92.02    125.48 |   0.09%   0.41%
+  intra_event|pair                 5       22      1       4.22       6.98 |          1.79      4.37 |   0.10%   0.11%
+  intra_event|other              279     2797    691      1,470      1,757 |        257.51    286.40 |   0.09%   0.38%
+  total                          943   123579  15627     22,289     43,495 |         1,513     2,385 |   0.10%   0.51%
+  duration (s; as part 4a: Kaplan-Meier over the windows, censored = not closed 'gone') and still open (windows whose last sighting is at least t after their opening, over the windows whose fate at t is known: a censored window seen for less than t is left out):
+  group                         KM p50     p75     p90  pw med   cens |        open at 5 s       open at 60 s      open at 600 s
+  cross_event|pair               0.296   5.475   72.68   1.336    125 |   25.9% of   19420   11.2% of   19417    3.5% of   19411
+  cross_event|other              0.198   3.062   25.27   0.862    436 |   21.0% of   98861    6.2% of   98799    1.3% of   98684
+  intra_event|ladder             19.44   487.2 1.053e+04   128.1    496 |   63.4% of    2428   41.1% of    2381   16.3% of    2197
+  intra_event|pair                1085    1201    1206   656.6      1 |   90.9% of      22   71.4% of      21   61.9% of      21
+  intra_event|other              8.171   400.2 1.69e+04   37.11    548 |   52.5% of    2779   30.1% of    2727   18.9% of    2559
+  total                          0.238   4.183   39.47   1.501   1606 |   23.3% of  123510    8.2% of  123345    2.3% of  122872
+  in band (part 7's candidates (the band, plain valid); open at entry = last seen at or after the model's entry time) and saturation (per exit rule the capital model at K = inf over every candidate (booked, as part 8's sat./30d), the trades on the group's relationships, x 30 / days, from 5.66 d):
+  group                         in band  open USDC open at entry |        hold /30d trades |  narrow:0.5 /30d trades
+  cross_event|pair                 3045      1,976          1154 |           620.80     47 |           511.18     52
+  cross_event|other                9564      7,743          3244 |           793.77     47 |           750.59     63
+  intra_event|ladder                139     136.68            74 |           172.38     15 |           129.08     15
+  intra_event|pair                    1       0.60             0 |             0.00      0 |             0.00      0
+  intra_event|other                 216     230.67            10 |            12.20      2 |            12.20      2
+  total                           12965     10,087          4482 |            1,599    111 |            1,403    132
+  valid_basket (relationships / windows / peak USDC): cross_event|pair 2 / 49 / 383.29; cross_event|other 7 / 336 / 443.11; total 9 / 385 / 826.40
+  valid_remote (relationships / windows / peak USDC): cross_event|pair 19 / 216 / 196.35; cross_event|other 16 / 1476 / 30,085; intra_event|ladder 1 / 639 / 616,336; intra_event|other 1 / 66 / 36,132; total 37 / 2397 / 682,750
+  invalid (relationships / windows / peak USDC): cross_event|pair 7 / 2879 / 2,588; cross_event|other 12 / 4668 / 11,847; intra_event|ladder 7 / 1367 / 744,187; intra_event|pair 2 / 484 / 418.61; intra_event|other 38 / 17270 / 6,211,477; total 66 / 26668 / 6,970,519
+  valid_doubtful (relationships / windows / peak USDC): intra_event|ladder 1 / 320 / 215,396; total 1 / 320 / 215,396

@@ -1,0 +1,219 @@
+judge study (observe.db 4164968228c043198a146281987b44ae): 1369 relationships judged (1253 valid, of which 1 doubtful, 108 invalid, 8 uncertain), 154176 windows read
+  valid_doubtful = judged valid, and the peak_roi of its window with the largest peak_profit (whole run) is above 50%: probably a judge error; kept apart from 'valid' (--doubtful-roi 0 switches this off)
+    llm-ba09cc921094bf6e         peak_profit      2,171  peak_roi 217.4%
+
+cases from files (--cases-from): 106 relationships in 1 file(s) (106 rows; ignored: 0 with an error, 0 without a verdict); 3 valid (unchanged: the file makes nothing valid), 103 not valid, of them 103 with a case checked 'breaks' (cases by check: {'breaks': 424})
+  re-classed window by window: 103 relationships; not in the catalog 0, constraints unparsable 0 (these and the rows without a usable case keep the row's verdict); windows classed 29436, without legs 0, cautious 0; 7.486 s
+  valid_basket = no case the judge found pays this window's basket less than its guaranteed payout;
+  valid_remote = some case does, and every such case is remote; invalid = one of them is plausible.
+  Both new classes are shown apart from 'valid', never added into it.
+  valid_basket  relationships     9 windows      385 peak_profit          826
+  valid_remote  relationships    37 windows     2398 peak_profit      682,751
+  invalid       relationships    64 windows    26654 peak_profit    6,972,012
+  relationship                 catalog verdict/category          file             basket w/peak       remote w/peak      invalid w/peak no legs  why (valid_remote)
+  llm-40d2d3f81172c591         invalid/wrong_direction           invalid               0 / 0.00       639 / 616,338            0 / 0.00       0  Minimum Low between 35,000 and 40,000; wrong-direction arrow.
+  llm-bc2e99e6ce76dd0b         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       621 / 601,608       0  
+  llm-1d9f02b4eb3bbf69         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       760 / 441,406       0  
+  llm-b6070cf75f24d621         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       634 / 441,014       0  
+  llm-421ffefd7a141e79         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       818 / 402,768       0  
+  llm-90177e665ae0a150         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       709 / 402,298       0  
+  llm-8d45e5b10096a571         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       732 / 387,167       0  
+  llm-72769481e740d49e         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       622 / 361,924       0  
+  llm-06f4f2ac687839c2         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       560 / 304,174       0  
+  llm-14bbf7a2c220810b         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       638 / 302,402       0  
+  llm-2caf9d4f90b68e92         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       565 / 289,518       0  
+  llm-5db1023571a01bfc         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       738 / 271,730       0  
+  llm-fcea3a3d3dc01e6c         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       710 / 252,336       0  
+  llm-7c3a19302bb1a982         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       580 / 223,288       0  
+  llm-e405f8f66ec5493f         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       546 / 208,412       0  
+  llm-6bf24321107d7ad2         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       408 / 192,433       0  
+  llm-89b28e3eed724fa4         invalid/wrong_direction           invalid               0 / 0.00         66 / 36,132       272 / 146,614       0  A minimum Low between $10,000 and $15,000 makes DIP_15K YES and DIP_10K NO.
+  llm-32501e24185c7170         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       280 / 166,599       0  
+  llm-f1241428e6870cc4         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00      1346 / 140,670       0  
+  llm-d4063f942950d32d         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       503 / 136,937       0  
+  llm-f656a52f1c984828         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00      1327 / 134,507       0  
+  llm-0f77673bb2174ea7         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       587 / 112,273       0  
+  llm-8dfc99fafacb6a4f         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       415 / 106,099       0  
+  llm-ef7bac986f084e38         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       182 / 101,151       0  
+  llm-8c594b05668893ba         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00       504 / 100,186       0  
+  llm-8b5455fa2c3feeb8         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00        205 / 89,467       0  
+  llm-c4d6888ae49e5a64         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00        445 / 87,498       0  
+  llm-9ef020c7c6264739         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00        187 / 79,833       0  
+  llm-5a964eed70733876         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00         65 / 79,748       0  
+  llm-0cdeb83ef5a1cb40         invalid/wrong_direction           invalid               0 / 0.00            0 / 0.00        283 / 66,592       0  
+  ... 73 more (--json lists all)
+  read: rejudge-cases.json
+
+1. recorded profit by verdict (all windows of the period; sums in USDC, profit_usd_s in USDC-s)
+  verdict         rels  windows   hours       open         peak         tw         usd_s strat_ok
+  valid            943   123580  5271.4     22,289       43,498     27,942    46,216,053     1649
+  valid_basket       9      385   167.7        480          826        667    15,903,119        0
+  valid_remote      37     2398   694.9    387,781      682,751    615,999   381,084,698      431
+  doubtful           1      320   122.2    129,443      215,396    194,729   255,511,301      222
+  invalid           65    26671  4094.0  4,251,570    6,972,016  5,804,818 3,933,073,159    12098
+  uncertain          2       15    89.0       2.59         4.83       3.51        69,080        0
+  not_judged         1        1     5.1       0.32         0.79       0.71        12,976        0
+  partition        285      806     0.0        349          378        346         39.37       69
+  all             1336   154176 10444.4  4,791,915    7,914,871  6,644,505 4,631,870,425    14469
+  share on invalid: open_profit 88.7%, peak_profit 88.1%, tw_profit 87.4%, profit_usd_s 84.9%
+  share on valid_doubtful: open_profit 2.7%, peak_profit 2.7%, tw_profit 2.9%, profit_usd_s 5.5%
+  share on plain valid: open_profit 0.5%, peak_profit 0.5%, tw_profit 0.4%, profit_usd_s 1.0%
+  share on valid_basket: open_profit 0.0%, peak_profit 0.0%, tw_profit 0.0%, profit_usd_s 0.3%
+  share on valid_remote: open_profit 8.1%, peak_profit 8.6%, tw_profit 9.3%, profit_usd_s 8.2%
+  (relationships: a relationship whose windows were classed by their own basket (--cases-from) counts in each class it has a window in; 'all' counts it once)
+  panel members only, weighted 1/pi: 17 panel relationships with a window: too few to say (under 30)
+  coverage: 1057 of 1336 relationships with a window judged (79.1%); by peak_profit 100.0%, by profit_usd_s 100.0%
+  of them valid_doubtful: 1 relationships, by peak_profit 2.7%, by profit_usd_s 5.5%
+  The judge takes the largest peak_profit first: the judged set is NOT a random sample. The invalid
+  share above is that of the judged top; it says nothing about the unjudged rest. Sums are over the
+  windows recorded (tracked relationships only), not estimates of the whole catalog; peak and open
+  profit of a window are at the probe budget, what the books showed (no execution model).
+
+  by provenance: value                   rels windows         peak inv. peak inv. usd_s doubt peak basket peak remote peak judged rels judged peak
+    code                             522   29890       10,772     20.7%      15.6%       0.0%        0.0%        0.0%       45.4%       96.5%
+    code+llm                          80   24897    1,583,560     47.1%      45.1%      13.6%        0.0%       38.9%      100.0%      100.0%
+    import:opus_only_v1               16     776          412      0.9%       5.7%       0.0%        0.0%        0.0%      100.0%      100.0%
+    llm_1of4                         331   57980    2,514,949     98.1%      96.6%       0.0%        0.0%        1.2%      100.9%      100.0%
+    llm_2-3of4                       208   28835    1,330,184     99.2%      95.8%       0.0%        0.0%        0.1%      101.4%      100.0%
+    llm_4of4                         179   11798    2,474,994     98.4%      97.5%       0.0%        0.0%        1.5%      100.0%      100.0%
+
+  by shape: value                   rels windows         peak inv. peak inv. usd_s doubt peak basket peak remote peak judged rels judged peak
+    ladder                            96    4772    1,578,420     47.2%      45.1%      13.7%        0.0%       39.1%      100.0%      100.0%
+    other                            754  125516    6,324,573     98.4%      97.5%       0.0%        0.0%        1.1%      100.9%      100.0%
+    pair                             201   23082       11,500     26.2%      18.5%       0.0%        3.3%        1.7%       99.5%      100.0%
+    partition                        285     806          378      0.0%       0.0%       0.0%        0.0%        0.0%        0.0%        0.0%
+
+  by kind: value                   rels windows         peak inv. peak inv. usd_s doubt peak basket peak remote peak judged rels judged peak
+    cross_event                      631  127957       86,199     16.8%      65.0%       0.0%        1.0%       35.1%      100.8%      100.0%
+    intra_event                      420   25413    7,828,294     88.9%      86.0%       2.8%        0.0%        8.3%      100.2%      100.0%
+    negrisk_partition                285     806          378      0.0%       0.0%       0.0%        0.0%        0.0%        0.0%        0.0%
+
+  by failure_category: value                   rels windows         peak inv. peak inv. usd_s doubt peak basket peak remote peak judged rels judged peak
+    -                                286     807          379      0.0%       0.0%       0.0%        0.0%        0.0%        0.0%        0.0%
+    ambiguous_rules                   10     181          186      6.6%       0.9%       0.0%       41.7%       49.1%      100.0%      100.0%
+    fallback_clause                    5     250          826      0.0%       0.0%       0.0%       84.4%       15.6%      140.0%      100.0%
+    none                             944  123900      258,894      0.0%       0.0%      83.2%        0.0%        0.0%      100.0%      100.0%
+    not_exclusive                      5    1200        9,373     82.8%      98.9%       0.0%        0.4%       16.9%      120.0%      100.0%
+    not_exhaustive                     8     462          574     95.7%      87.8%       0.0%        0.1%        4.2%      112.5%      100.0%
+    other                              8    2487        2,631     85.8%      52.7%       0.0%        0.6%       13.6%      112.5%      100.0%
+    resolution_source_differs          3     595          275     99.6%      99.9%       0.0%        0.0%        0.4%      100.0%      100.0%
+    timing_window_differs             16    2194       29,396      4.4%       3.4%       0.0%        0.0%       95.6%      106.2%      100.0%
+    wrong_direction                   51   22100    7,612,338     91.4%      91.4%       0.0%        0.0%        8.6%      102.0%      100.0%
+
+  by panel: value                   rels windows         peak inv. peak inv. usd_s doubt peak basket peak remote peak judged rels judged peak
+    not panel                       1319  151096    7,914,249     88.1%      84.9%       2.7%        0.0%        8.6%       78.9%      100.0%
+    panel                             17    3080          622      0.0%       0.0%       0.0%        0.0%        0.0%       94.1%       99.5%
+
+  sample requests (random per provenance group; the unbiased validity, Wilson 95%):
+    all             321/331 valid (97.0%)  95% CI 94.5%-98.4%
+    code            40/41 valid (97.6%)  95% CI 87.4%-99.6%
+    code+llm        56/56 valid (100.0%)  95% CI 93.6%-100.0%
+    import:opus_only_v143/45 valid (95.6%)  95% CI 85.2%-98.8%
+    llm_1of4        69/73 valid (94.5%)  95% CI 86.7%-97.8%
+    llm_2-3of4      62/64 valid (96.9%)  95% CI 89.3%-99.1%
+    llm_4of4        51/52 valid (98.1%)  95% CI 89.9%-99.7%
+
+2. a judge started when the first window opens (943 relationships judged plainly valid (valid_doubtful apart, below), 123580 windows; measured judge time median 13.369 s, p90 19.01 s)
+  line (share of the total)       rels 1st open   left s    open    peak      tw   usd_s    time   peak USDC no det.  age s
+  recorded total (= 100%): open_profit 22,289, peak_profit 43,498, tw_profit 27,942 USDC; profit_usd_s 46,216,053 USDC-s; window time 5271.4 h
+  beforehand (d = 0)               943        0        -  100.0%  100.0%  100.0%  100.0%  100.0%      43,498       0      -
+  d = 15 s                         943      299  573.352   98.2%   99.0%   98.6%  100.0%  100.0%      43,040       0  4.982
+  d = 20 s                         943      291  583.357   98.1%   98.9%   98.5%  100.0%  100.0%      43,027       0  9.978
+  d = 60 s                         943      224 1197.867   97.5%   98.3%   97.9%  100.0%   99.9%      42,764       0  45.77
+  d = 300 s                        943      179 2013.617   96.8%   97.6%   97.3%   99.8%   99.6%      42,459       0202.392
+  as measured (own judge time)     943      301  519.225   98.2%   99.0%   98.6%  100.0%  100.0%      43,051       0  5.129
+  only later windows               943        0        -   97.0%   98.0%   97.6%   89.1%   91.3%      42,620       0      -
+  next night (verdict done_ms)     943       30  317.005   35.8%   31.9%   34.3%   53.5%   51.6%      13,889       0 46.914
+  Shares of the valid relationships' recorded total (d = 0: the 'recorded total' line, in USDC);
+  'peak USDC' = the peak_profit kept. A window opened at or after t counts whole;
+  the one open at t from t on: 'open' = the probe profit at t, 'peak' = the peak after t, 'usd_s' = the
+  USDC-seconds after t. The value at t is the last recorded point at or before t (opening, delay column,
+  sample, probe-budget ladder): samples are written on a change, at most every 1 s,
+  ladders every 30 s; 'age s' is the median time since that point; 'no det.' counts
+  windows open at t with no sample or ladder found (rolled off and no file, or dropped): their value
+  at t is the opening's or a delay column's. '1st open' = first windows still seen open at t, 'left s'
+  their median time left. 'next night' is the present practice; a relationship's 'first' window is
+  its first in the period read.
+
+  the same for the valid_doubtful ones (1 relationships, 320 windows; measured judge time median 14.278 s, p90 14.278 s): probably not real profit, shown so it is not mistaken for the above
+  line (share of the total)       rels 1st open   left s    open    peak      tw   usd_s    time   peak USDC no det.  age s
+  recorded total (= 100%): open_profit 129,443, peak_profit 215,396, tw_profit 194,729 USDC; profit_usd_s 255,511,301 USDC-s; window time 122.2 h
+  beforehand (d = 0)                 1        0        -  100.0%  100.0%  100.0%  100.0%  100.0%     215,396       0      -
+  d = 15 s                           1        1  999.459  101.1%  100.0%  100.0%  100.0%  100.0%     215,396       0  4.985
+  d = 20 s                           1        1  994.459  101.1%  100.0%  100.0%  100.0%  100.0%     215,396       0  9.985
+  d = 60 s                           1        1  954.459  100.9%  100.0%  100.0%  100.0%  100.0%     215,396       0 14.946
+  d = 300 s                          1        1  714.459  101.2%  100.0%  100.0%   99.8%   99.9%     215,396       0  0.441
+  as measured (own judge time)       1        1 1000.181  101.1%  100.0%  100.0%  100.0%  100.0%     215,396       0  4.263
+  only later windows                 1        0        -   99.9%   99.1%   99.2%   99.4%   99.8%     213,468       0      -
+  next night (verdict done_ms)       1        0        -   52.5%   53.3%   52.9%   59.2%   69.8%     114,793       0  2.049
+  detail: 6 UTC days needed, 2 in observe.db; rolled off: 2026-12-05 file, 2026-12-06 file, 2026-12-07 file, 2026-12-08 file
+
+3. what judging beforehand would cost: 55342 candidates seen (6525 negRisk partitions, never judged): judge all beforehand = 48817 calls once + the new ones per day; tracked 44027
+  provenance       candidates  tracked w/ window  judged
+  code                  20069    14051       522     277
+  code+llm               5521     5003        80     135
+  import:opus_only        504      451        16      59
+  llm_1of4              12095     9873       331     403
+  llm_2-3of4             9513     8034       208     269
+  llm_4of4               7640     6615       179     226
+  UTC day      new cand. 1st windows  windows judge calls
+  2026-12-05       44989         320    13227           0
+  2026-12-06        2708         279    35728           0
+  2026-12-07        1513         194    32479         100
+  2026-12-08        2376         231    35961         848
+  2026-12-09        2010         174    15651         287
+  2026-12-10        1746         138    21130         134
+  judge calls matched in llm_calls: 1400 (of 1369 judgements); billed 0.0; API-equivalent per call 0.0665 USD (1400 priced); tokens in/out per call 9762/1371
+  'judge on first window' = the 1st-windows column per day (first in the period read); 'new cand.'
+  = relationships first seen that day (obs_panel.first_ms). The API-equivalent cost is a price of the
+  tokens reported, not what was billed.
+
+4. the recorded verdict's time T_v (from when a trader could act on it) and what it leaves
+  T_v from: its first row with calls 1354; the recheck header's 1; recheck header WITHOUT time: 14, time unknown, left out
+  verdict sources: open 849, open_day 178, recheck 1, recheck_no_time 14, sample 327  (groups: open_day = the day judge, open = the night's open requests, other = the rest)
+  judged in time (T_v <= first window opened + 300 s): 156 of 998 judged relationships with a window (15.6%); lag T_v - first opened median 87157.235 s, p90 221554.91 s; 12 without a time, left out
+    source        rels  in time   share  lag med s  lag p90 s
+    open_day       177      152   85.9%     26.091   4883.653
+    open           811        0    0.0% 133652.998 223346.552
+    other           10        4   40.0%  25953.415  113635.07
+    in time / rels by source: open 0/811, open_day 152/177, recheck 0/1, sample 4/9
+    UTC day (1st window)    rels  in time   share  open_day      open     other
+    2026-12-05               278        0    0.0%       0/0     0/277       0/1
+    2026-12-06               217        0    0.0%       0/0     0/213       0/4
+    2026-12-07               120        0    0.0%       0/0     0/120       0/0
+    2026-12-08               172        1    0.6%       0/0     0/170       1/2
+    2026-12-09               113       57   50.4%     55/80      0/31       2/2
+    2026-12-10                98       98  100.0%     97/97       0/0       1/1
+  after the recorded verdict: windows opened at or after T_v whole, the one open at T_v from T_v on
+  (part 2's rule); shares of each line's own recorded total; 'avoided' = the same for verdicts invalid
+    line                          rels 1st open    open    peak      tw   usd_s    time  peak kept peak total usd_s kept usd_s tot.
+    plain valid: all               933       30   34.8%   30.7%   33.2%   53.8%   51.8%     12,702     41,346 24,675,113 45,828,654
+    plain valid: open_day          168       27   87.6%   90.2%   89.2%   96.1%   95.8%      1,074      1,191    241,097    250,881
+    plain valid: open              756        3   32.1%   28.6%   30.8%   53.6%   51.0%     11,349     39,714 24,423,672 45,551,304
+    plain valid: other               9        0   71.7%   63.4%   66.1%   39.1%   49.7%        279        441     10,344     26,469
+      plain valid: 10 relationship(s) left out for lack of a time, recorded peak_profit 2,152 USDC outside this table
+    doubtful: all                    1        0   52.5%   53.3%   52.9%   59.2%   69.8%    114,793    215,396151,263,374255,511,301
+    doubtful: open                   1        0   52.5%   53.3%   52.9%   59.2%   69.8%    114,793    215,396151,263,374255,511,301
+    invalid avoided: all            63        8   77.7%   77.3%   76.6%   75.5%   66.3%  5,167,930  6,684,7332,817,828,5043,731,035,277
+    invalid avoided: open_day        9        7  100.1%   99.6%   99.6%   99.5%   98.8%    203,199    204,035 96,212,533 96,695,175
+    invalid avoided: open           53        1   77.7%   77.5%   76.7%   75.4%   65.9%  4,953,386  6,393,2012,718,635,4133,605,818,445
+    invalid avoided: other           1        0    8.6%   13.0%    7.3%   10.4%   21.5%     11,345     87,498  2,980,557 28,521,657
+      invalid avoided: 2 relationship(s) left out for lack of a time, recorded peak_profit 287,283 USDC outside this table
+  T_v is the time of the recorded verdict (a recheck's: the second verdict's); a relationship's first
+  window is its first in the period read; 'in time' counts every judged class (valid, valid_doubtful, invalid,
+  uncertain). A recheck header without a time (written before the time was added) gives no T_v:
+  those relationships are left out of every figure of this part and counted as left out.
+  detail for the windows open at T_v (beyond part 2's): 44 of 44 with samples or ladders; rolled off: 2026-12-06 file, 2026-12-07 file, 2026-12-08 file
+
+5. does the judge know when it is unsure: its "valid" verdicts (948 with a window in the period, the first verdict's confidence) against later evidence
+  confidence    rels   any   share known bad  overt.  confl. 2nd inv violat.   doubt        peak  peak flagged
+  medium          60     2    3.3%         0       0       2       0       0       0       1,818          2.18
+  high           888     9    1.0%         4       4       4       0       0       5   1,284,326     1,242,710
+  all            948    11    1.2%         4       4       6       0       0       5   1,286,144     1,242,712
+  every valid at or below 'medium' to a second model: 60 sent (6.3% of the valid ones, 0.1% of their peak_profit); catches 0/4 known bad (0.0%), 2/11 with any evidence (18.2%)
+  every valid at or below 'high' to a second model: 948 sent (100.0% of the valid ones, 100.0% of their peak_profit); catches 4/4 known bad (100.0%), 11/11 with any evidence (100.0%)
+  by shape: ladder 2/89 any, 1 bad, peak 832,818; other 5/690 any, 3 bad, peak 445,416; pair 4/169 any, 0 bad, peak 7,910
+  by implications: 0 0/282 any, 0 bad, peak 2,241; 1 4/159 any, 0 bad, peak 7,737; 10+ 1/70 any, 1 bad, peak 142,759; 2-3 1/172 any, 0 bad, peak 16,941; 4-9 5/265 any, 3 bad, peak 1,116,465
+  by open_roi: 1-5% 2/142 any, 0 bad, peak 5,996; 20-50% 1/8 any, 1 bad, peak 182,816; 5-20% 1/45 any, 1 bad, peak 89,206; < 1% 4/750 any, 0 bad, peak 35,723; >= 50% 3/3 any, 2 bad, peak 972,403
+  evidence: overt. = its verdict was replaced by a recheck after a conflict and is no longer valid; confl. = part of a conflict among the stored verdicts (one side of it is wrong); 2nd inv = a --verdicts-from file says invalid; violat. = violated at resolution (obs_rel_truth); doubt = valid_doubtful (its largest window's peak_roi above --doubtful-roi)
+  'known bad' = overt. or 2nd inv or violat.; 'any' adds conflicts and the doubtful class. Evidence not read: 2nd inv. An unknown confidence counts as the lowest (always sent).

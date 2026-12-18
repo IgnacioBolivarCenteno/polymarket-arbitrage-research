@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "id": "105",
+      "slug": "event-five",
+      "title": "Event five",
+      "active": true,
+      "closed": false,
+      "negRisk": false,
+      "liquidity": "1000",
+      "volume": "2000",
+      "markets": [
+        {
+          "id": "1050",
+          "question": "Event five?",
+          "conditionId": "0x4de4b396758a3edd8164990523ff569cc835234371ea639202d6aaa3e1380b5b",
+          "outcomes": "[\"Yes\", \"No\"]",
+          "clobTokenIds": "[\"69780862337435737823102318654447175226225021630442241047361991002180152718249\", \"1887650141658256495568830362897299263877516139089063510169645075696696902315\"]",
+          "outcomePrices": "[\"0.5\", \"0.5\"]",
+          "active": true,
+          "closed": false,
+          "enableOrderBook": true,
+          "acceptingOrders": true,
+          "orderPriceMinTickSize": 0.01,
+          "orderMinSize": 5
+        }
+      ]
+    }
+  ]
+}

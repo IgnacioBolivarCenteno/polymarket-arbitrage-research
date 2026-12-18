@@ -1,0 +1,57 @@
+{
+  "events": [
+    {
+      "id": "101",
+      "slug": "event-one",
+      "title": "Event one",
+      "active": true,
+      "closed": false,
+      "negRisk": false,
+      "liquidity": "1000",
+      "volume": "2000",
+      "markets": [
+        {
+          "id": "1010",
+          "question": "Event one?",
+          "conditionId": "0x63feaa0b681f9e9d4c6d1588325747e3c5ffd51ad170fce48f7901965b5d4b2f",
+          "outcomes": "[\"Yes\", \"No\"]",
+          "clobTokenIds": "[\"80623818443775280783508168951198591889845864976501980415474057888085724026835\", \"42046893700945186590300211241015723360805209509109221219046214852329502383681\"]",
+          "outcomePrices": "[\"0.5\", \"0.5\"]",
+          "active": true,
+          "closed": false,
+          "enableOrderBook": true,
+          "acceptingOrders": true,
+          "orderPriceMinTickSize": 0.01,
+          "orderMinSize": 5
+        }
+      ]
+    },
+    {
+      "id": "102",
+      "slug": "event-two",
+      "title": "Event two",
+      "active": true,
+      "closed": false,
+      "negRisk": false,
+      "liquidity": "1000",
+      "volume": "2000",
+      "markets": [
+        {
+          "id": "1020",
+          "question": "Event two?",
+          "conditionId": "0xb045c5851e9de4c337a3d456bdc075f8446765e33842e5a2f31f4e559f15dcbd",
+          "outcomes": "[\"Yes\", \"No\"]",
+          "clobTokenIds": "[\"24706748503897915108121141860097767827727049715748595791426927780891877045748\", \"81166101776628330700003581685986009724338585989051455134429157746967336459405\"]",
+          "outcomePrices": "[\"0.5\", \"0.5\"]",
+          "active": true,
+          "closed": false,
+          "enableOrderBook": true,
+          "acceptingOrders": true,
+          "orderPriceMinTickSize": 0.01,
+          "orderMinSize": 5
+        }
+      ]
+    }
+  ],
+  "next_cursor": "MTAy"
+}

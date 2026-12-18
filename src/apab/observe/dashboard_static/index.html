@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Observer dashboard</title>
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f0f2f5; --line: #dde1e7;
+  --ink: #1c2026; --ink-2: #4a525e; --ink-3: #6b7380;
+  --ok: #1f7a43; --ok-bg: #e6f4ec; --warn: #9a5b00; --warn-bg: #fdf2e0; --stop: #b3261e; --stop-bg: #fbe9e7;
+  --series-1: #2f6fb3; --series-2: #c2410c; --series-3: #8a6bbf; --zero: #9aa3ae;
+  --info: #1d5fa8; --info-bg: #e7f0fa; --neutral: #5b6472; --neutral-bg: #eef0f3;
+  --lv-ok: #cfe8d9; --lv-hold: #dde1e7; --lv-recovering: #f6dfae; --lv-overloaded: #f0b54a; --lv-emergency: #e0645b;
+  --radius: 8px; --gap: 16px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111418; --surface: #1a1e24; --surface-2: #222731; --line: #2e3440;
+    --ink: #e6e9ee; --ink-2: #b4bbc6; --ink-3: #8b93a0;
+    --ok: #5cc48a; --ok-bg: #16301f; --warn: #f0b54a; --warn-bg: #33270f; --stop: #f2867d; --stop-bg: #3a1a18;
+    --series-1: #6fa8e8; --series-2: #f08a5a; --series-3: #b39ce0; --zero: #5d6672;
+    --info: #7fb2ec; --info-bg: #15263a; --neutral: #a3abb8; --neutral-bg: #232830;
+    --lv-ok: #1f3a2a; --lv-hold: #343a45; --lv-recovering: #5a4a20; --lv-overloaded: #8a6418; --lv-emergency: #9c3a33;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 12px 16px 40px; }
+header.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+header.top h1 { font-size: 16px; font-weight: 600; margin: 0; }
+header.top .sub { color: var(--ink-3); font-size: 12px; }
+header.top .spacer { flex: 1; }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--surface-2); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, tr.click:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 4px 12px; }
+.seg button[aria-pressed="true"] { background: var(--surface-2); font-weight: 600; }
+.note { color: var(--ink-3); font-size: 12px; }
+.msg { font-size: 12px; color: var(--ink-2); min-height: 1em; }
+
+.banner { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--ink-3);
+  border-radius: var(--radius); padding: 12px 16px; margin-bottom: var(--gap); }
+.banner.ok { border-left-color: var(--ok); }
+.banner.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+.banner.stop { border-left-color: var(--stop); background: var(--stop-bg); }
+.banner.neutral { border-left-color: var(--neutral); background: var(--neutral-bg); }
+.banner.neutral .state { color: var(--neutral); }
+.banner .row1 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.state { font-size: 22px; font-weight: 650; letter-spacing: .01em; text-transform: uppercase; }
+.banner.ok .state { color: var(--ok); } .banner.warn .state { color: var(--warn); } .banner.stop .state { color: var(--stop); }
+.banner .detail { color: var(--ink-2); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 6px; color: var(--ink-2); font-size: 13px; }
+.meta b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.issues { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink); }
+.issues li { margin: 2px 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: var(--gap); }
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; min-width: 0; }
+.tile .label { font-size: 12px; color: var(--ink-3); }
+.tile .value { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .value small { font-size: 13px; font-weight: 500; color: var(--ink-2); margin-left: 3px; }
+.tile .sub { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+section.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 14px; margin-bottom: var(--gap); min-width: 0; }
+section.card h2 { font-size: 14px; font-weight: 600; margin: 0; }
+.card-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.card-head .spacer { flex: 1; }
+
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 20px; }
+.chart { position: relative; min-width: 0; }
+.chart h3 { font-size: 12px; font-weight: 600; margin: 0 0 2px; color: var(--ink-2); }
+.chart h3 .now { float: right; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chart svg { display: block; width: 100%; height: 130px; overflow: visible; touch-action: pan-y; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { fill: var(--ink-3); font-size: 10px; font-variant-numeric: tabular-nums; }
+.chart .zero { stroke: var(--zero); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .cross { stroke: var(--ink-3); stroke-width: 1; }
+.legend { font-size: 11px; color: var(--ink-2); display: flex; gap: 12px; }
+.legend i { display: inline-block; width: 10px; height: 2px; vertical-align: middle; margin-right: 4px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 8px; font-size: 11px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  font-variant-numeric: tabular-nums; z-index: 2; }
+.empty { color: var(--ink-3); font-size: 13px; padding: 8px 0; }
+
+.tablebox { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; font-weight: 600; font-size: 12px; color: var(--ink-3); border-bottom: 1px solid var(--line);
+  padding: 6px 8px; white-space: nowrap; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.t { white-space: nowrap; color: var(--ink-2); }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--surface-2); }
+.rel { max-width: 420px; }
+.rel .id { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 420px; }
+details.same { margin-top: 3px; font-size: 12px; color: var(--ink-2); }
+details.same summary { cursor: pointer; }
+details.same ul { margin: 4px 0 0; padding-left: 16px; }
+details.same li .id { display: inline; }
+details.same a { color: inherit; }
+.pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--surface-2);
+  color: var(--ink-2); white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.stop { background: var(--stop-bg); color: var(--stop); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 var(--gap); }
+@media (max-width: 520px) { .two { grid-template-columns: minmax(0, 1fr); } .state { font-size: 19px; }
+  .tile .value { font-size: 20px; } }
+.err { color: var(--stop); font-size: 12px; }
+footer { color: var(--ink-3); font-size: 12px; }
+footer code { font-family: var(--mono); }
+
+dialog { width: min(920px, calc(100vw - 24px)); max-height: calc(100vh - 32px); border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface); color: var(--ink); padding: 0; }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+dialog .dh { position: sticky; top: 0; background: var(--surface); padding: 12px 16px; border-bottom: 1px solid var(--line);
+  display: flex; gap: 12px; align-items: flex-start; }
+dialog .dh h2 { font-size: 15px; margin: 0; }
+dialog .db { padding: 12px 16px 16px; }
+dialog h3 { font-size: 13px; margin: 16px 0 6px; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 13px; }
+dl.facts dt { color: var(--ink-3); } dl.facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* the two tiles: the observer's health and the machine's state, side by side */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.big { background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--ink-3);
+  border-radius: var(--radius); padding: 12px 16px; min-width: 0; }
+.big .what { font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.big .word { font-size: 26px; font-weight: 700; margin: 2px 0 4px; }
+.big .why { color: var(--ink-2); font-size: 13px; }
+.big ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+.big .nums { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.big .nums b { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+.big details { margin-top: 8px; font-size: 12px; color: var(--ink-3); }
+.big details summary { cursor: pointer; }
+.big.ok { border-left-color: var(--ok); } .big.ok .word { color: var(--ok); }
+.big.warn { border-left-color: var(--warn); background: var(--warn-bg); } .big.warn .word { color: var(--warn); }
+.big.stop { border-left-color: var(--stop); background: var(--stop-bg); } .big.stop .word { color: var(--stop); }
+.big.busy { border-left-color: var(--info); background: var(--info-bg); } .big.busy .word { color: var(--info); }
+.big.neutral { border-left-color: var(--neutral); background: var(--neutral-bg); } .big.neutral .word { color: var(--neutral); }
+.together { font-size: 13px; color: var(--ink); margin: 0 0 var(--gap); padding: 8px 12px; border-radius: 6px;
+  background: var(--surface-2); }
+.pausebar { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-left: 8px;
+  border-left: 1px solid var(--line); }
+
+/* history: one column, the same time axis for every chart */
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.group-title { font-size: 12px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em;
+  margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.group-title:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.chart .sub2 { font-weight: 400; color: var(--ink-3); }
+.chart .tchart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; cursor: crosshair; user-select: none; }
+.tchart .band { opacity: .22; }
+.tchart .mark { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 5 4; }
+.tchart .marklabel { fill: var(--ink-3); font-size: 10px; }
+.tchart .paused { fill: var(--neutral); opacity: .18; }
+.tchart .sel { fill: var(--series-1); opacity: .12; stroke: var(--series-1); stroke-width: 1; }
+.tchart .nodata { fill: var(--ink-3); font-size: 11px; }
+.keybar { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--ink-2); margin: 2px 0 6px; }
+.keybar i { display: inline-block; width: 14px; height: 8px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+
+/* compare a period */
+.cmp-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-bottom: 10px; }
+.cmp-form label { font-size: 12px; color: var(--ink-3); display: flex; flex-direction: column; gap: 2px; }
+.cmp-form input { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); }
+table.cmp td.n, table.cmp th.n { min-width: 110px; }
+table.cmp tr.grp td { font-weight: 700; color: var(--ink-2); background: var(--surface-2); font-size: 12px;
+  text-transform: uppercase; letter-spacing: .04em; }
+table.cmp td.worse { color: var(--warn); font-weight: 700; }
+table.cmp th.during, table.cmp td.during { background: var(--info-bg); }
+.notes { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; padding-left: 18px; }
+
+/* the judge's verdicts: a muted mark, never a colour; rows judged invalid dimmed */
+.vmark { display: inline-block; font-size: 11px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px;
+  color: var(--ink-3); white-space: nowrap; }
+tr.dim td { opacity: .55; }
+.tile .value2 { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
+.tile .value2 small { font-size: 12px; font-weight: 500; color: var(--ink-2); margin-left: 4px; }
+.tile .split { font-size: 11px; color: var(--ink-3); margin-top: 3px; font-variant-numeric: tabular-nums; }
+label.toggle { font-size: 12px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+table.judge td.n, table.judge th.n { min-width: 90px; }
+table.judge th.part { text-align: center; border-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Observer dashboard</h1>
+    <span class="sub" id="updated">connecting…</span>
+    <span class="spacer"></span>
+    <span class="note" id="ro-top" hidden></span>
+    <div class="controls" id="controls">
+      <button type="button" data-action="start">Start</button>
+      <button type="button" data-action="stop">Stop</button>
+      <button type="button" data-action="restart">Restart</button>
+      <span class="pausebar" role="group" aria-label="Pause">
+        <button type="button" data-action="pause" data-minutes="30">Pause 30 min</button>
+        <button type="button" data-action="pause" data-minutes="60">Pause 1 h</button>
+        <button type="button" data-action="pause" data-minutes="120">Pause 2 h</button>
+        <button type="button" data-action="pause" data-minutes="">Pause until I resume</button>
+        <button type="button" data-action="resume">Resume</button>
+      </span>
+    </div>
+  </header>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+  <div class="pair">
+    <div class="big" id="obs-tile" aria-live="polite">
+      <div class="what">Observer</div><div class="word" id="obs-word">-</div><div class="why" id="obs-why"></div>
+      <ul id="obs-reasons" hidden></ul><div class="nums" id="obs-nums"></div>
+      <details><summary>How this is decided</summary><div id="obs-rule"></div></details>
+    </div>
+    <div class="big" id="mach-tile" aria-live="polite">
+      <div class="what">This machine (everything else running on it)</div><div class="word" id="mach-word">-</div>
+      <div class="why" id="mach-why"></div><ul id="mach-reasons" hidden></ul><div class="nums" id="mach-nums"></div>
+      <details><summary>How this is decided</summary><div id="mach-rule"></div></details>
+    </div>
+  </div>
+  <div class="together" id="together" hidden></div>
+
+  <div class="banner" id="banner">
+    <div class="row1"><span class="state" id="state">-</span><span class="detail" id="detail"></span></div>
+    <div class="meta" id="meta"></div>
+    <ul class="issues" id="issues" hidden></ul>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card" id="judge-card" hidden>
+    <div class="card-head"><h2>What the judge says</h2>
+      <span class="note">each night one call of a strong model per relationship reads its rules: valid, invalid or uncertain</span></div>
+    <div class="note" id="judge-line"></div>
+    <div class="note" id="judge-open-line" hidden></div>
+    <div class="tablebox" id="judge-recorded"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>History: the observer above, the machine below, on the same time axis</h2>
+      <span class="spacer"></span>
+      <div class="seg" role="group" aria-label="Time range" id="range">
+        <button type="button" data-hours="1" aria-pressed="false">1 hour</button>
+        <button type="button" data-hours="6" aria-pressed="true">6 hours</button>
+        <button type="button" data-hours="24" aria-pressed="false">24 hours</button>
+        <button type="button" data-hours="168" aria-pressed="false">7 days</button>
+      </div>
+    </div>
+    <div class="keybar">
+      <span><i style="background:var(--series-1)"></i>line: the average in each interval</span>
+      <span><i style="background:var(--series-1);opacity:.25"></i>band: up to the highest value in it (a short stall shows here)</span>
+      <span><i style="background:var(--neutral);opacity:.35"></i>paused by you</span>
+      <span><i style="background:repeating-linear-gradient(45deg,var(--ink-3) 0 2px,transparent 2px 5px);opacity:.5"></i>Machine not measured (the dashboard was not running)</span>
+      <span class="note">Drag across any chart to compare that period.</span>
+    </div>
+    <div class="stack" id="charts"></div>
+  </section>
+
+  <section class="card" id="compare-card">
+    <div class="card-head"><h2>Compare a period</h2>
+      <span class="note">e.g. the evening you watched streams: that period against the same length just before and just after</span></div>
+    <form class="cmp-form" id="cmp-form">
+      <label>From (your local time)<input type="datetime-local" id="cmp-from" step="60" required></label>
+      <label>To<input type="datetime-local" id="cmp-to" step="60" required></label>
+      <button type="submit">Compare</button>
+      <span class="note" id="cmp-utc"></span>
+    </form>
+    <div class="tablebox" id="cmp-out"><div class="empty">Pick a period (or drag across a chart above).</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Processes</h2><span class="note">each worker process (or the one observer process) now; CPU in cores (1.00 = one core fully)</span></div>
+    <div class="tablebox" id="workers"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Most interesting relationships now</h2>
+      <span class="note">open windows first, by profit, one row per trade; then the smallest gaps. Click a row for its history.</span>
+      <span class="spacer"></span>
+      <label class="toggle" id="hide-invalid-box" hidden><input type="checkbox" id="hide-invalid"> hide the ones judged invalid</label></div>
+    <div class="tablebox" id="top"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Recent windows</h2><span class="note">last 50 profitable windows; one row per relationship: the same trade can appear under several</span></div>
+    <div class="tablebox" id="windows"></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <div class="card-head"><h2>Outages and gaps</h2><span class="note">last 20</span></div>
+      <div class="tablebox" id="gaps"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Jobs</h2><span class="note">inside the observer</span></div>
+      <div class="tablebox" id="jobs"></div>
+    </section>
+  </div>
+
+  <section class="card" id="ctrl-card" hidden>
+    <div class="card-head"><h2>Load controller decisions</h2><span class="note">last 20</span></div>
+    <div class="tablebox" id="controller"></div>
+  </section>
+
+  <footer>Read-only data for scripts: <code>/api/status</code>, <code>/api/history?hours=24</code>, <code>/api/compare?from=…&amp;to=…</code>,
+    <code>/api/relationship?id=…</code>, <code>/api/windows</code>, <code>/api/gaps</code>, <code>/api/controller</code>.
+    <span id="ro"></span></footer>
+</div>
+
+<dialog id="detail-dialog" aria-labelledby="d-title">
+  <div class="dh"><div style="flex:1;min-width:0"><h2 id="d-title">-</h2><div class="rel"><span class="id" id="d-id"></span></div></div>
+    <button type="button" id="d-close">Close</button></div>
+  <div class="db" id="d-body"></div>
+</dialog>
+
+<script>
+"use strict";
+const CFG = /*__CONFIG__*/null || {control: {enabled: false, reason: "Read-only."}, token: null};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const isNum = (v) => typeof v === "number" && isFinite(v);
+
+// ---------------------------------------------------------------- formatting ("-" when unknown)
+function num(v, d = 0) { return isNum(v) ? v.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}) : "-"; }
+function auto(v) { if (!isNum(v)) return "-"; const a = Math.abs(v); return num(v, a >= 100 ? 0 : a >= 10 ? 1 : 2); }
+function pct(v, d = 1) { return isNum(v) ? num(v * 100, d) + " %" : "-"; }
+function usd(v, d = 2) { return isNum(v) ? (v < 0 ? "−$" : "$") + num(Math.abs(v), d) : "-"; }
+function gapPct(v) { return isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v) * 100, 2) + " %" : "-"; }
+function dur(s) {
+  if (!isNum(s)) return "-";
+  s = Math.max(0, Math.round(s));
+  if (s < 60) return s + " s";
+  if (s < 3600) return Math.floor(s / 60) + " min " + (s % 60 ? (s % 60) + " s" : "");
+  if (s < 86400) return Math.floor(s / 3600) + " h " + Math.floor(s % 3600 / 60) + " min";
+  return Math.floor(s / 86400) + " d " + Math.floor(s % 86400 / 3600) + " h";
+}
+function when(ms) {
+  if (!isNum(ms)) return "-";
+  const d = new Date(ms), now = new Date();
+  const hm = d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+  return d.toDateString() === now.toDateString() ? hm : d.toLocaleDateString([], {month: "short", day: "numeric"}) + " " + hm;
+}
+function ago(ms, now) { return isNum(ms) ? dur(((now ?? Date.now()) - ms) / 1000) + " ago" : "-"; }
+function gb(v) { return !isNum(v) ? "-" : v < 0.1 ? num(v * 1000, 0) + " MB" : auto(v) + " GB"; }
+function unit(v, u) { return v === "-" ? "-" : v + "<small>" + u + "</small>"; }
+
+// ---------------------------------------------------------------- fetch
+async function api(path, opts = {}) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(path, {...opts, signal: ctl.signal, cache: "no-store"});
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+    return data;
+  } finally { clearTimeout(timer); }
+}
+
+// ---------------------------------------------------------------- banner and tiles
+let last = null;
+function renderStatus(d) {
+  last = d;
+  const s = d.summary, now = d.now_ms;
+  const b = $("banner");
+  const paused = d.pause && d.pause.paused && !["running", "starting", "stopping"].includes(s.state);
+  b.className = "banner " + (paused ? "neutral" : s.tone);
+  $("state").textContent = paused ? "paused" : s.state;
+  $("detail").textContent = paused ? (isNum(d.pause.until_ms) ? "Paused by you until " + hm(d.pause.until_ms) + "; it starts again by itself."
+    : "Paused by you until you press Resume.") : s.detail;
+  const meta = [];
+  meta.push("Up <b>" + dur(s.uptime_s) + "</b>");
+  meta.push("Restarts today <b>" + num(s.restarts_today) + "</b>" + (isNum(s.job_restarts) && s.job_restarts ? " (jobs <b>" + num(s.job_restarts) + "</b>)" : ""));
+  meta.push("Supervisor <b>" + (s.supervised ? "running" : "not running") + "</b>");
+  if (s.controller_level) meta.push("Controller <b>" + esc(s.controller_level) + "</b>");
+  meta.push("Heartbeat <b>" + (isNum(s.heartbeat_age_s) ? dur(s.heartbeat_age_s) + " ago" : "-") + "</b>");
+  for (const o of s.outages || []) meta.push("Outage <b>" + esc(o.kind) + "</b> for <b>" + dur(o.age_s) + "</b>");
+  $("meta").innerHTML = meta.map(m => "<span>" + m + "</span>").join("");
+  const iss = $("issues");
+  iss.hidden = !s.issues.length;
+  iss.innerHTML = s.issues.map(i => "<li>" + esc(i) + "</li>").join("");
+
+  const tiles = [
+    ["Relationships tracked", unit(pct(s.share_tracked), ""), num(s.relationships_tracked) + " of " + num(s.relationships_total)
+      + (isNum(s.share_panel) ? " · core panel " + pct(s.share_panel) : "")],
+    ["Tokens subscribed", num(s.tokens_subscribed), "order books followed live"],
+    ["Data in", unit(auto(s.mbit_s), "Mbit/s"), "from the market feed"],
+    ["Feed delay", unit(num(s.feed_lag_ms), "ms"), "event loop " + (isNum(s.loop_delay_ms) ? num(s.loop_delay_ms, 1) + " ms" : "-")
+      + " · evaluation p95 " + (isNum(s.eval_lag_p95_ms) ? num(s.eval_lag_p95_ms) + " ms" : "-")],
+    // each trade once (status windows.distinct_now / profit_distinct_usd); an older observer: per relationship
+    isNum(s.distinct_now) ? ["Profitable now", unit(num(s.distinct_now), "opportunities"),
+      num(s.profitable_now) + " relationships with an open window (the same trade can sit under several)", judgeCounts(s.judge)]
+      : ["Profitable now", unit(num(s.profitable_now), "windows"), "relationships with an open window", judgeCounts(s.judge)],
+    // the headline keeps its meaning; the part judged valid is the second number, the rest of the split under it
+    isNum(s.profit_distinct_usd) ? ["Profit available now", usd(s.profit_distinct_usd),
+      "each trade counted once, at probe size; summed over relationships: " + usd(s.profit_now_usd), judgeMoney(s.judge, s.profit_distinct_usd)]
+      : ["Profit available now", usd(s.profit_now_usd), "sum over the open windows, at probe size", judgeMoney(s.judge, s.profit_now_usd)],
+    ["Windows opened", unit(num(s.opened_last_hour), "last hour"), num(s.opened_today) + " today (UTC)"],
+    ["Disk free", unit(auto(s.free_disk_gb), "GB"), "archive " + gb(s.archive_gb) + " · observe.db " + gb(s.observe_db_gb)],
+  ];
+  $("tiles").innerHTML = tiles.map(([l, v, sub, extra]) =>
+    '<div class="tile"><div class="label">' + l + '</div><div class="value">' + v + '</div><div class="sub">' + sub + "</div>" + (extra || "") + "</div>").join("");
+  renderJudge(d);
+
+  $("updated").textContent = "updated " + new Date(now).toLocaleTimeString()
+    + (isNum(s.written_ms) ? " · status written " + ago(s.written_ms, now) : "");
+  renderPair(d);
+  renderWorkers(d.workers, now);
+  renderTop(d.status && Array.isArray(d.status.top) ? d.status.top : null, now);
+  renderJobs(d.status && d.status.jobs, now);
+  updateButtons(d);
+}
+
+// ---------------------------------------------------------------- the judge's verdicts
+// summary.judge: the open opportunities split by the nightly judge's verdict (null without verdicts:
+// the page without the split); judge_recorded: the "recorded so far" table (the sampler's, every 10 min)
+const VORDER = ["valid", "valid_doubtful", "invalid", "unclear", "unjudged"];
+const VLABEL = {valid: "judged valid", valid_doubtful: "doubtful", invalid: "judged invalid", unclear: "unclear", unjudged: "not judged yet"};
+const VROW = {valid: "Judged valid", valid_doubtful: "Judged valid, return over 50 %: probably a judge error",
+  invalid: "Judged invalid", unclear: "Unclear (uncertain, or contradicting verdicts)", unjudged: "Not judged yet"};
+const VMARK = {valid: "valid", valid_doubtful: "doubtful", invalid: "invalid", unclear: "unclear", unjudged: "not judged"};
+const VTIP = {valid: "The nightly judge found the relationship valid. The judge errs both ways.",
+  valid_doubtful: "Judged valid, return over 50 %: probably a judge error (real arbitrage of this kind returns a few percent).",
+  invalid: "The nightly judge found the relationship invalid: this profit is most likely not real.",
+  unclear: "The judge was uncertain, or the relationships holding this trade got contradicting verdicts.",
+  unjudged: "No verdict yet: the judge has not looked at this relationship."};
+function vmark(v) {
+  if (!v || !v.class) return "";
+  const cat = v.class === "invalid" && v.category && v.category !== "none" ? " · " + String(v.category).replace(/_/g, " ") : "";
+  const own = v.own && v.own !== (v.class === "valid_doubtful" ? "valid" : v.class) ? " (this one: " + VMARK[v.own] + ")" : "";
+  return '<span class="vmark" title="' + esc((VTIP[v.class] || "") + own) + '">' + esc((VMARK[v.class] || v.class) + cat) + "</span>";
+}
+function splitTip(j) {
+  return "From observe.db's open windows at " + new Date(j.as_of_ms).toLocaleTimeString() + ", grouped by the observer's own rule "
+    + "(baskets sharing a token are one trade, counted with its largest profit and the verdict on exactly that basket): " + num(j.opportunities) + " opportunities, " + usd(j.profit_usd) + " in all. "
+    + "It can differ a little from the status file's figures above (another moment; observe.db keeps a window's opening basket). "
+    + "Doubtful: judged valid, return over 50 %: probably a judge error."
+    + (j.stale_values && j.stale_values.windows ? " " + num(j.stale_values.windows) + " of these use the profit at opening: no newer value is stored ("
+      + usd(j.stale_values.profit_usd) + " of the split)." : "");
+}
+function readingNote(j) {  // the first read of observe.db's open windows is under way (not an error)
+  const r = j && j.reading;
+  if (!r) return "";
+  return '<div class="split">The judge\'s split: still reading observe.db (' + num(r.rows_read) + " windows"
+    + (isNum(r.read_to_ms) ? ", up to " + new Date(r.read_to_ms).toLocaleDateString([], {month: "short", day: "numeric"}) : "") + ")…</div>";
+}
+function judgeCounts(j) {
+  if (j && j.reading) return readingNote(j);
+  if (!j || !j.by_class) return "";
+  return '<div class="split" title="' + esc(splitTip(j)) + '">' + VORDER.map(c => VLABEL[c] + " " + num(j.by_class[c].count)).join(" · ") + "</div>";
+}
+function judgeMoney(j, headline) {
+  if (!j || !j.by_class) return "";
+  const b = j.by_class;
+  const off = isNum(headline) && Math.abs(headline - j.profit_usd) >= 0.005;
+  const stale = j.stale_values && j.stale_values.windows ? " · " + num(j.stale_values.windows) + " at opening values" : "";
+  return '<div class="value2" title="' + esc(VTIP.valid) + '">' + usd(b.valid.profit_usd) + "<small>judged valid</small></div>"
+    + '<div class="split" title="' + esc(splitTip(j)) + '">' + VORDER.slice(1).map(c => VLABEL[c] + " " + usd(b[c].profit_usd)).join(" · ")
+    + (off ? " (of " + usd(j.profit_usd) + " in observe.db at " + hm(j.as_of_ms) + ")" : "") + stale + "</div>"
+    + '<div class="sub">The headline includes unconfirmed and false profit.</div>';
+}
+function judgeOpenLine(o) {
+  // judge_open: the judge on the first window, from its state file (absent when off and never run here)
+  if (!o) return "";
+  if (o.error) return "Judge on the first window: " + esc(o.line || o.error);
+  const t = o.today || {}, b = o.budgets || {};
+  const bud = k => Array.isArray(b[k]) ? num(b[k][0]) + "/" + num(b[k][1]) : "-";
+  const proc = o.mode === "tick" ? "tick mode" : (o.watcher_running ? "watcher " + (isNum(o.rss_mb) ? num(o.rss_mb) + " MB" : "running")
+    : (o.enabled ? "<b>watcher not running</b>" : "watcher not running"));
+  return "Judge on the first window: <b>" + esc(o.word) + "</b> (" + proc + "). Today " + num(t.judged) + " judged (valid " + num(t.valid)
+    + ", invalid " + num(t.invalid) + ", uncertain " + num(t.uncertain) + "), median delay request to verdict "
+    + (isNum(t.delay_s_median) ? num(t.delay_s_median) + " s" : "-") + "; budgets used: hour " + bud("hour") + ", 5 h " + bud("5h")
+    + ", day " + bud("day_own") + ".";
+}
+function renderJudge(d) {
+  const j = d.summary.judge, rec = d.judge_recorded, jo = d.judge_open;
+  $("judge-card").hidden = !(j || rec || jo);
+  $("judge-open-line").hidden = !jo;
+  $("judge-open-line").innerHTML = judgeOpenLine(jo);
+  if (!(j || rec)) { $("judge-line").innerHTML = ""; $("judge-recorded").innerHTML = ""; return; }
+  const n = j && j.relationships_by_verdict;
+  $("judge-line").innerHTML = (n ? "Verdicts of this run: <b>" + num(j.verdicts) + "</b> relationships (valid " + num(n.valid) + ", invalid " + num(n.invalid)
+    + ", uncertain " + num(n.unclear) + "). " : "")
+    + "A verdict is one model's reading of the rules, not a fact: the judge errs both ways (a judged-valid trade above 50 % return has so far always been an error). "
+    + "Nothing on this page is money: every profit is a paper figure for one probe basket at the best prices seen.";
+  if (!rec) {
+    const pr = d.judge_progress && d.judge_progress.recorded;
+    $("judge-recorded").innerHTML = '<div class="empty">Recorded so far: still reading the run (a few seconds of reading every 10 s, so the observer is not disturbed)'
+      + (pr && pr.rows_folded ? ": " + num(pr.rows_folded) + " windows" + (isNum(pr.folded_to_ms) ? ", up to " + new Date(pr.folded_to_ms).toLocaleDateString([], {month: "short", day: "numeric"}) : "") : "")
+      + ".</div>";
+    return;
+  }
+  const part = (p, c) => { const b = p.by_class[c]; return '<td class="n">' + num(b.relationships) + '</td><td class="n">' + num(b.windows) + '</td><td class="n">' + usd(b.peak_sum_usd) + "</td>"; };
+  const tot = p => '<td class="n">' + num(p.relationships) + '</td><td class="n">' + num(p.windows) + '</td><td class="n">' + usd(p.peak_sum_usd) + "</td>";
+  const head3 = '<th class="n">Relationships</th><th class="n">Windows</th><th class="n" title="The sum over relationships of each one\'s largest peak profit">Largest peaks, summed</th>';
+  $("judge-recorded").innerHTML = '<table class="judge"><thead><tr><th></th><th class="part" colspan="3">Last 24 hours</th><th class="part" colspan="3">Since the run began'
+    + (isNum(rec.since_ms) ? " (" + new Date(rec.since_ms).toLocaleDateString([], {month: "short", day: "numeric"}) + ")" : "") + "</th></tr>"
+    + "<tr><th>Recorded so far, by verdict</th>" + head3 + head3 + "</tr></thead><tbody>"
+    + VORDER.map(c => '<tr' + (c === "invalid" ? ' class="dim"' : "") + "><td>" + esc(VROW[c]) + "</td>" + part(rec.day, c) + part(rec.all, c) + "</tr>").join("")
+    + "<tr><td><b>All</b></td>" + tot(rec.day) + tot(rec.all) + "</tr></tbody></table>"
+    + '<div class="note">Per relationship with a window, its largest peak profit (one probe basket per relationship): a paper figure at probe size, '
+    + "not money that could have been taken. Sorted by the verdict known now; the same trade under several relationships counts under each. As of " + hm(rec.as_of_ms) + ".</div>";
+}
+let hideInvalid = false;
+try { hideInvalid = localStorage.getItem("apab.dashboard.hideInvalid") === "1"; } catch (e) { /* no storage: not remembered */ }
+$("hide-invalid").checked = hideInvalid;
+$("hide-invalid").addEventListener("change", e => {
+  hideInvalid = e.target.checked;
+  try { localStorage.setItem("apab.dashboard.hideInvalid", hideInvalid ? "1" : "0"); } catch (err) { /* not remembered */ }
+  if (last) renderTop(last.status && Array.isArray(last.status.top) ? last.status.top : null, last.now_ms);
+});
+
+// why a relationship with a top-of-book gap shows no window (status.json top[].why_no_window)
+const WHY = {
+  not_profitable: "The top-of-book basket costs at least its payout: no profit.",
+  below_min_profit: "Profitable at the top of the book, but the profit there (gap x size) is below the minimum profit of the observation (0.001 USD).",
+  below_min_size: "The top-of-book size is below a leg's minimum order size or minimum buy notional: a real basket must buy deeper, where it is not profitable.",
+  unusable_books: "A book of the basket is not usable now (stale, lagging or missing).",
+  market_excluded: "A market of the basket is not tradeable now (closed, taker delay, unusable fees): the solver leaves it out.",
+  no_plan: "The solver found no basket at the probe budget although the top of the book looks profitable (limit-price fee bound or inconsistent books); see docs/observe_status.md."
+};
+const openGroups = new Set();  // the folded lists the person opened: the table is redrawn every 2 s and must keep them open
+function renderTop(top, now) {
+  if (!top) { $("top").innerHTML = '<div class="empty">No ranking: the observer is not running or has not evaluated yet.</div>'; return; }
+  if (!top.length) { $("top").innerHTML = '<div class="empty">Nothing evaluated yet.</div>'; return; }
+  // the judge's mark per row (t.verdict, only when verdicts exist); judged invalid: dimmed, or hidden by the toggle
+  const judged = top.some(t => t.verdict);
+  $("hide-invalid-box").hidden = !judged;
+  const isInvalid = t => !!(t.verdict && t.verdict.class === "invalid");
+  // one row per opportunity: an open window folded under its group's representative (top[].group)
+  const folded = top.map((t, i) => [t, i]).filter(([t]) => !(t.window_open && t.group && t.group !== t.id
+    && top.some(r => r.id === t.group)));
+  const shown = judged && hideInvalid ? folded.filter(([t]) => !isInvalid(t)) : folded;
+  const hiddenN = folded.length - shown.length;
+  const others = t => Array.isArray(t.group_others) ? t.group_others
+    : top.filter(r => r.window_open && r.group === t.id && r.id !== t.id).map(r => ({id: r.id, label: r.label}));
+  const fold = t => {
+    if (!t.window_open || !(t.group_size > 1)) return "";
+    const list = others(t);
+    return '<details class="same" data-gid="' + esc(t.id) + '"' + (openGroups.has(t.id) ? " open" : "") + ' onclick="event.stopPropagation()"><summary>same trade under ' + num(t.group_size - 1)
+      + " more relationship" + (t.group_size > 2 ? "s" : "") + "</summary><ul>"
+      + list.map(o => '<li><a href="#" data-rid="' + esc(o.id) + '">' + esc(o.label || "(no title)") + '</a> <span class="id">' + esc(o.id) + "</span></li>").join("")
+      + (list.length < t.group_size - 1 ? "<li>…</li>" : "") + "</ul></details>";
+  };
+  const rows = shown.map(([t, i]) =>
+    '<tr class="click' + (isInvalid(t) ? " dim" : "") + '" tabindex="0" data-i="' + i + '"><td class="rel">' + esc(t.label || "(no title)") + '<span class="id">' + esc(t.id) + "</span>" + fold(t) + "</td>"
+    + (judged ? "<td>" + vmark(t.verdict) + "</td>" : "")
+    + "<td>" + esc(t.kind || "-") + "</td>"
+    + '<td class="n">' + (t.window_open ? '<span class="pill ok">open</span>' : (t.why_no_window ? '<span class="note" title="' + esc(WHY[t.why_no_window] || "") + '">' + esc(t.why_no_window) + "</span>" : "")) + "</td>"
+    + '<td class="n">' + gapPct(t.gap) + "</td>"
+    + '<td class="n">' + usd(t.profit) + "</td>"
+    + '<td class="n">' + (isNum(t.size) ? num(t.size, 0) : "-") + "</td>"
+    + '<td class="n">' + dur(t.age_s) + "</td></tr>").join("");
+  $("top").innerHTML = (hiddenN ? '<div class="note">' + num(hiddenN) + " row" + (hiddenN > 1 ? "s" : "") + " judged invalid hidden.</div>" : "")
+    + '<table><thead><tr><th>Relationship</th>' + (judged ? '<th title="The nightly judge\'s verdict of the trade (an open window) or of the relationship">Judge</th>' : "")
+    + '<th>Kind</th><th class="n">Window</th>'
+    + '<th class="n" title="Cost of the cheapest covering basket at the top of the book, minus the payout, per $1 of payout. Negative = profitable.">Gap (of payout)</th>'
+    + '<th class="n">Profit now</th><th class="n" title="Open window: cost of the probe basket (USD). Otherwise: USDC of payout the top of the book can supply.">Size</th>'
+    + '<th class="n">Age</th></tr></thead><tbody>' + rows + "</tbody></table>";
+  $("top").querySelectorAll("tr.click").forEach(tr => {
+    const open = () => openDetail(top[+tr.dataset.i]);
+    tr.addEventListener("click", open);
+    tr.addEventListener("keydown", e => { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(); } });
+  });
+  $("top").querySelectorAll("details.same").forEach(d => d.addEventListener("toggle", () => {
+    if (d.open) openGroups.add(d.dataset.gid); else openGroups.delete(d.dataset.gid);
+  }));
+  $("top").querySelectorAll("details.same a[data-rid]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const rid = a.dataset.rid, row = top.find(r => r.id === rid);
+    openDetail(row || {id: rid, label: a.textContent});
+  }));
+}
+
+function jobTone(st) { return st === "running" ? "ok" : st === "ended" ? "" : st === "restarting" ? "stop" : "warn"; }
+function renderJobs(jobs, now) {
+  if (!jobs || typeof jobs !== "object" || jobs.error) { $("jobs").innerHTML = '<div class="empty">' + (jobs && jobs.error ? esc(jobs.error) : "No jobs: the observer is not running.") + "</div>"; return; }
+  const names = Object.keys(jobs).sort();
+  if (!names.length) { $("jobs").innerHTML = '<div class="empty">No jobs yet.</div>'; return; }
+  $("jobs").innerHTML = '<table><thead><tr><th>Job</th><th>State</th><th class="n">Restarts</th><th>Last error</th></tr></thead><tbody>'
+    + names.map(n => { const j = jobs[n] || {};
+      return "<tr><td>" + esc(n) + '</td><td><span class="pill ' + jobTone(j.state) + '">' + esc(j.state || "-") + "</span></td>"
+        + '<td class="n">' + num(j.restarts) + "</td><td>" + (j.last_error ? esc(j.last_error) + ' <span class="note">' + ago(j.last_error_ms, now) + "</span>" : "-") + "</td></tr>"; }).join("")
+    + "</tbody></table>";
+}
+
+// ---------------------------------------------------------------- buttons
+function updateButtons(d) {
+  const c = $("controls");
+  if (!CFG.control.enabled || !CFG.token) { c.hidden = true; $("ro").textContent = $("ro-top").textContent = CFG.control.reason || "Read-only.";
+    $("ro-top").hidden = false; return; }
+  const want = d.supervisor && d.supervisor.want, st = d.summary.state;
+  const running = ["running", "starting", "stale"].includes(st);
+  c.querySelector('[data-action="start"]').disabled = running && want !== "stopped";
+  c.querySelector('[data-action="stop"]').disabled = !running && want === "stopped";
+  c.querySelector('[data-action="restart"]').disabled = false;
+  const paused = !!(d.pause && d.pause.paused);
+  c.querySelector('[data-action="resume"]').disabled = !paused && !(want === "stopped");
+  c.querySelectorAll('[data-action="pause"]').forEach(b => { b.disabled = false; });
+  if (paused) c.querySelector('[data-action="start"]').disabled = true;  // Resume does it
+}
+const CONFIRM = {stop: "Stop the observer? It stays stopped (also after a reboot) until you press Start.",
+                 restart: "Restart the observer? Open windows are closed and recording resumes after it loads."};
+function pauseConfirm(minutes) {
+  if (minutes === null) return "Pause the observer until you press Resume? It stops cleanly now; the time is recorded as paused by you, not as a fault.";
+  return "Pause the observer for " + (minutes >= 60 ? minutes / 60 + " h" : minutes + " min") + "? It stops cleanly now and starts again by itself at "
+    + hm(Date.now() + minutes * 60000) + ". The time is recorded as paused by you, not as a fault.";
+}
+document.querySelectorAll("#controls button").forEach(btn => btn.addEventListener("click", async () => {
+  const action = btn.dataset.action;
+  const minutes = action === "pause" ? (btn.dataset.minutes ? +btn.dataset.minutes : null) : undefined;
+  if (action === "pause" ? !confirm(pauseConfirm(minutes)) : (CONFIRM[action] && !confirm(CONFIRM[action]))) return;
+  btn.disabled = true;
+  $("msg").textContent = action + "…";
+  try {
+    const body = action === "pause" ? {action, minutes} : {action};
+    const r = await api("/api/control", {method: "POST", headers: {"Content-Type": "application/json", "X-Dashboard-Token": CFG.token},
+                                         body: JSON.stringify(body)});
+    $("msg").textContent = r.message;
+  } catch (e) { $("msg").textContent = action + " failed: " + e.message; }
+  setTimeout(refreshStatus, 800);
+}));
+
+// ---------------------------------------------------------------- the two tiles
+const LEVEL_NAMES = ["ok", "hold", "recovering", "overloaded", "emergency"];
+function cores(v) { return isNum(v) ? num(v, v < 10 ? 2 : 1) : "-"; }
+function mbit(v) { return isNum(v) ? auto(v) + " Mbit/s" : "-"; }
+function hm(ms) { return isNum(ms) ? new Date(ms).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}) : "-"; }
+function countdown(ms) { if (!isNum(ms)) return ""; const s = Math.max(0, Math.round((ms - Date.now()) / 1000));
+  return Math.floor(s / 3600) + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+let pauseUntil = null;
+function setTile(prefix, v) {
+  const box = $(prefix + "-tile");
+  box.className = "big " + (v.tone || "neutral");
+  $(prefix + "-word").textContent = v.word || "-";
+  const reasons = v.reasons || [];
+  $(prefix + "-why").textContent = reasons.length > 1 ? "" : (v.detail || "");
+  const ul = $(prefix + "-reasons");
+  ul.hidden = reasons.length <= 1;
+  ul.innerHTML = reasons.length > 1 ? reasons.map(r => "<li>" + esc(r) + "</li>").join("") : "";
+}
+function renderPair(d) {
+  const o = d.observer || {}, m = d.machine || {}, th = d.thresholds || {};
+  setTile("obs", o);
+  pauseUntil = d.pause && d.pause.paused ? d.pause.until_ms : null;
+  if (o.word === "paused") {
+    $("obs-word").textContent = "paused";
+    $("obs-why").textContent = isNum(o.until_ms) ? "Paused by you until " + hm(o.until_ms) + " (resumes by itself) · " + countdown(o.until_ms) + " left"
+      : "Paused by you until you press Resume. A pause is not a fault.";
+  }
+  const on = o.numbers || {};
+  $("obs-nums").innerHTML = o.word === "paused" ? "" : [
+    "Feed delay <b>" + (isNum(on.feed_lag_ms) ? num(on.feed_lag_ms) + " ms" : "-") + "</b>",
+    "Frame wait <b>" + (isNum(on.frame_wait_ms) ? num(on.frame_wait_ms) + " ms" : "-") + "</b>",
+    "Backlog <b>" + (isNum(on.backlog_ms) ? num(on.backlog_ms) + " ms" : "-") + "</b>",
+    "Evaluation delay p95 <b>" + (isNum(on.eval_lag_p95_ms) ? num(on.eval_lag_p95_ms) + " ms" : "-") + "</b>",
+    "Load controller <b>" + esc(on.level || "-") + "</b>" + (on.state ? " (" + esc(on.state) + ")" : ""),
+  ].concat(isNum(on.shed) ? ["Set aside <b>" + num(on.shed) + "</b> relationships"] : []).map(x => "<span>" + x + "</span>").join("");
+  $("obs-rule").innerHTML = "<b>Feed delay</b>: how late the exchange's messages reach this machine on the worst connection (the network and the exchange, plus the wait below); a late connection makes its own books unusable (a lag gap) and never sheds anything. "
+    + "<b>Frame wait</b>: how long a received message waits in the observer before it is handled (the observer's own delay on the feed side). "
+    + "<b>Backlog</b>: the age of the oldest relationship waiting for its evaluation (the median over the controller's last 5-second period): the load controller sheds only when it stays above its high mark for most of half a minute. "
+    + "<b>Behind</b> only by that rule: the load controller is overloaded or in emergency, or an outage of kind overload (a minute with the evaluation delay p95 above 1 s) is open. "
+    + "<b>Partly followed</b>: relationships are set aside (shed) while the observer keeps up with the rest; they are taken back step by step. "
+    + "<b>Network late</b>: a connection is more than " + num(th.high_lag_ms) + " ms behind the exchange, an outage of kind lag or feed down is open, or the event loop's delay p95 is above " + num(th.high_loop_ms) + " ms. Otherwise <b>keeping up</b>. "
+    + "A pause you asked for is shown as paused, not as a fault.";
+  setTile("mach", m);
+  const n = m.numbers || {};
+  const heat = isNum(n.speed_limit) ? (n.speed_limit < 100 ? "CPU slowed to " + num(n.speed_limit) + " %" : "no slow-down")
+    : (isNum(n.therm) ? (n.therm > 0 ? "thermal warning " + n.therm : "no warning recorded") : "not measured here");
+  const press = ["normal", "warning", "critical"][n.mem_pressure] || "-";
+  $("mach-nums").innerHTML = [
+    "Other programs <b>" + cores(n.other_cpu) + "</b> of " + (isNum(n.cores) ? n.cores : "-") + " cores",
+    "Observer <b>" + cores(n.obs_cpu) + "</b> cores",
+    "Memory free <b>" + (isNum(n.mem_free_gb) ? auto(n.mem_free_gb) + " GB" : "-") + "</b> (pressure " + press + ")",
+    "Heat <b>" + heat + "</b>",
+    "Other traffic <b>" + mbit(n.other_net) + "</b>",
+    "All traffic <b>" + mbit(n.net_in) + "</b> in, <b>" + mbit(n.net_out) + "</b> out",
+  ].concat(isNum(n.wifi_dbm) ? ["Wi-Fi signal <b>" + num(n.wifi_dbm) + " dBm</b>"] : []).map(x => "<span>" + x + "</span>").join("");
+  const cost = m.sampler_cost || {};
+  $("mach-rule").innerHTML = "<b>Hot</b> when the CPU is slowed by heat (speed limit under 100 %) or a thermal warning is recorded. "
+    + "<b>Busy</b> when other programs use at least " + num((th.busy_other_cpu_share || 0) * 100) + " % of the cores"
+    + (isNum(n.cores) ? " (" + num(n.cores * th.busy_other_cpu_share, 1) + " of " + n.cores + ")" : "")
+    + ", or memory pressure is warning or critical or under " + num(th.low_free_mem_gb) + " GB is free, or other network traffic is at least "
+    + num(th.busy_other_net_mbit) + " Mbit/s, or the load average is above the number of cores. Otherwise <b>quiet</b>. "
+    + "Measured by this dashboard every " + num(d.history_every_s) + " s, totals only (no program, window or network name is ever read)"
+    + (isNum(cost.share_of_one_core) ? "; the measuring itself costs " + num(cost.share_of_one_core * 100, 2) + " % of one core." : ".")
+    + (isNum(m.sampled_ms) ? " Last sample " + ago(m.sampled_ms, d.now_ms) + "." : "");
+  const t = $("together");
+  t.hidden = !d.together;
+  t.textContent = d.together || "";
+}
+setInterval(() => { if (isNum(pauseUntil) && last && last.observer && last.observer.word === "paused")
+  $("obs-why").textContent = "Paused by you until " + hm(pauseUntil) + " (resumes by itself) · " + countdown(pauseUntil) + " left"; }, 1000);
+
+// ---------------------------------------------------------------- processes
+function renderWorkers(rows, now) {
+  if (!rows || !rows.length) { $("workers").innerHTML = '<div class="empty">No observer process is running.</div>'; return; }
+  const lvTone = lv => lv === "ok" ? "ok" : lv === "emergency" ? "stop" : lv ? "warn" : "";
+  $("workers").innerHTML = '<table><thead><tr><th>Process</th><th>State</th><th class="n">Restarts</th><th>Last exit</th>'
+    + '<th class="n">Memory</th><th class="n">CPU</th><th class="n" title="Evaluation delay, p95 of the last minute">Lag p95</th>'
+    + '<th>Controller</th><th class="n">Tokens (usable)</th><th>Open outages</th></tr></thead><tbody>'
+    + rows.map(w => "<tr><td>" + esc(w.name) + '</td><td><span class="pill ' + (w.state === "running" ? "ok" : "warn") + '">' + esc(w.state || "-") + "</span></td>"
+      + '<td class="n">' + num(w.restarts) + "</td><td>" + (w.last_exit ? esc(w.last_exit) + ' <span class="note">' + ago(w.last_exit_ms, now) + "</span>" : "-") + "</td>"
+      + '<td class="n">' + (isNum(w.rss_mb) ? num(w.rss_mb) + " MB" : "-") + '</td><td class="n">' + (isNum(w.cpu) ? num(w.cpu, 2) : "-") + "</td>"
+      + '<td class="n">' + (isNum(w.lag_p95_ms) ? num(w.lag_p95_ms) + " ms" : "-") + '</td><td><span class="pill ' + lvTone(w.level) + '">' + esc(w.level || "-") + "</span></td>"
+      + '<td class="n">' + num(w.tokens) + (isNum(w.tokens_usable) && w.tokens_usable !== w.tokens ? " (" + num(w.tokens_usable) + ")" : "") + "</td>"
+      + "<td>" + (w.gaps_open && w.gaps_open.length ? w.gaps_open.map(g => '<span class="pill warn">' + esc(g) + "</span>").join(" ") : "none") + "</td></tr>").join("")
+    + "</tbody></table>";
+}
+
+// ---------------------------------------------------------------- charts (inline SVG, one shared time axis)
+const SVGNS = "http://www.w3.org/2000/svg";
+let sel = null;          // the selected period {a, b} (ms), drawn on every chart
+let hist = null, hours = 6;
+const PAD = {l: 64, r: 12, t: 8, b: 20};
+function fmtMs(v) { return !isNum(v) ? "-" : v >= 1000 ? auto(v / 1000) + " s" : num(v) + " ms"; }
+function tick(v) { return isNum(v) ? Number(v.toPrecision(3)).toLocaleString("en-US") : "-"; }
+function tickMs(v) { return v >= 1000 ? tick(v / 1000) + " s" : tick(v) + " ms"; }
+function niceTicks(lo, hi, n, whole) {
+  let raw = (hi - lo) / n; if (whole) raw = Math.max(1, raw);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw - 1e-12) || 10 * mag;
+  const out = []; for (let v = Math.floor(lo / step) * step; v <= hi + step * 1e-6; v += step) out.push(v);
+  return out;
+}
+function timeChart(box, data, c) {
+  box.innerHTML = "";
+  const pts = data.points || [], step = data.step_ms || 10000;
+  const w = Math.max(280, box.clientWidth || 600), h = c.height || 120;
+  const x0 = data.start_ms, x1 = data.end_ms;
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + w + " " + h); svg.setAttribute("height", h);
+  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", c.title);
+  const add = (tag, attrs, text, parent) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text; (parent || svg).appendChild(e); return e; };
+  const defs = add("defs", {});
+  const pat = add("pattern", {id: "hatch-" + c.id, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, null, defs);
+  add("rect", {width: 2, height: 6, fill: "var(--ink-3)", opacity: .35}, null, pat);
+  const X = t => PAD.l + (t - x0) / (x1 - x0) * (w - PAD.l - PAD.r);
+  const top = PAD.t + (c.strip ? 16 : 0);
+  // the value range
+  const keys = [];
+  for (const s of c.series) { keys.push(s.key); if (s.max) keys.push(s.max); if (s.min) keys.push(s.min); }
+  let lo = Infinity, hi = -Infinity;
+  for (const p of pts) {
+    if (c.bars) { const tot = c.series.reduce((a, s) => a + (isNum(p[s.key]) ? p[s.key] : 0), 0); hi = Math.max(hi, tot); lo = 0; continue; }
+    for (const k of keys) { const v = p[k]; if (isNum(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+  }
+  for (const mk of c.marks || []) if (isNum(mk.v)) { hi = Math.max(hi, mk.v * (c.log ? 1.5 : 1.1)); }
+  const any = isFinite(hi);
+  if (!any) { lo = 0; hi = 1; }
+  let Y, ticks;
+  if (c.log) {
+    lo = Math.max(c.logMin || 10, 1); hi = Math.max(hi, lo * 10);
+    const a = Math.log10(lo), b = Math.log10(hi) + 0.05;
+    Y = v => top + (1 - (Math.log10(Math.max(v, lo)) - a) / (b - a)) * (h - top - PAD.b);
+    ticks = []; for (let e = Math.ceil(a); e <= Math.floor(b); e++) ticks.push(Math.pow(10, e));
+  } else {
+    lo = Math.min(lo, c.yMin ?? 0); hi = Math.max(hi, c.yMaxMin ?? 0);
+    if (isNum(c.yMax)) hi = Math.min(Math.max(hi, c.yMax), c.yMax);
+    if (hi <= lo) hi = lo + 1;
+    ticks = niceTicks(lo, hi, 2, c.bars || c.whole); lo = Math.min(lo, ticks[0]);
+    hi = Math.max(hi, ticks[ticks.length - 1]);  // never below the data: the last tick can be under the maximum
+    Y = v => top + (1 - (v - lo) / (hi - lo)) * (h - top - PAD.b);
+  }
+  // shading: paused by the operator; the machine not measured (machine charts)
+  const half = p => Math.max(step, (p.dt || 0) * 1000) / 2;
+  for (const p of pts) {
+    const xa = X(p.t - half(p)), xb = X(p.t + half(p));
+    if (p.paused > 0.5) add("rect", {x: xa, y: top, width: Math.max(1, xb - xa), height: h - top - PAD.b, class: "paused"});
+    else if (c.machine && !(p.measured > 0)) add("rect", {x: xa, y: top, width: Math.max(1, xb - xa), height: h - top - PAD.b, fill: "url(#hatch-" + c.id + ")"});
+  }
+  if (c.machine) {  // holes with no point at all (nothing known): hatched as well
+    let prev = x0;
+    for (const p of pts.concat([{t: x1 + step / 2}])) {
+      if (p.t - half(p) - prev > step * 1.5) add("rect", {x: X(prev), y: top, width: Math.max(1, X(p.t - step / 2) - X(prev)), height: h - top - PAD.b, fill: "url(#hatch-" + c.id + ")"});
+      prev = Math.max(prev, p.t + (p.dt ? half(p) : step / 2));
+    }
+  }
+  for (const v of ticks) {
+    const y = Y(v);
+    add("line", {x1: PAD.l, x2: w - PAD.r, y1: y, y2: y, class: "grid"});
+    add("text", {x: PAD.l - 6, y: y + 3, "text-anchor": "end", class: "axis"}, c.fmtAxis ? c.fmtAxis(v) : auto(v));
+  }
+  const tl = t => { const d = new Date(t); return (x1 - x0 > 2 * 86400000) ? d.toLocaleDateString([], {month: "short", day: "numeric"}) + " " + d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})
+    : d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); };
+  const nT = w > 700 ? 6 : 3;
+  for (let i = 0; i <= nT; i++) { const t = x0 + (x1 - x0) * i / nT;
+    add("text", {x: X(t), y: h - 5, "text-anchor": i === 0 ? "start" : i === nT ? "end" : "middle", class: "axis"}, tl(t)); }
+  // the controller's level as a coloured strip above the plot
+  if (c.strip) {
+    add("text", {x: PAD.l - 6, y: PAD.t + 9, "text-anchor": "end", class: "axis"}, "level");
+    for (const p of pts) { const lv = p.level; if (!isNum(lv)) continue;
+      const xa = X(p.t - half(p)), xb = X(p.t + half(p));
+      add("rect", {x: xa, y: PAD.t, width: Math.max(1, xb - xa + 0.5), height: 11, fill: "var(--lv-" + LEVEL_NAMES[lv] + ")"}); }
+  }
+  // marks (the thresholds of the tiles)
+  for (const mk of c.marks || []) { if (!isNum(mk.v) || mk.v > hi || mk.v < lo) continue;
+    const y = Y(mk.v); add("line", {x1: PAD.l, x2: w - PAD.r, y1: y, y2: y, class: "mark"});
+    add("text", {x: w - PAD.r - 2, y: y - 3, "text-anchor": "end", class: "marklabel"}, mk.label); }
+  const joined = (a, b) => b.t - a.t <= step * 1.5;
+  if (c.bars) {
+    const bw = Math.max(1.5, (w - PAD.l - PAD.r) * step / (x1 - x0) * 0.8);
+    for (const p of pts) { let acc = 0;
+      for (const s of c.series) { const v = p[s.key]; if (!isNum(v) || v <= 0) continue;
+        add("rect", {x: X(p.t) - bw / 2, y: Y(acc + v), width: bw, height: Math.max(1, Y(acc) - Y(acc + v)), fill: s.color}); acc += v; } }
+  } else {
+    for (const s of c.series) {
+      // band: from the mean to the max (or the min) of each interval
+      const bandKey = s.max || s.min;
+      if (bandKey) {
+        let run = [];
+        const flush = () => { if (run.length) { let d = "";
+          run.forEach((p, i) => d += (i ? "L" : "M") + X(p.t).toFixed(1) + " " + Y(p[bandKey]).toFixed(1));
+          for (let i = run.length - 1; i >= 0; i--) { const p = run[i]; d += "L" + X(p.t).toFixed(1) + " " + Y(isNum(p[s.key]) ? p[s.key] : p[bandKey]).toFixed(1); }
+          if (run.length === 1) { const p = run[0], bw = Math.max(2, X(p.t + step / 2) - X(p.t - step / 2));
+            add("rect", {x: X(p.t) - bw / 2, y: Math.min(Y(p[bandKey]), Y(isNum(p[s.key]) ? p[s.key] : p[bandKey])), width: bw,
+              height: Math.max(1, Math.abs(Y(p[bandKey]) - Y(isNum(p[s.key]) ? p[s.key] : p[bandKey]))), fill: s.color, class: "band"}); }
+          else add("path", {d: d + "Z", fill: s.color, class: "band"}); } run = []; };
+        pts.forEach((p, i) => { if (!isNum(p[bandKey])) { flush(); return; } if (run.length && !joined(run[run.length - 1], p)) flush(); run.push(p); });
+        flush();
+        // a maximum without a mean (observe.db's lag peaks): a dot
+        for (const p of pts) if (!isNum(p[s.key]) && isNum(p[bandKey]) && s.max) add("circle", {cx: X(p.t), cy: Y(p[bandKey]), r: 2.5, fill: s.color, opacity: .7});
+      }
+      let d = "", prev = null;
+      for (const p of pts) { const v = p[s.key]; if (!isNum(v)) { prev = null; continue; }
+        d += (prev === null || !joined(prev, p) ? "M" : "L") + X(p.t).toFixed(1) + " " + Y(v).toFixed(1); prev = p; }
+      if (d) add("path", {d, fill: "none", stroke: s.color, "stroke-width": s.width || 1.8, "stroke-linejoin": "round", "stroke-dasharray": s.dash || ""});
+      pts.forEach((p, i) => { const v = p[s.key]; if (!isNum(v)) return; const b = pts[i - 1], a = pts[i + 1];
+        const j = q => q && isNum(q[s.key]) && Math.abs(q.t - p.t) <= step * 1.5;
+        if (!j(b) && !j(a)) add("circle", {cx: X(p.t), cy: Y(v), r: 2.2, fill: s.color}); });
+    }
+  }
+  if (!pts.some(p => keys.some(k => isNum(p[k]))) && !(c.strip && pts.some(p => isNum(p.level))))
+    add("text", {x: (PAD.l + w - PAD.r) / 2, y: (top + h - PAD.b) / 2 + 4, "text-anchor": "middle", class: "nodata"}, c.empty || "no data in this period");
+  // the selected period
+  const selRect = add("rect", {y: top, height: h - top - PAD.b, class: "sel", visibility: "hidden"});
+  const showSel = () => { if (!sel) { selRect.setAttribute("visibility", "hidden"); return; }
+    const a = Math.max(x0, Math.min(sel.a, sel.b)), b = Math.min(x1, Math.max(sel.a, sel.b));
+    if (b <= a) { selRect.setAttribute("visibility", "hidden"); return; }
+    selRect.setAttribute("x", X(a)); selRect.setAttribute("width", Math.max(1, X(b) - X(a))); selRect.setAttribute("visibility", "visible"); };
+  showSel(); box._showSel = showSel;
+  box.appendChild(svg);
+  // hover and drag
+  const cross = add("line", {y1: top, y2: h - PAD.b, class: "cross", visibility: "hidden"});
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; box.appendChild(tip);
+  const tAt = ev => { const r = svg.getBoundingClientRect(); return x0 + ((ev.clientX - r.left) * w / r.width - PAD.l) / (w - PAD.l - PAD.r) * (x1 - x0); };
+  let drag = null;
+  svg.addEventListener("pointerdown", ev => { drag = {a: tAt(ev)}; svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener("pointermove", ev => {
+    const t = tAt(ev);
+    if (drag) { sel = {a: drag.a, b: t}; document.querySelectorAll(".tchart").forEach(b => b._showSel && b._showSel()); }
+    if (!pts.length) return;
+    let best = pts[0]; for (const p of pts) if (Math.abs(p.t - t) < Math.abs(best.t - t)) best = p;
+    const x = X(best.t), r = svg.getBoundingClientRect();
+    cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+    tip.innerHTML = "<div>" + esc(when(best.t - step / 2)) + " - " + esc(hm(best.t + step / 2)) + (best.src === "db" ? " (from observe.db)" : "")
+      + (best.paused > 0.5 ? " · paused" : "") + "</div>" + c.tip(best);
+    tip.hidden = false;
+    tip.style.top = "4px";
+    tip.style.left = Math.min(Math.max(0, x * r.width / w + 12), r.width - tip.offsetWidth) + "px";
+  });
+  svg.addEventListener("pointerup", ev => {
+    if (!drag) return; const a = Math.min(drag.a, tAt(ev)), b = Math.max(drag.a, tAt(ev)); drag = null;
+    if (b - a >= Math.max(step, 60000)) { sel = {a, b}; setCompare(a, b); runCompare(); }
+    else { sel = null; document.querySelectorAll(".tchart").forEach(x => x._showSel && x._showSel()); }
+  });
+  svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.hidden = true; });
+}
+
+const ms = v => fmtMs(v);
+const row = (label, v, color) => "<div>" + (color ? '<i style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:' + color + '"></i>' : "") + esc(label) + ": <b>" + v + "</b></div>";
+const CHARTS = [
+  {group: "The observer"},
+  {id: "lag", title: "Feed delay: the worst connection, behind the exchange", log: true, logMin: 10, height: 130,
+   series: [{key: "feed_lag_ms", max: "feed_lag_band", color: "var(--series-1)"}],
+   marksFrom: th => [{v: th.high_lag_ms, label: "controller's high mark " + tickMs(th.high_lag_ms)}],
+   fmtAxis: tickMs,
+   tip: p => row("average", ms(p.feed_lag_ms)) + row("highest", ms(p.feed_lag_band)) + row("connections lagging (most)", num(p.lagging))},
+  {id: "eval", title: "Evaluation delay p95 and event-loop delay", log: true, logMin: 1, height: 110,
+   series: [{key: "eval_lag_p95_ms", max: "eval_lag_p95_ms_max", color: "var(--series-1)"}, {key: "loop_delay_ms", max: "loop_delay_band", color: "var(--series-3)"}],
+   marksFrom: th => [{v: th.high_loop_ms, label: "event-loop high mark " + tickMs(th.high_loop_ms)}], fmtAxis: tickMs,
+   legend: [["evaluation delay p95", "var(--series-1)"], ["event loop", "var(--series-3)"]],
+   tip: p => row("evaluation p95", ms(p.eval_lag_p95_ms) + " (highest " + ms(p.eval_lag_p95_ms_max) + ")", "var(--series-1)")
+     + row("event loop", ms(p.loop_delay_ms) + " (highest " + ms(p.loop_delay_band) + ")", "var(--series-3)")},
+  {id: "ctl", title: "Load controller: level, and relationships set aside (shed)", strip: true, height: 110,
+   series: [{key: "shed", color: "var(--series-2)"}], fmtAxis: tick, whole: true, unit: "set aside",
+   legend: [["ok", "var(--lv-ok)"], ["hold", "var(--lv-hold)"], ["recovering", "var(--lv-recovering)"], ["overloaded", "var(--lv-overloaded)"], ["emergency", "var(--lv-emergency)"], ["set aside", "var(--series-2)"]],
+   tip: p => row("level (worst)", isNum(p.level) ? LEVEL_NAMES[p.level] : "-") + row("set aside (most)", num(p.shed)) + row("shed in the interval", num(p.sheds))},
+  {id: "ev", title: "Events: reconnects and outages opened", bars: true, height: 90,
+   series: [{key: "reconnects", color: "var(--series-1)"}, {key: "g_lag", color: "var(--warn)"}, {key: "g_feed_down", color: "var(--stop)"}, {key: "g_overload", color: "var(--series-3)"}, {key: "g_other", color: "var(--zero)"}],
+   fmtAxis: tick, unit: "", legend: [["reconnects", "var(--series-1)"], ["lag", "var(--warn)"], ["feed down", "var(--stop)"], ["overload", "var(--series-3)"], ["other", "var(--zero)"]],
+   tip: p => row("reconnects", num(p.reconnects)) + row("outages: lag", num(p.g_lag)) + row("feed down", num(p.g_feed_down)) + row("overload", num(p.g_overload)) + row("other", num(p.g_other))},
+  {id: "use", title: "Usable order books, and relationships tracked (share)", height: 100, yMax: 1, yMaxMin: 1, fmtNow: v => pct(v, 0) + " usable",
+   series: [{key: "usable_share", min: "usable_share_min", color: "var(--series-1)"}, {key: "share_tracked", color: "var(--series-3)", dash: "4 3"}],
+   fmtAxis: v => num(v * 100) + " %", legend: [["usable books (band: lowest)", "var(--series-1)"], ["relationships tracked", "var(--series-3)"]],
+   tip: p => row("usable", pct(p.usable_share) + " (lowest " + pct(p.usable_share_min) + ")") + row("tracked", pct(p.share_tracked))},
+  // shown once the history holds a judged figure (without verdicts the chart is not shown)
+  {id: "profit", title: "Profit available now, each trade once (at probe size), and the part the judge confirms", height: 110,
+   onlyIf: pts => pts.some(p => isNum(p.profit_judged_valid_usd) || isNum(p.profit_judged_invalid_usd)),
+   series: [{key: "profit_distinct_usd", color: "var(--series-1)"}, {key: "profit_judged_valid_usd", color: "var(--series-3)"},
+            {key: "profit_judged_invalid_usd", color: "var(--zero)", dash: "4 3"}],
+   fmtAxis: v => "$" + tick(v), fmtNow: v => usd(v) + " available",
+   legend: [["available (the tile's headline)", "var(--series-1)"], ["judged valid (without the doubtful)", "var(--series-3)"], ["judged invalid", "var(--zero)"]],
+   tip: p => row("available", usd(p.profit_distinct_usd), "var(--series-1)") + row("judged valid", usd(p.profit_judged_valid_usd), "var(--series-3)")
+     + row("judged invalid", usd(p.profit_judged_invalid_usd), "var(--zero)")},
+  {group: "This machine"},
+  {id: "cpu", title: "CPU in cores: other programs and the observer", machine: true, height: 120,
+   series: [{key: "other_cpu", max: "other_cpu_max", color: "var(--series-2)"}, {key: "obs_cpu", max: "obs_cpu_max", color: "var(--series-1)"}],
+   marksFrom: (th, p) => isNum(p.cores) ? [{v: th.busy_other_cpu_share * p.cores, label: "busy: other programs above " + num(th.busy_other_cpu_share * p.cores, 1) + " cores"}] : [],
+   fmtAxis: tick, unit: "cores (other programs)", legend: [["other programs", "var(--series-2)"], ["observer", "var(--series-1)"]],
+   tip: p => row("other programs", cores(p.other_cpu) + " (highest " + cores(p.other_cpu_max) + ")", "var(--series-2)") + row("observer", cores(p.obs_cpu), "var(--series-1)")
+     + row("load average", auto(p.load1)) + row("cores", num(p.cores))},
+  {id: "net", title: "Network in Mbit/s: other traffic and the observer's market data", machine: true, height: 110,
+   series: [{key: "other_net", max: "other_net_max", color: "var(--series-2)"}, {key: "mbit_s", max: "mbit_s_max", color: "var(--series-1)"}],
+   marksFrom: th => [{v: th.busy_other_net_mbit, label: "busy: other traffic above " + num(th.busy_other_net_mbit) + " Mbit/s"}],
+   fmtAxis: tick, unit: "Mbit/s (other)", legend: [["other traffic (in + out)", "var(--series-2)"], ["observer (market data in)", "var(--series-1)"]],
+   tip: p => row("other", mbit(p.other_net) + " (highest " + mbit(p.other_net_max) + ")", "var(--series-2)") + row("observer", mbit(p.mbit_s), "var(--series-1)")
+     + row("all in / out", mbit(p.net_in) + " / " + mbit(p.net_out))},
+  {id: "mem", title: "Memory free (GB)", machine: true, height: 90,
+   series: [{key: "mem_free_gb", min: "mem_free_gb_min", color: "var(--series-1)"}],
+   marksFrom: th => [{v: th.low_free_mem_gb, label: "busy below " + num(th.low_free_mem_gb) + " GB"}], fmtAxis: tick, unit: "GB",
+   tip: p => row("free", (isNum(p.mem_free_gb) ? auto(p.mem_free_gb) + " GB" : "-") + " (lowest " + (isNum(p.mem_free_gb_min) ? auto(p.mem_free_gb_min) + " GB" : "-") + ")")
+     + row("pressure (worst)", ["normal", "warning", "critical"][p.mem_pressure] || "-")},
+  {id: "heat", title: "Heat: CPU speed limit (100 % = not slowed)", machine: true, height: 80, yMin: 0, yMaxMin: 100,
+   series: [{key: "speed_limit", min: "speed_limit_min", color: "var(--warn)"}], fmtAxis: v => num(v) + " %",
+   empty: "no speed limit reported (macOS prints one only when it slows the CPU; not measured on Linux)",
+   tip: p => row("speed limit", isNum(p.speed_limit) ? num(p.speed_limit) + " %" : "none reported") + row("thermal warning", isNum(p.therm) ? (p.therm ? "level " + p.therm : "none") : "-")},
+];
+function prepPoints(points) {  // the band of a delay: the highest of the interval's maxima
+  for (const p of points) {
+    const m = [p.feed_lag_ms_max, p.feed_lag_max_ms].filter(isNum); p.feed_lag_band = m.length ? Math.max(...m) : null;
+    const l = [p.loop_delay_ms_max, p.loop_delay_max_ms].filter(isNum); p.loop_delay_band = l.length ? Math.max(...l) : null;
+  }
+  return points;
+}
+function renderCharts() {
+  const box = $("charts");
+  if (!box.children.length) box.innerHTML = CHARTS.map(c => c.group ? '<div class="group-title">' + esc(c.group) + "</div>"
+    : '<div class="chart"' + (c.onlyIf ? " hidden" : "") + '><h3>' + esc(c.title) + ' <span class="now" id="now-' + c.id + '"></span></h3>'
+      + (c.legend ? '<div class="legend">' + c.legend.map(([l, col]) => '<span><i style="background:' + col + ';height:8px"></i>' + esc(l) + "</span>").join("") + "</div>" : "")
+      + '<div class="tchart" id="ch-' + c.id + '" style="position:relative"></div></div>').join("");
+  if (!hist) return;
+  const th = (last && last.thresholds) || {high_lag_ms: 1000, high_loop_ms: 250, busy_other_cpu_share: 0.25, busy_other_net_mbit: 5, low_free_mem_gb: 2};
+  const lastPt = [...hist.points].reverse().find(p => isNum(p.cores)) || {};
+  for (const c of CHARTS) { if (c.group) continue;
+    const holder = $("ch-" + c.id).parentElement;
+    holder.hidden = !!(c.onlyIf && !c.onlyIf(hist.points));
+    if (holder.hidden) continue;
+    const spec = {...c, marks: c.marksFrom ? c.marksFrom(th, lastPt) : []};
+    timeChart($("ch-" + c.id), hist, spec);
+    const lp = [...hist.points].reverse().find(p => isNum(p[c.series[0].key]));
+    const v = lp ? lp[c.series[0].key] : null;
+    $("now-" + c.id).textContent = !lp || c.bars ? "" : "latest " + (c.fmtNow ? c.fmtNow(v) : (c.fmtAxis ? c.fmtAxis(v) : auto(v)) + (c.unit ? " " + c.unit : ""));
+  }
+}
+document.querySelectorAll("#range button").forEach(b => b.addEventListener("click", () => {
+  hours = +b.dataset.hours;
+  document.querySelectorAll("#range button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  refreshHistory();
+}));
+let resizeTimer = null;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderCharts, 150); });
+
+// ---------------------------------------------------------------- compare a period
+function localInput(ms) { const d = new Date(ms - new Date(ms).getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
+function fromInput(v) { const t = new Date(v).getTime(); return isNum(t) ? t : null; }
+function setCompare(a, b) { $("cmp-from").value = localInput(Math.floor(a / 60000) * 60000); $("cmp-to").value = localInput(Math.ceil(b / 60000) * 60000); }
+const WORSE_LOW = new Set(["usable_mean", "usable_min", "speed_min", "mem_free_min", "observer_share", "machine_share"]);
+function cmpVal(unit, v) {
+  if (v === null || v === undefined) return "-";
+  if (typeof v === "string") return esc(v);
+  if (unit === "level") return num(v);
+  if (unit === "share") return pct(v);
+  if (unit === "count") return num(v);
+  if (unit === "cores") return num(v, 2);
+  if (unit === "ms") return fmtMs(v);
+  if (unit === "min") return num(v) + " min";
+  if (unit === "pressure") return ["normal", "warning", "critical"][Math.min(2, Math.round(v))] || "-";
+  if (unit === "GB") return auto(v) + " GB";
+  if (unit === "Mbit/s") return auto(v) + " Mbit/s";
+  if (unit === "%") return num(v) + " %";
+  return auto(v);
+}
+function worse(r) {  // "during" clearly worse than both before and after
+  const d = r.during, a = r.before, b = r.after;
+  if (r.group === "coverage" || !isNum(d)) return false;
+  const others = [a, b].filter(isNum); if (!others.length) return false;
+  const low = WORSE_LOW.has(r.key);
+  return others.every(o => low ? d < o * 0.9 - 1e-9 : d > o * 1.25 + (r.unit === "count" ? 0.5 : 1e-9));
+}
+async function runCompare() {
+  const a = fromInput($("cmp-from").value), b = fromInput($("cmp-to").value);
+  if (!isNum(a) || !isNum(b) || b <= a) { $("cmp-out").innerHTML = '<div class="err">Give a start and a later end.</div>'; return; }
+  sel = {a, b}; document.querySelectorAll(".tchart").forEach(x => x._showSel && x._showSel());
+  const utc = t => new Date(t).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  $("cmp-utc").textContent = utc(a) + " - " + utc(b);
+  $("cmp-out").innerHTML = '<div class="empty">Comparing…</div>';
+  let d;
+  try { d = await api("/api/compare?from=" + a + "&to=" + b); }
+  catch (e) { $("cmp-out").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; return; }
+  const per = d.periods, span = k => per[k] && per[k].to_ms > per[k].from_ms ? hm(per[k].from_ms) + "-" + hm(per[k].to_ms) : "none yet";
+  const groups = {coverage: "How much was measured", observer: "The observer", machine: "This machine"};
+  let g = null, html = '<table class="cmp"><thead><tr><th></th><th class="n">Before<br><span class="note">' + span("before") + '</span></th>'
+    + '<th class="n during">During<br><span class="note">' + span("during") + '</span></th><th class="n">After<br><span class="note">' + span("after") + "</span></th></tr></thead><tbody>";
+  for (const r of d.rows) {
+    if (r.group !== g) { g = r.group; html += '<tr class="grp"><td colspan="4">' + esc(groups[g] || g) + "</td></tr>"; }
+    html += "<tr><td>" + esc(r.label) + '</td><td class="n">' + cmpVal(r.unit, r.before) + '</td><td class="n during' + (worse(r) ? " worse" : "") + '">'
+      + cmpVal(r.unit, r.during) + '</td><td class="n">' + cmpVal(r.unit, r.after) + "</td></tr>";
+  }
+  html += "</tbody></table>";
+  html += '<ul class="notes"><li>' + esc(d.rule) + "</li><li>Bold amber: during is clearly worse than both before and after (by more than a quarter). It shows that things coincide, not why.</li>"
+    + d.notes.map(n => "<li>" + esc(n) + "</li>").join("") + "</ul>";
+  $("cmp-out").innerHTML = html;
+}
+$("cmp-form").addEventListener("submit", e => { e.preventDefault(); runCompare(); });
+
+// the relationship dialog's small chart
+function lineChart(box, data, series, o = {}) {
+  box.innerHTML = "";
+  const pts = data.points || [];
+  const w = Math.max(240, box.clientWidth || 300), h = o.height || 130;
+  const pad = {l: 44, r: 8, t: 6, b: 18};
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", o.title || "chart");
+  const x0 = data.start_ms, x1 = data.end_ms;
+  let lo = Infinity, hi = -Infinity;
+  for (const p of pts) for (const s of series) { const v = p[s.key]; if (isNum(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+  if (!isFinite(lo)) { lo = 0; hi = 1; }
+  if (o.zero !== false) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  if (o.max1) hi = Math.max(hi, 1);
+  if (hi === lo) hi = lo + (Math.abs(lo) || 1);
+  // round numbers on the axis: a 1 / 2 / 2.5 / 5 x 10^k step, about two steps tall
+  const raw = (hi - lo) / 2, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const tick = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw - 1e-12) || 10 * mag;
+  lo = Math.floor(lo / tick + 1e-9) * tick; hi = Math.ceil(hi / tick - 1e-9) * tick;
+  if (o.max1 && hi > 1 && hi - tick < 1) hi = Math.max(1, hi);
+  const X = t => pad.l + (t - x0) / (x1 - x0) * (w - pad.l - pad.r);
+  const Y = v => pad.t + (1 - (v - lo) / (hi - lo)) * (h - pad.t - pad.b);
+  const add = (tag, attrs, text) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+  for (let v = lo; v <= hi + tick * 1e-6; v += tick) {
+    const y = Y(v);
+    add("line", {x1: pad.l, x2: w - pad.r, y1: y, y2: y, class: "grid"});
+    add("text", {x: pad.l - 6, y: y + 3, "text-anchor": "end", class: "axis"}, o.fmtAxis ? o.fmtAxis(v) : auto(v));
+  }
+  if (lo < 0 && hi > 0) add("line", {x1: pad.l, x2: w - pad.r, y1: Y(0), y2: Y(0), class: "zero"});
+  const tl = t => { const d = new Date(t); return (x1 - x0 > 2 * 86400000) ? d.toLocaleDateString([], {month: "short", day: "numeric"}) : d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); };
+  [[x0, "start"], [(x0 + x1) / 2, "middle"], [x1, "end"]].forEach(([t, a]) => add("text", {x: X(t), y: h - 4, "text-anchor": a, class: "axis"}, tl(t)));
+  const step = data.step_ms || 30000;
+  for (const s of series) {
+    let d = "", prev = null;
+    for (const p of pts) {
+      const v = p[s.key];
+      if (!isNum(v)) { prev = null; continue; }
+      const cmd = (prev === null || p.t - prev > step * 2.5) ? "M" : "L";
+      d += cmd + X(p.t).toFixed(1) + " " + Y(v).toFixed(1);
+      prev = p.t;
+    }
+    if (d) add("path", {d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"});
+    // a lone point (line breaks around it) still shows as a dot
+    pts.forEach((p, i) => { const v = p[s.key]; if (!isNum(v)) return;
+      const before = pts[i - 1], after = pts[i + 1];
+      const joined = (q) => q && isNum(q[s.key]) && Math.abs(q.t - p.t) <= step * 2.5;
+      if (!joined(before) && !joined(after)) add("circle", {cx: X(p.t), cy: Y(v), r: 2.5, fill: s.color}); });
+  }
+  box.appendChild(svg);
+  if (!pts.some(p => series.some(s => isNum(p[s.key])))) {
+    const e = document.createElement("div"); e.className = "empty"; e.style.cssText = "position:absolute;top:40%;left:0;right:0;text-align:center";
+    e.textContent = "no data in this period"; box.appendChild(e);
+  }
+  // hover: crosshair + tooltip at the nearest sample
+  const cross = add("line", {y1: pad.t, y2: h - pad.b, class: "cross", visibility: "hidden"});
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; box.appendChild(tip);
+  const move = (ev) => {
+    if (!pts.length) return;
+    const r = svg.getBoundingClientRect();
+    const t = x0 + ((ev.clientX - r.left) * w / r.width - pad.l) / (w - pad.l - pad.r) * (x1 - x0);
+    let best = pts[0];
+    for (const p of pts) if (Math.abs(p.t - t) < Math.abs(best.t - t)) best = p;
+    const x = X(best.t);
+    cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+    tip.innerHTML = "<div>" + esc(when(best.t)) + "</div>" + series.map(s => "<div>" + (series.length > 1 ? esc(s.label) + ": " : "") + "<b>" + (o.fmt || auto)(best[s.key]) + "</b></div>").join("");
+    tip.hidden = false;
+    const px = x * r.width / w;
+    tip.style.top = "18px";
+    tip.style.left = Math.min(Math.max(0, px + 10), r.width - tip.offsetWidth) + "px";
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.hidden = true; });
+}
+
+// ---------------------------------------------------------------- tables from observe.db
+function dbNote(d, what) {
+  if (d.db === "missing") return '<div class="empty">No observe.db yet: nothing recorded.</div>';
+  if (d.db !== "ok") return '<div class="err">Cannot read observe.db now (' + esc(d.db) + "); retrying.</div>";
+  if (d.errors && d.errors[what]) return '<div class="err">' + esc(d.errors[what]) + "</div>";
+  return null;
+}
+function windowsTable(rows, now, withRel) {
+  const judged = rows.some(w => w.verdict);  // the relationship's verdict (doubtful by the window's peak return)
+  return '<table><thead><tr><th>Opened</th>' + (withRel ? "<th>Relationship</th>" + (judged ? "<th>Judge</th>" : "") + "<th>Kind</th>" : "")
+    + '<th class="n">Lasted</th><th class="n">Profit at open</th><th class="n">Peak profit</th><th class="n">Cost</th><th>Closed by</th></tr></thead><tbody>'
+    + rows.map(w => { const end = w.closed_ms ?? (w.close_reason ? w.last_seen_ms : now);
+      const dim = w.verdict && w.verdict.class === "invalid";
+      return '<tr data-rid="' + esc(w.relationship_id) + '"' + (withRel ? ' class="click' + (dim ? " dim" : "") + '" tabindex="0"' : "") + '><td class="t">' + when(w.opened_ms) + "</td>"
+      + (withRel ? '<td class="rel">' + (w.title ? esc(w.title) : "") + '<span class="id" title="' + esc(w.relationship_id) + '">' + esc(w.relationship_id) + "</span></td>"
+        + (judged ? "<td>" + vmark(w.verdict) + "</td>" : "") + "<td>" + esc(w.kind || "-") + "</td>" : "")
+      + '<td class="n">' + (isNum(end) && isNum(w.opened_ms) ? dur((end - w.opened_ms) / 1000) : "-") + "</td>"
+      + '<td class="n">' + usd(w.open_profit) + '</td><td class="n">' + usd(w.peak_profit) + '</td><td class="n">' + usd(w.open_cost) + "</td>"
+      + "<td>" + (w.closed_ms == null && !w.close_reason ? '<span class="pill ok">open</span>' : esc(w.close_reason || "-")) + "</td></tr>"; }).join("")
+    + "</tbody></table>";
+}
+async function refreshTables() {
+  try {
+    const d = await api("/api/windows?limit=50");
+    const note = dbNote(d, "windows");
+    const box = $("windows");
+    if (note) box.innerHTML = note;
+    else if (!d.windows || !d.windows.length) box.innerHTML = '<div class="empty">No window recorded yet.</div>';
+    else {
+      box.innerHTML = windowsTable(d.windows, Date.now(), true);
+      box.querySelectorAll("tr.click").forEach(tr => {
+        const open = () => openDetail({id: tr.dataset.rid});
+        tr.addEventListener("click", open);
+        tr.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+      });
+    }
+  } catch (e) { $("windows").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; }
+  try {
+    const d = await api("/api/gaps?limit=20");
+    const note = dbNote(d, "gaps");
+    const box = $("gaps");
+    if (note) box.innerHTML = note;
+    else if (!d.gaps || !d.gaps.length) box.innerHTML = '<div class="empty">No outage recorded.</div>';
+    else box.innerHTML = '<table><thead><tr><th>Kind</th><th>Started</th><th class="n">Lasted</th><th>Detail</th></tr></thead><tbody>'
+      + d.gaps.map(g => "<tr><td>" + esc(g.kind) + '</td><td class="t">' + when(g.start_ms) + '</td><td class="n">'
+        + (g.end_ms == null ? '<span class="pill warn">open</span>' : dur((g.end_ms - g.start_ms) / 1000)) + "</td><td>"
+        + esc(g.detail && typeof g.detail === "object" ? Object.entries(g.detail).slice(0, 4).map(([k, v]) => k + " " + (typeof v === "object" ? JSON.stringify(v) : v)).join(", ") : (g.detail || "")).slice(0, 160)
+        + "</td></tr>").join("") + "</tbody></table>";
+  } catch (e) { $("gaps").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; }
+  try {
+    const d = await api("/api/controller?limit=20");
+    const rows = d.decisions;
+    $("ctrl-card").hidden = !(d.db === "ok" && Array.isArray(rows));
+    if (Array.isArray(rows)) $("controller").innerHTML = !rows.length ? '<div class="empty">No decision yet.</div>'
+      : '<table><thead><tr><th>When</th><th>Action</th><th>Relationship</th><th>Level</th><th>Reason</th><th class="n">Score</th></tr></thead><tbody>'
+        + rows.map(r => '<tr><td class="t">' + when(r.ts_ms) + "</td><td>" + esc(r.action) + '</td><td class="rel"><span class="id">' + esc(r.rid || "-") + "</span></td><td>"
+          + esc(r.level || "-") + "</td><td>" + esc(r.reason || "-") + '</td><td class="n">' + auto(r.score) + "</td></tr>").join("") + "</tbody></table>";
+  } catch (e) { /* optional section */ }
+}
+
+// ---------------------------------------------------------------- relationship detail
+async function openDetail(t) {
+  const dlg = $("detail-dialog");
+  $("d-title").textContent = t.label || t.id;
+  $("d-id").textContent = t.id;
+  $("d-body").innerHTML = '<div class="empty">Loading…</div>';
+  if (!dlg.open) dlg.showModal();
+  let d;
+  try { d = await api("/api/relationship?id=" + encodeURIComponent(t.id)); }
+  catch (e) { $("d-body").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; return; }
+  const now = Date.now(), nowRow = d.now || t;
+  if (nowRow.label) $("d-title").textContent = nowRow.label;
+  const note = dbNote(d, "");
+  const u = (d.universe && d.universe[0]) || {};
+  const cov = d.coverage, truth = d.truth && d.truth[0];
+  const facts = [
+    ["Kind", nowRow.kind || u.kind], ["Gap now", gapPct(nowRow.gap)], ["Profit now", usd(nowRow.profit)],
+    ["Provenance", u.provenance], ["Core panel", u.panel == null ? "-" : (u.panel ? "yes" + (isNum(u.pi) ? " (inclusion " + pct(u.pi, 0) + ")" : "") : "no")],
+    ["Panel stratum", u.panel_stratum || u.stratum], ["Tracked", u.tracked == null ? "-" : (u.tracked ? "yes" : "no (shed)")],
+    ["Markets", u.k], ["Covered, last 7 days", cov ? pct(cov.share_7d) : "-"],
+    ["Resolution truth", truth ? truth.state + " (" + num(truth.resolved_members) + " of " + num(truth.total_members) + " resolved)" : (d.truth === null ? "not recorded by this version" : "-")],
+    ["Verification requests", Array.isArray(d.verify_requests) ? (d.verify_requests.length ? d.verify_requests.map(r => r.trigger + " " + when(r.requested_ms)).join(", ") : "none") : "not recorded by this version"],
+  ];
+  let html = (note || "") + '<dl class="facts">' + facts.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v ?? "-") + "</dd>").join("") + "</dl>";
+  const errs = d.errors ? Object.entries(d.errors) : [];
+  if (errs.length) html += '<div class="err">' + errs.map(([k, v]) => esc(k + ": " + v)).join("<br>") + "</div>";
+  if (d.verdict) {  // the judge's rows of this relationship
+    const pv = (nowRow && nowRow.verdict) || d.verdict;  // an open window: the class of its trade, as in the table
+    html += "<h3>The judge</h3><p class=\"note\">On this page: " + vmark(pv) + " " + esc(VTIP[pv.class] || "") + "</p>";
+    if (d.verdicts_error) html += '<div class="err">' + esc(d.verdicts_error) + "</div>";
+    else if (Array.isArray(d.verdicts) && d.verdicts.length) html += '<div class="tablebox"><table><thead><tr><th>When</th><th>Trigger</th><th>Verdict</th><th>Category</th><th>Confidence</th><th>Issues (first lines)</th></tr></thead><tbody>'
+      + d.verdicts.map(r => '<tr><td class="t">' + when(r.done_ms) + "</td><td>" + esc(r.trigger || "-") + "</td><td>" + (r.verdict ? esc(r.verdict) : '<span class="note">error: ' + esc(r.error || "-") + "</span>") + "</td><td>"
+        + esc(r.failure_category || "-") + "</td><td>" + esc(r.confidence || "-") + "</td><td>" + (r.issues || []).map(esc).join("<br>")
+        + (r.issues_more ? '<br><span class="note">… ' + num(r.issues_more) + " more</span>" : "") + "</td></tr>").join("") + "</tbody></table></div>";
+    else html += '<div class="empty">Not judged yet.</div>';
+  }
+  html += '<h3>Gap per hour (lowest in the hour; below 0 = profitable)</h3><div class="chart"><div id="d-gap" style="position:relative"></div></div>';
+  html += "<h3>Windows (" + (d.windows ? d.windows.length : 0) + (d.windows && d.windows.length === 50 ? ", latest 50" : "") + ")</h3>";
+  html += d.windows && d.windows.length ? '<div class="tablebox">' + windowsTable(d.windows, now, false) + "</div>" : '<div class="empty">No window recorded.</div>';
+  const daily = d.landscape_daily || [];
+  if (daily.length) html += '<h3>Quiet days</h3><div class="tablebox"><table><thead><tr><th>Day</th><th class="n">Lowest gap</th><th class="n">Mean gap</th><th class="n">Last gap</th><th class="n">Hours</th></tr></thead><tbody>'
+    + daily.map(r => '<tr><td class="t">' + new Date(r.day_ms).toLocaleDateString([], {timeZone: "UTC", month: "short", day: "numeric"}) + '</td><td class="n">' + gapPct(r.gap_min) + '</td><td class="n">' + gapPct(r.gap_mean) + '</td><td class="n">' + gapPct(r.gap_last) + '</td><td class="n">' + num(r.hours) + "</td></tr>").join("") + "</tbody></table></div>";
+  if (cov && cov.intervals.length) html += '<h3>Coverage intervals (latest ' + cov.intervals.length + ')</h3><div class="tablebox"><table><thead><tr><th>From</th><th class="n">Lasted</th><th>Ended by</th></tr></thead><tbody>'
+    + cov.intervals.slice(0, 15).map(r => { const end = r.end_ms ?? r.last_alive_ms;
+      return '<tr><td class="t">' + when(r.start_ms) + '</td><td class="n">' + (isNum(end) ? dur((end - r.start_ms) / 1000) : "-") + "</td><td>" + (r.end_ms == null ? '<span class="pill ok">open</span>' : esc(r.end_reason || "-")) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  if (Array.isArray(d.controller) && d.controller.length) html += '<h3>Controller decisions</h3><div class="tablebox"><table><thead><tr><th>When</th><th>Action</th><th>Reason</th><th class="n">Score</th></tr></thead><tbody>'
+    + d.controller.map(r => '<tr><td class="t">' + when(r.ts_ms) + "</td><td>" + esc(r.action) + "</td><td>" + esc(r.reason || "-") + '</td><td class="n">' + auto(r.score) + "</td></tr>").join("") + "</tbody></table></div>";
+  $("d-body").innerHTML = html;
+  const hourly = (d.landscape_hourly || []).slice().reverse();
+  const key = hourly.some(r => isNum(r.gap_min)) ? "gap_min" : "min_gap_yes";
+  const pts = hourly.map(r => ({t: r.hour_ms + 1800000, v: r[key]}));
+  if (pts.some(p => isNum(p.v))) lineChart($("d-gap"), {points: pts, start_ms: Math.min(...pts.map(p => p.t)) - 1800000, end_ms: Math.max(...pts.map(p => p.t)) + 1800000, step_ms: 3600000},
+    [{key: "v", label: "gap", color: "var(--series-1)"}], {fmt: gapPct, fmtAxis: v => num(v * 100, 1) + "%"});
+  else $("d-gap").innerHTML = '<div class="empty">No hourly gap recorded.</div>';
+}
+$("d-close").addEventListener("click", () => $("detail-dialog").close());
+$("detail-dialog").addEventListener("click", e => { if (e.target === $("detail-dialog")) $("detail-dialog").close(); });
+
+// ---------------------------------------------------------------- loops
+let failures = 0;
+async function refreshStatus() {
+  try { renderStatus(await api("/api/status")); failures = 0; }
+  catch (e) {
+    if (++failures >= 2) {
+      $("banner").className = "banner stop"; $("state").textContent = "no connection";
+      $("detail").textContent = "The dashboard server does not answer (" + e.message + "). Is `apab observe dashboard` still running?";
+    }
+  }
+}
+async function refreshHistory() {
+  try { hist = await api("/api/history?hours=" + hours); prepPoints(hist.points); } catch (e) { hist = null; }
+  renderCharts();
+}
+renderCharts();
+refreshStatus(); refreshTables(); refreshHistory();
+setInterval(refreshStatus, 2000);
+setInterval(refreshTables, 30000);
+let histTick = 0;
+setInterval(() => { histTick++; if (hours <= 24 || histTick % 6 === 0) refreshHistory(); }, 10000);  // 7 days: every minute
+</script>
+</body>
+</html>

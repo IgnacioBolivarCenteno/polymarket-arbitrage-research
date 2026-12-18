@@ -1,0 +1,465 @@
+# APAB configuration. Copy to config.toml (`apab init` does it) and adjust.
+#
+# Every setting is listed with its built-in default (apab/config.py). Remove a line to fall back
+# to the default. Unknown keys are rejected, so typos fail loudly.
+#
+# SECRETS NEVER GO IN THIS FILE. API keys are read only from environment variables (see
+# .env.example). This file is safe to commit.
+
+[general]
+# Relative paths are resolved against the directory of this file, whatever directory apab is
+# started from (cron, a service); absolute paths and ~ work too.
+data_dir = "data"              # kill-switch file (data/KILL), execution journal, monitor.lock (one
+                               # monitor per data_dir), Claude CLI scratch dir; must be writable
+                               # (the monitor warns at start otherwise)
+db_path = "data/apab.db"       # SQLite database (WAL mode)
+log_level = "INFO"             # DEBUG | INFO | WARNING | ERROR | CRITICAL (any case)
+
+[polymarket]
+gamma_url = "https://gamma-api.polymarket.com"     # catalog (events / markets)
+clob_url = "https://clob.polymarket.com"           # order books, fees, trading
+data_api_url = "https://data-api.polymarket.com"   # positions / trades (informational)
+ws_market_url = "wss://ws-subscriptions-clob.polymarket.com/ws/market"
+request_timeout_s = 15.0
+max_requests_per_second = 5.0    # client-side REST throttle (token bucket)
+ws_max_assets_per_connection = 500
+ws_ping_interval_s = 1.0         # text "PING" keepalive; its PONG also keeps the books of a quiet
+                                 # connection fresh, so it must be < strategy.max_book_age_ms
+ws_pong_timeout_s = 30.0         # reconnect when the feed is silent this long (> ws_ping_interval_s)
+rest_resync_interval_s = 60.0    # full REST /books resync of subscribed tokens (heals drift)
+max_feed_lag_ms = 1500.0         # a connection whose frames (or PONG) arrive later than this is
+                                 # "lagging": its books are not usable (0: off)
+feed_lag_recover_s = 5.0         # ...usable again once the lag stayed below the limit this long
+feed_lag_recycle_s = 20.0        # ...reconnected (fresh snapshots) when lagging this long (0: never)
+feed_lag_recycle_min_gap_s = 0.0 # pacing of those lag reconnects, per process (0: none): after one, the next waits
+                                 # at least this long, the connection lagging longest first; one that recovers while
+                                 # it waits is not reconnected. For most connections lagging together (the line):
+                                 # docs/observe_operations.md "Lag reconnects, paced"; first value to try: 2.0
+feed_lag_window_s = 3.0          # sliding window of the per-connection lag (max, median)
+clock_offset_interval_s = 600.0  # clock offset re-estimated from the CLOB server time this often
+feed_load_tau_s = 60.0           # time constant of the per-token / per-connection load rates
+ws_opens_per_s = 10.0            # connection opens per second (a mass reconnect is spread out)
+ws_open_slot = []                # set by the coordinator for each worker process ([i, K]); leave empty
+ws_compact_below = 0.0           # compact connections filled below this share (0: off)
+ws_max_connections = 300         # connections one address may hold (doctor check; HTTP 429 seen above 458)
+ws_refusal_wait_s = 60.0         # the exchange refuses connections: every process stops opening, one
+ws_refusal_wait_max_s = 900.0    # try after this wait, doubling up to this; accepted: half the pace,
+ws_refusal_recover_s = 600.0     # doubling back after this long without a refusal
+single_token_per_market = false  # subscribe YES only and mirror the NO book (halves the feed)
+
+[strategy]
+# Opportunity gates: an opportunity is acted on only if ALL of these hold.
+min_profit_usd = 0.02            # guaranteed profit per basket, USDC
+min_roi = 0.005                  # guaranteed profit / cost
+min_edge = 0.003                 # guaranteed profit per 1 USDC of guaranteed payout
+max_book_age_ms = 3000.0         # max feed silence for a book to count as fresh (> ping interval)
+min_annualized_return = 0.15     # hold-to-resolution baskets only: roi * 365 / days
+max_days_to_resolution = 90.0    # hold-to-resolution baskets only
+exclude_ending_within_minutes = 60.0
+min_buy_notional_usd = 1.0       # marketable BUYs under ~$1 are rejected by the CLOB
+max_taker_delay_ms = 0           # no effect for now: markets that delay taker orders (sports)
+                                 # are never traded - not for entries, exits or recovery - whatever
+                                 # this says: orders on delayed markets never fill (the exchange
+                                 # cancels them, paper refuses them too)
+max_price = 0.995                # ignore ask levels above this price
+max_levels_per_token = 15
+solver_time_limit_s = 0.2        # MILP (HiGHS) time limit per evaluation
+max_states = 20000               # cap on enumerated feasible worlds per relationship
+relationship_cooldown_s = 2.0    # min time between executions on one relationship
+
+[risk]
+# Sized for a ~$50-100 starting bankroll. Raise deliberately as confidence grows.
+max_cost_per_trade_usd = 5.0
+max_total_exposure_usd = 40.0
+max_open_positions = 10
+daily_loss_limit_usd = 3.0       # today's (UTC) REALISED loss reaching it writes data/KILL (once a
+                                 # day); with open positions' worst-case shortfall added, it only
+                                 # refuses new entries (the status line says entries=REFUSED).
+                                 # Must be a finite number greater than 0.
+max_unwind_loss_usd = 0.5        # three uses (raising it loosens all three): an execution whose
+                                 # worst-case loss exceeds this (e.g. after unwinding a failed leg)
+                                 # writes data/KILL; and while an early exit is held for a market's
+                                 # resolution, it caps the legging loss (what filling only some of
+                                 # the orders could lose in an outcome) of the escape - an exit
+                                 # that beats holding in every outcome - over the whole hold, and of
+                                 # each recovery plan after it. Only a small position escapes (50
+                                 # shares sold at 0.99 risk 0.5); a larger one waits for the
+                                 # resolution.
+
+[execution]
+mode = "paper"                   # "paper" (simulated fills) is the only mode; any other value fails to load
+leg_submission = "sequential"    # "sequential" (most fragile leg first) | "batch" (all at once)
+paper_latency_ms = 250.0         # paper fills happen against the book this long after detection
+paper_starting_balance_usd = 100.0 # `apab report`: balance = this + net P&L - open exposure
+exit_min_profit_usd = 0.02       # sell a basket early when that locks in at least this much more
+position_check_interval_s = 30.0
+onchain_settlement = false       # false: MERGE/CONVERT baskets are held (and gated) like
+                                 # hold-to-resolution baskets. true is a what-if simulation of an
+                                 # on-chain merge/convert (the basket pays out at once)
+# Create data/KILL at any time to stop trading (reduce-only mode): no new entry and no early
+# exit, and a basket or exit under way sends no further legs of its own - only its recovery
+# orders still go out: buys or sells that complete or unwind the planned basket (never adding
+# to it), each recovery plan improving the worst case of what is held if its orders fill at
+# their limits; after a partly filled sell the rest of a plan goes out only if it still does.
+
+[discovery]
+# LLM backend for relationship discovery:
+#   "claude_cli"    (default) runs the Claude Code CLI headless, so usage draws from your Claude
+#                   subscription (Pro / Max) instead of per-token API billing. Log in with `claude`
+#                   on this machine, or run `claude setup-token` elsewhere and set
+#                   CLAUDE_CODE_OAUTH_TOKEN. The CLI gets only a minimal environment (no
+#                   ANTHROPIC_* / POLYMARKET_* variables) and no settings files, so nothing can
+#                   silently switch billing; `apab discover llm` refuses to run when the CLI is
+#                   logged in with an API key, an apiKeyHelper or a cloud provider (pay per
+#                   token) unless you pass --allow-api-billing. Calls count against the same
+#                   5-hour / weekly limits as your own Claude use; when a limit is hit the run
+#                   stops cleanly and resumes next time.
+#   "anthropic_api" the Anthropic API, billed per token (needs ANTHROPIC_API_KEY and `apab[api]`).
+#   "none"          no LLM; negRisk partitions are still generated.
+llm_backend = "claude_cli"
+claude_cli_path = "claude"
+# The catalog sync's refresh of the relationship members' clarifications stops cleanly after this
+# many seconds (HTTP 429 pauses included); the members not asked keep their stored rules, are
+# reported as "budget" and are asked first at the next sync. 0: no budget. See docs/daily.md.
+clarifications_budget_s = 1200.0
+# The model step (daily `llm`, `apab discover llm`) does not ask again the members whose
+# clarifications were fetched less than this many hours ago (the sync's check times). 0: always asks.
+clarifications_fresh_h = 6.0
+# Tiered proposing: the top_groups best-ranked candidate groups are proposed by proposer_model,
+# every other group by the cheap bulk_proposer_model; verifiers only see what was proposed.
+proposer_model = "claude-sonnet-5-5"
+verifier_model = "claude-opus-5-5"
+proposer_effort = "high"         # low | medium | high | xhigh | max, or "" = don't pass one (model default)
+verifier_effort = "high"
+top_groups = 300
+bulk_proposer_model = "claude-haiku-5-5"
+bulk_proposer_effort = "medium"
+opus_proposer_model = "claude-opus-5-5"  # the proposer of profile "opus_all_x1" (a fork: docs/discovery_fork.md)
+stop_at_utc = ""                 # "HH:MM" (UTC, that day) or "YYYY-MM-DDTHH:MM": no group started at/after it
+# Run 2 only (docs/discovery_fork.md): the models of the merged "wide" pass, e.g. ["claude-opus-5-5"]:
+# their rows never change a relationship's label; found by them alone = group "llm_wide_only". [] = run 1.
+wide_models = []
+# A fork refreshed from the run's catalog (`apab discover fork-refresh`): skip the members' clarification
+# refresh at the start of the model step (the groups' own refresh stays). false = refresh as always.
+skip_members_refresh = false
+num_verifiers = 2                # independent adversarial verifiers; all must agree
+# Spending caps in API-equivalent USD (tokens x list prices; on a subscription nothing is billed,
+# but it is how much of your usage limits discovery takes). 0 = no cap.
+max_cost_usd_per_run = 10.0
+max_cost_usd_per_day = 20.0      # per UTC day, all runs together
+max_llm_calls_per_run = 400      # backstop; the cost caps normally stop a run first
+candidate_groups_per_run = 200
+max_events_per_group = 4
+min_event_liquidity_usd = 0.0    # liquidity an event needs to anchor a cross-event group; 0 = any:
+                                 # small events anchor groups too (small markets are where
+                                 # opportunities are expected)
+cross_event_groups = false       # the "event plus its most similar events" groups: off since the title
+                                 # screen (they cost more than the whole screen stage and found
+                                 # nothing it missed: benchmarks/coverage/README.md)
+# Title screen: a cheap model reads one line per event (title, end date, market names), about 60
+# events per call, and names the pairs of events that could be logically related; every pair it
+# flags (at screen_min_strength or above: "possible" < "likely") becomes a candidate group of the
+# two events' markets for the bulk proposer. Each event is screened once,
+# together with the screened events whose word similarity (TF-IDF cosine) to it is at least
+# screen_min_similarity; 0 = with every screened event (about 6 times the calls). The numbers
+# behind the defaults: benchmarks/coverage/README.md.
+title_screen = true
+screen_model = "claude-haiku-5-5"
+screen_effort = "medium"
+screen_block_size = 30           # events per block; a call lists a block and as many screened events
+screen_min_similarity = 0.1
+screen_min_strength = "possible" # "likely": only the pairs the screener is sure about (about 97% of
+                                 # the related pairs instead of 99.7%, about 40% fewer pair groups)
+screen_runs = 2                  # each screening call is asked this many times and the flagged pairs are
+                                 # added up: one reply misses an occasional pair another names; the second
+                                 # costs as much as the first and flags about 12% more pairs
+screen_split_pairs = true        # a pair whose events hold more than 40 markets is analysed as several
+                                 # groups (a short event next to every slice of the long one; two long
+                                 # lists matched by market name): about 25% more pair groups, and every
+                                 # constraint found with all markets shown instead of under half.
+                                 # false: one group with the first markets of each event
+skip_taker_delayed = true        # leave markets that delay taker orders (sports; never traded) out
+                                 # of candidate groups and code ladders
+# Proposer runs per group; the replies of one group are unioned (deduplicated by relationship id).
+proposer_runs = 4                # bulk tier (bulk_proposer_model), >= 1: a cheap proposer is noisy
+top_proposer_runs = 1            # top tier (proposer_model), >= 1
+# Notes appended to the system prompts, any of "live_now" (every market shown is live now, so
+# windows that started at creation or a past date agree from now on), "outcome_sets" (exactly_one
+# vs at_most_one) and "shared_5050" (a 50-50 clause shared by every member breaks nothing).
+# The proposer default is the benchmark's pick (benchmarks/discovery/README.md); "shared_5050" did
+# not help the cheap proposer there.
+prompt_notes = ["live_now", "outcome_sets"]   # proposer
+# ... plus, for a group that spans events (a screened pair of events): "deadlines" (compare the
+# cut-off dates of both sides of an implication) and "number_lists" (link two lists of markets
+# about one number), picked by the coverage audits (benchmarks/coverage/README.md); "part_of_whole"
+# (a whole and its part: first overall -> first of its part, wins the final -> reached it),
+# "who_and_when" (a "who" list against "whether / by when") and "after_the_event" (a market measured
+# after an event implies the event), picked by the catalog-wide tuning of the coverage benchmark.
+cross_event_notes = ["deadlines", "number_lists", "part_of_whole", "who_and_when", "after_the_event"]
+verifier_notes = ["live_now"]    # verifiers; add "arrow_test" to make the verifier test every
+                                 # implication as written (the verdict lists the tests, "arrow_tests";
+                                 # a "valid" without full, passing tests becomes "uncertain")
+# Verification: "on_demand" (default) saves proposals that pass the deterministic checks as
+# PROPOSED and `apab discover verify` verifies them (the ones `apab observe` saw first; --all for
+# the rest); "inline" verifies every proposal right away (code ladders are verified on demand in
+# both modes). Only VERIFIED/ACTIVE ones are counted by the study; only ACTIVE ones are traded.
+verify_mode = "on_demand"
+code_ladders = true              # find threshold/date ladders in code (no LLM) at the start of every
+                                 # `apab discover llm` run (also `apab discover ladders`), saved PROPOSED
+max_ladder_size = 60             # >= 2; longer ladders are split into chunks overlapping by one market
+code_price_links = true          # link crypto price markets across events in code (no LLM): markets
+                                 # written from the fixed Binance-candle rule templates, e.g. a daily
+                                 # close against the weekly / monthly / yearly "what price will it hit"
+                                 # lists (also `apab discover prices`), saved PROPOSED
+code_number_links = true         # link bracket lists about one number across events in code (no LLM): a
+                                 # "(Higher Brackets)" list with word-for-word the same rules, and a known
+                                 # family's "above X" markets (also `apab discover numbers`), saved PROPOSED
+template_reuse = true            # reuse a complete verdict for relationships that read the same up to
+                                 # their numbers/dates (same order, equality and signs); a reused
+                                 # "valid" never activates automatically (auto_all)
+template_audit_share = 0.05      # 0..1: share of reuses verified for real instead; any disagreement
+                                 # stops reuse of that template and suspends what inherited it
+intra_event_groups = true        # also ask the proposer about the markets inside one event (the
+                                 # measured protocol, profile likely_x4, asks pair groups only)
+max_parallel_calls = 4           # 1..32 proposer calls in flight at once (saved in group order)
+max_calls_per_window = 0         # rolling budget: at most this many LLM calls (all processes, from
+window_hours = 5.0               # llm_calls) in any window_hours; used up -> the run stops with
+                                 # stop reason window_budget and a resume time. 0 = off
+# Verification from the observer's requests (`apab discover verify --from-requests`): at most this
+# many RELATIONSHIPS verified with model calls per UTC day and per window_hours (0 = no cap)
+verify_max_per_day = 40
+verify_max_per_window = 15
+verify_share_sample = 0.6        # each trigger's share of EVERY verify cap (day and window); a share a
+verify_share_open = 0.25         # trigger cannot use flows on in the order sample, open, near
+verify_share_near = 0.15
+verify_sample_quota_per_day = 20 # no longer used (the shares above replaced it); accepted for older files
+verify_requests_change_status = false  # true: a verdict from a request also sets the status (invalid -> rejected)
+verify_requests_num_verifiers = 1  # verifier calls per request verification (--from-requests, nightly judge)
+# The nightly judge (`apab daily` step `verify`, docs/daily.md): decide-only verdicts on the pending
+# open / sample requests; never a status or template change (refuses when the setting above is true).
+nightly_verify = false
+verify_request_triggers = ["open", "sample"]  # in this order; near is never served
+verify_night_share_open = 0.7     # shares of verify_max_per_night (an unused share goes to the other)
+verify_night_share_sample = 0.3
+verify_max_per_night = 150        # relationships judged with model calls per UTC day
+verify_max_minutes = 180.0        # no new judgement after this
+verify_parallel = 4               # relationships judged at once
+verify_judge_any_status = true    # also VERIFIED / SUSPENDED / REJECTED ones (never RETIRED)
+verify_conflict_recheck = false   # true: a "valid" side of a conflict among the verdicts (same arrow
+                                  # judged wrong_direction elsewhere; reversed arrows both valid) is
+                                  # judged once more with the arrow_test note (docs/daily.md)
+# The judge on the first window (`apab discover judge-open watch|run`, docs/judge_open.md):
+# decide-only verdicts on the FRESH open requests within minutes, day and night. Off by default:
+# with judge_open = false nothing anywhere behaves differently.
+judge_open = false
+judge_open_poll_s = 10.0          # the watcher's poll
+judge_open_interval_s = 120.0     # the tick's interval (fallback mode); the watcher's wait after a gate
+judge_open_max_age_min = 180.0    # older open requests are left to the night
+judge_open_parallel = 1           # 1-2
+judge_open_max_tick_s = 300.0     # no new judgement after this; in flight cancelled at it
+judge_open_max_calls_per_hour = 40
+judge_open_max_calls_per_5h = 120
+judge_open_max_per_day = 250      # own per UTC day, inside verify_max_per_night (all judgements of the day)
+judge_open_min_available_mb = 2048
+judge_open_backoff_min = 60.0     # after a usage limit without reset time; doubles up to 300
+judge_open_max_attempts = 2       # failed day attempts per relationship, then the night
+judge_open_min_peak_usd = 0.0     # 0 = no floor
+judge_open_rss_restart_mb = 400.0 # the watcher restarts itself (cleanly) above this resident size
+judge_open_max_uptime_h = 12.0    # ... and after this many hours
+judge_open_hang_s = 0.0           # watchdog; 0 = llm_timeout_s + 120
+# The protocol to run: "legacy" (every setting as written here) or "likely_x4", the measured one
+# (the coverage benchmark, benchmarks/coverage/README.md): code layer + title screen + Haiku x4 on the pair
+# groups of LIKELY pairs only - screen_min_strength "likely", top_groups 0, proposer_runs 4,
+# intra_event_groups false, plus caps and pacing for a long run (max_llm_calls_per_run 20000,
+# candidate_groups_per_run 4000, USD caps 250, max_calls_per_window 1500). Settings left at their
+# defaults here are replaced by the profile's; setting one of its protocol settings to something
+# else is an error. `apab discover llm --profile likely_x4` picks it for one run. "opus_all_x1":
+# Opus (opus_proposer_model) once on every likely AND possible pair group, for a FORK of the
+# catalog only (docs/discovery_fork.md).
+profile = "legacy"
+# Who activates relationships (only ACTIVE ones are traded):
+#   "manual"       (default) every relationship needs `apab rel approve ID`
+#   "auto_negrisk" negRisk partitions (no LLM involved) activate automatically
+#   "auto_all"     anything every verifier accepts with high confidence and without hedging
+#                  activates automatically (partial coverage of a negRisk event still needs you)
+approval_mode = "manual"
+llm_timeout_s = 900.0
+
+[observe]
+# `apab observe` records every opportunity without trading (no orders, no account), into
+# <data_dir>/observe.db. Use a data directory of its own (a copy of this file with another
+# general.data_dir) so the observation never mixes with paper trading.
+statuses = ["proposed", "verified", "active"]  # relationships to observe; observing needs no
+                                 # approval. The study counts only verified/active ones; proposed
+                                 # ones are observed provisionally so `apab discover verify` knows
+                                 # which to verify first
+kinds = []                       # relationship kinds to observe; empty = every kind
+# Member-market budget: the most liquid negRisk partitions take top_share of it, a restart-stable
+# pseudo-random sample of the rest (event liquidity >= sample_min_event_liquidity_usd) fills it.
+# The low floor keeps small markets in the sample, so the study can compare small and large ones.
+max_markets = 8000
+top_share = 0.6
+sample_min_event_liquidity_usd = 100.0
+max_days_to_resolution = 0.0     # skip relationships resolving later than this; 0 = no limit
+market_info_ttl_h = 24.0         # how long a CLOB market check is reused (saved across restarts)
+probe_budget_usd = 1000.0        # an opportunity = a basket of at most this guarantees a profit
+ladder_usd = [10.0, 25.0, 50.0, 100.0, 250.0, 1000.0, 5000.0]  # budgets each opportunity is sized at
+ladder_interval_s = 30.0         # re-size an open opportunity at most this often
+sample_interval_s = 1.0          # at most one sample per second while an opportunity is open
+vp_budget_usd = 100.0            # size of the virtual basket whose sell-back value is tracked
+vp_max_days = 30.0               # stop tracking a virtual basket after this many days
+vp_max_open = 5000               # at most this many virtual baskets tracked at once
+max_db_gb = 5.0                  # bytes in use above this: telemetry, ladders, marks stop, then samples (detail_dropped gaps)
+db_detail_keep_days = 2.0        # detail of UTC days older than this: to files beside the archive, deleted once shipped (0: every closed day).
+                                 # Covers the detail tables AND the closed coverage intervals (their daily summary stays) AND the
+                                 # superseded universe rows; the database holds these rows for the keep days + the running day + a
+                                 # night (docs/observe_operations.md, "observe.db over weeks")
+# Raw-feed archive: every live update and book snapshot, zstd-compressed, one file per UTC hour,
+# so the observation can be replayed later. Measured: ~9-11 GB a day at 3,000 markets, ~15 GB a day at
+# 8,000 (about 200 GB over a two-week study).
+archive = false
+archive_dir = ""                 # empty = <data_dir>/archive; another drive works, e.g. "/mnt/e/archive-share" (WSL2)
+archive_scope = "panel"          # "panel": only the core panel's tokens (~1.7 GB/day per 1,000 tokens);
+                                 # "all": every subscribed token (> 100 GB/day for the whole market)
+archive_zstd_level = 9
+archive_max_gb = 250.0           # archiving stops above this total size (observing goes on)
+archive_min_free_gb = 5.0        # ...or when the drive has less free space than this
+archive_keep_days = 3.0          # shipped files older than this are deleted locally (prune, disk guard)
+archive_resume_margin_gb = 2.0   # the guard resumes once free space is above archive_min_free_gb + this
+archive_drop_unshipped = false   # last resort of the guard: delete the oldest NEVER-SHIPPED files (data lost)
+archive_ship_to = ""             # default --to of `apab archive ship`: a mounted share, or user@host:/path
+# -- panel and coverage --
+# The core panel: a random sample of relationships with known inclusion probabilities, never shed.
+# stratum = shape|provenance|liquidity tier (e.g. "pair|llm_4of4|10k+"); keys may use globs, the
+# first matching key wins, "default" covers the rest. Empty = no panel (top / sample / ai as above).
+# `apab panel plan --budget-tokens N` proposes rates; lowering a rate during a test is refused.
+panel_rates = {}                 # e.g. { "*|import:*|*" = 1.0, "pair|*|*" = 0.2, default = 0.05 }
+panel_seed = "apab-panel-v1"     # the hash seed of the panel (changing it re-draws the panel)
+coverage_blip_s = 5.0            # an interruption shorter than this does not end a coverage interval
+# -- recording (gaps, windows) --
+gap_thresholds = [0.0, 0.005, 0.01, 0.02, 0.05]  # landscape: time with the top-of-book gap below each (per 1 USDC)
+gap_skip_threshold = 0.0         # run the solver only below this gap (0 never hides an opportunity)
+eval_min_interval_ms = 0.0       # re-evaluate a relationship at most this often (postponed, never dropped; 0: per pass)
+eval_slice_ms = 2.0              # an evaluation pass holds the event loop at most this long, oldest first
+core = "auto"                    # book store + feed decoding: "rust" (compiled core, docs/core_build.md), "python", "auto"
+core_sockets = "python"          # the feed's sockets: "python" (websockets), "rust" (the core's actors: needs core), "auto"
+core_io_threads = 1              # the core's I/O threads per process (1-4; with core_sockets "rust" / "auto")
+core_eval = "python"             # the evaluation's cost reading: "python", "rust" (the compiled core: needs core 0.3.0), "auto"
+eval_on_top_change_only = true   # skip an evaluation whose result is known (only changes below the top of book)
+gap_lp = "simplex"               # large relationships: warm simplex, or "highs" (scipy, ~10x the CPU; same optimum)
+landscape_flush_s = 300.0        # checkpoint the landscape rows in progress this often (a crash loses at most this)
+# a window whose books become unusable (stale, feed down, lagging) is suspended, not closed, this long: it goes on
+# when the books are back with the same basket, else it is closed at its last sighting. The observation run on the
+# laptop used 60 (with 5, a busy evening's feed lag cut 4,647 of 6,397 windows)
+window_resume_s = 5.0
+# an open window's running state (last_seen_ms, observations, the time-weighted profit) is written with the window's
+# next event (close, suspension, resume, a sample or ladder row of it), at each 60 s coverage checkpoint and every
+# this many seconds, not at every flush: a run that stops cleanly leaves the same rows; after a crash a window's
+# row is up to this old (60 at most). 0.0 = off: every flush (docs/observe_operations.md, "The open windows' rows")
+window_checkpoint_s = 0.0
+# re-solve a standing window's plan at most every min(fraction x its age, max_s) once it is min_age_s old, while its
+# last plan is still feasible on the current books (so no close is late; the plan VALUES between two solves are the
+# last solve's). 0.0 = off: every evaluation re-solves. The observation run on the laptop used 0.02
+# (docs/observe_operations.md, "Re-solving standing windows")
+window_resolve_fraction = 0.0
+window_resolve_max_s = 300.0
+window_resolve_min_age_s = 5.0
+solver_threads = 0               # HiGHS' threads: 0 its own choice (extra threads), 1 one thread (run the parity test first)
+# a probe that took over free_ms three times in a row and found nothing waits min((cost - free) / fraction, max_s)
+# before the next one (no window open; 0.0 = off; an opening with no better gap can come up to that wait late or,
+# when it ends inside the wait, not at all). The observation run on the laptop used probe_backoff_fraction = 0.02,
+# window_ladder_fraction = 0.02 and ladders_per_tick = 1 (docs/observe_operations.md,
+# "Slow solves of large relationships")
+probe_backoff_fraction = 0.0
+probe_backoff_free_ms = 20.0
+probe_backoff_max_s = 30.0
+probe_backoff_guard = "value_size"  # a wait ends when the gap's value (or size, +10%) beats the three fruitless probes'
+probe_backoff_size_margin = 0.1
+ladders_per_tick = 4             # periodic size ladders in one tick at most (1: one ladder's solves per tick; later ones wait)
+window_ladder_fraction = 0.0     # an open window's size ladder every max(ladder_interval_s, fraction x age), <= window_resolve_max_s; 0 = off
+reconnect_settle_s = 10.0        # a window "opened after reconnect" if a leg re-snapshotted within this
+# -- operations (docs/observe_operations.md) --
+status_every_s = 5.0             # <data_dir>/observe/status.json is rewritten this often (`apab observe status`)
+debug_memory_every_s = 0.0       # >0: each process logs memory by structure (event memory_structures) this often
+stall_log_ms = 250.0             # the event loop not turning this long logs one loop_stall event (job, frames, gc); 0: off
+stall_gap_ms = 0.0               # the loop not turning this long: a stall gap, coverage ends (0: polymarket.max_feed_lag_ms)
+gc_freeze = true                 # after the start-up: gc.freeze() and no automatic full collections (each was a 1 s loop stall)
+gc_full_every_h = 24.0           # ...then one deliberate full collection of what is not frozen this often (0: never)
+log_keep_days = 14               # daily JSON log files in <data_dir>/observe/logs are kept this many days
+log_max_mb = 500.0               # ...and at most this many MB in total (the oldest are deleted first)
+stop_timeout_s = 30.0            # a stop (SIGTERM, Ctrl-C, `apab observe stop`) ends the process within this
+hang_timeout_s = 120.0           # `apab observe supervise` restarts the observer when its heartbeat is this old
+# Worker processes (docs/observe_operations.md "Worker processes"): 1 = one process, as always. K >= 2: a
+# coordinator and K workers, each following whole connected components of the token graph (REST budget / K
+# each). With archive = true each worker archives its own tokens (docs/observe_archive.md).
+workers = 1
+worker_stagger_s = 5.0           # worker i starts i x this after the first (feed connections do not all open at once)
+# The reload hold (docs/daily.md): a real `apab daily` with sync / code / llm holds the coordinator's periodic
+# universe reload for at most this long (one reload after the job takes all it changed). 0 = no hold.
+reload_hold_max_s = 28800.0
+# Memory safety net (0 = off): a worker above worker_rss_restart_mb (resident MB) for three heartbeats
+# is restarted cleanly by the coordinator, one at a time, at most every worker_rss_restart_min_s; the
+# supervisor does the same for the one process (or the coordinator) above rss_restart_mb.
+worker_rss_restart_mb = 0.0
+worker_rss_restart_min_s = 3600.0
+rss_restart_mb = 0.0
+# -- verification requests and ground truth --
+# The observer only writes requests (`apab discover verify --from-requests` answers them in another
+# process): a Poisson sample of the core panel per provenance group, a gap first within verify_near_gap of profit, a
+# window opening; one per relationship and trigger. Member resolutions are checked against every
+# relationship ever observed (obs_rel_truth).
+verify_requests = true
+verify_sample_per_group = 40     # expected panel keys per provenance group in the verification sample (rate
+                                 # fixed in observe.db when the group is first seen)
+verify_near_gap = 0.02           # "near": the top-of-book gap first at or below this (per 1 USDC)
+verify_seed = "apab-verify-v1"   # hash seed of the sample draw
+
+[observe.controller]
+# The load controller: when the observer falls behind it stops following whole relationships
+# (lowest value per unit of load first; never the core panel) and re-adds them slowly.
+enabled = true
+period_s = 5.0
+high_lag_ms = 3000.0             # a period is LATE: a signal above its high mark (backlog: the period's median)
+high_loop_ms = 1000.0            # (a last resort; this machine's normal loop p95 reaches 250)
+high_backlog_ms = 3000.0
+high_cpu_pct = 85.0              # % of one core, the event-loop thread (not reload or archive threads)
+low_lag_ms = 1000.0              # a period KEEPS UP: every signal below its low mark. The lag marks apply
+                                 # to the frames' wait in this process, never to the network's lateness
+low_loop_ms = 300.0
+low_backlog_ms = 1000.0
+low_cpu_pct = 70.0
+confirm_periods = 2              # overloaded (a shed): the last confirm_periods periods late and
+shed_late_periods = 20           # at least shed_late_periods of the last shed_window_periods
+shed_window_periods = 24         # (late for 100 of the last 120 s)
+shed_on_cpu = false              # the CPU above high_cpu_pct alone is not lateness (it keeps re-adds back)
+settle_s = 30.0                  # after a shed, its effect is watched this long before another
+emergency_lag_ms = 15000.0       # 0 = polymarket.max_feed_lag_ms; above it (or backlog above
+emergency_backlog_ms = 15000.0   # emergency_backlog_ms) for emergency_s: emergency_step of the load is
+emergency_s = 120.0              # shed, then (another emergency_s) everything but the core panel
+emergency_step = 0.5
+shed_step = 0.10                 # the first shed of an episode: this share of the load (and at most this
+shed_step_max = 0.30             # share of the relationships); x shed_step_growth per further step
+shed_step_growth = 1.5
+shed_step_rels = 1.0             # the count cap of a step, x its share (0: none)
+readd_step = 0.25                # the first re-add brings back about this share of the load;
+readd_step_max = 1.0             # x readd_step_growth after each that passed, halved after a failed one
+readd_step_growth = 2.0
+readd_after_s = 60.0             # quiet this long before a re-add (doubles after a failed one)
+readd_quiet_share = 0.8          # quiet: this share of the periods keeping up (a late one counts against it)
+quiet_resets_on_spike = false    # true: one late period empties the quiet stretch
+backlog_sample_s = 0.5           # the backlog sampled this often; the period's time-weighted median decides
+grace_after_gap_s = 300.0        # no decision during a sleep / feed_down / startup / all-socket lag gap
+                                 # and this long after it (catch-up lag is not load)
+readd_after_max_s = 300.0
+probation_s = 180.0              # overloaded this soon after a re-add: that step (only) is undone
+min_tracked_s = 600.0            # a re-added relationship stays at least this long (except in an emergency)
+min_shed_s = 60.0                # a shed relationship stays out at least this long
+max_tracked_tokens = 0           # manual cap on subscribed tokens (tests, first days); 0 = none
+gap_std_floor = 0.005
+bonus_opus_only = 1.0            # value bonuses: Opus-only provenance, verification pending,
+bonus_verify_pending = 2.0       # a member market ending within 48 h, a virtual position marked
+bonus_ending_48h = 1.0
+bonus_virtual_position = 2.0
+sweep_requests_per_s = 2.0       # REST sweep of shed relationships (POST /books), back-off on 429/5xx
+sweep_batch_tokens = 50
+promote_gap = 0.03               # a swept relationship below this gap is promoted back

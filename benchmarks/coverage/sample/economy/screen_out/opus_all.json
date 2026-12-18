@@ -1,0 +1,451 @@
+{
+  "result": {
+    "config": "opus_all",
+    "results": [
+      {
+        "config": "opus_all",
+        "file": "all.txt",
+        "pairs": [
+          {
+            "a": "E003",
+            "b": "E184",
+            "relation": "Dec Fed hike implies another 2026 hike; Dec cut excludes it",
+            "strength": "likely"
+          },
+          {
+            "a": "E003",
+            "b": "E013",
+            "relation": "Pause-Hike-* sequence implies 2026 hike",
+            "strength": "likely"
+          },
+          {
+            "a": "E003",
+            "b": "E121",
+            "relation": "Hike-first sequence (Dec 2026 hike) implies 2026 hike",
+            "strength": "likely"
+          },
+          {
+            "a": "E003",
+            "b": "E201",
+            "relation": "Sep-Dec hike sequences imply 2026 hike",
+            "strength": "likely"
+          },
+          {
+            "a": "E003",
+            "b": "E008",
+            "relation": "Dec 2026 cut excludes Dec hike",
+            "strength": "possible"
+          },
+          {
+            "a": "E003",
+            "b": "E199",
+            "relation": "Fed rate rising to level requires hike",
+            "strength": "possible"
+          },
+          {
+            "a": "E008",
+            "b": "E184",
+            "relation": "Dec decrease implies cut by Dec 2026 meeting",
+            "strength": "likely"
+          },
+          {
+            "a": "E008",
+            "b": "E185",
+            "relation": "Jan decrease implies cut by Jan 2027 meeting",
+            "strength": "likely"
+          },
+          {
+            "a": "E008",
+            "b": "E049",
+            "relation": "March decrease implies cut by March 2027 meeting",
+            "strength": "likely"
+          },
+          {
+            "a": "E008",
+            "b": "E051",
+            "relation": "April decrease implies cut by April 2027 meeting",
+            "strength": "likely"
+          },
+          {
+            "a": "E008",
+            "b": "E013",
+            "relation": "Oct-Jan sequences determine cut by Dec/Jan",
+            "strength": "likely"
+          },
+          {
+            "a": "E008",
+            "b": "E121",
+            "relation": "Dec-Mar sequences determine cut by Mar",
+            "strength": "likely"
+          },
+          {
+            "a": "E008",
+            "b": "E201",
+            "relation": "Sep-Dec sequence pause in Dec excludes Dec cut",
+            "strength": "likely"
+          },
+          {
+            "a": "E008",
+            "b": "E162",
+            "relation": "Dec 2026 cut implies at least 1 cut in 2026",
+            "strength": "likely"
+          },
+          {
+            "a": "E008",
+            "b": "E189",
+            "relation": "emergency cut implies cut by Jan 2027 meeting",
+            "strength": "possible"
+          },
+          {
+            "a": "E008",
+            "b": "E199",
+            "relation": "Fed rate falling to level requires cut",
+            "strength": "possible"
+          },
+          {
+            "a": "E013",
+            "b": "E184",
+            "relation": "middle of Oct-Jan sequence is Dec decision",
+            "strength": "likely"
+          },
+          {
+            "a": "E013",
+            "b": "E185",
+            "relation": "last of Oct-Jan sequence is Jan decision",
+            "strength": "likely"
+          },
+          {
+            "a": "E013",
+            "b": "E201",
+            "relation": "overlapping Oct and Dec decisions in sequences",
+            "strength": "likely"
+          },
+          {
+            "a": "E013",
+            "b": "E121",
+            "relation": "overlapping Dec and Jan decisions in sequences",
+            "strength": "likely"
+          },
+          {
+            "a": "E013",
+            "b": "E162",
+            "relation": "pause/hike sequences constrain 2026 cut count",
+            "strength": "possible"
+          },
+          {
+            "a": "E121",
+            "b": "E184",
+            "relation": "first element of sequence is Dec decision",
+            "strength": "likely"
+          },
+          {
+            "a": "E121",
+            "b": "E185",
+            "relation": "second element is Jan decision",
+            "strength": "likely"
+          },
+          {
+            "a": "E121",
+            "b": "E049",
+            "relation": "third element is March decision",
+            "strength": "likely"
+          },
+          {
+            "a": "E121",
+            "b": "E201",
+            "relation": "overlapping Dec decision",
+            "strength": "likely"
+          },
+          {
+            "a": "E121",
+            "b": "E162",
+            "relation": "Dec hike/pause constrains 2026 cut count",
+            "strength": "possible"
+          },
+          {
+            "a": "E201",
+            "b": "E184",
+            "relation": "last element of Sep-Dec sequence is Dec decision",
+            "strength": "likely"
+          },
+          {
+            "a": "E201",
+            "b": "E162",
+            "relation": "Sep-Dec hike/pause constrains 2026 cut count",
+            "strength": "possible"
+          },
+          {
+            "a": "E162",
+            "b": "E184",
+            "relation": "Dec cut counts toward 2026 cuts; 0 cuts excludes Dec cut",
+            "strength": "likely"
+          },
+          {
+            "a": "E162",
+            "b": "E189",
+            "relation": "emergency cut implies at least 1 cut",
+            "strength": "likely"
+          },
+          {
+            "a": "E162",
+            "b": "E199",
+            "relation": "cut count determines Fed rate level reached",
+            "strength": "possible"
+          },
+          {
+            "a": "E184",
+            "b": "E199",
+            "relation": "Dec decision changes Fed rate level",
+            "strength": "possible"
+          },
+          {
+            "a": "E189",
+            "b": "E199",
+            "relation": "emergency cut lowers Fed rate toward level",
+            "strength": "possible"
+          },
+          {
+            "a": "E036",
+            "b": "E001",
+            "relation": "Dec ECB decrease implies ECB cut in 2026",
+            "strength": "likely"
+          },
+          {
+            "a": "E175",
+            "b": "E181",
+            "relation": "Fed abolished implies Warsh out as Fed Chair",
+            "strength": "possible"
+          },
+          {
+            "a": "E160",
+            "b": "E196",
+            "relation": "recession by 2026 implies recession by 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E085",
+            "b": "E196",
+            "relation": "Dem sweep & recession/no recession vs recession by 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E085",
+            "b": "E160",
+            "relation": "recession by 2026 excludes 'Dem sweep; No recession'",
+            "strength": "possible"
+          },
+          {
+            "a": "E085",
+            "b": "E086",
+            "relation": "shared Dem sweep condition",
+            "strength": "possible"
+          },
+          {
+            "a": "E085",
+            "b": "E087",
+            "relation": "shared Dem sweep condition",
+            "strength": "possible"
+          },
+          {
+            "a": "E086",
+            "b": "E087",
+            "relation": "shared Dem sweep condition; any E086 yes implies one E087 yes",
+            "strength": "likely"
+          },
+          {
+            "a": "E192",
+            "b": "E190",
+            "relation": "negative 2026 GDP vs <0.5% bracket",
+            "strength": "likely"
+          },
+          {
+            "a": "E192",
+            "b": "E160",
+            "relation": "negative annual GDP vs recession definition",
+            "strength": "possible"
+          },
+          {
+            "a": "E157",
+            "b": "E122",
+            "relation": "end-2026 unemployment >=5.0% implies 2026 unemployment hit 5.0%",
+            "strength": "likely"
+          },
+          {
+            "a": "E106",
+            "b": "E122",
+            "relation": "Nov unemployment >=4.6% bracket vs 2026 high thresholds",
+            "strength": "possible"
+          },
+          {
+            "a": "E038",
+            "b": "E193",
+            "relation": "Oct annual inflation >=4.3% vs inflation above 4.5% in 2026",
+            "strength": "possible"
+          },
+          {
+            "a": "E119",
+            "b": "E193",
+            "relation": "Nov annual inflation >=4.4% vs inflation above 4.5% in 2026",
+            "strength": "possible"
+          },
+          {
+            "a": "E025",
+            "b": "E092",
+            "relation": "2Y Nov high implies 2Y high before 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E026",
+            "b": "E096",
+            "relation": "2Y Nov low implies 2Y low before 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E097",
+            "b": "E206",
+            "relation": "5Y Nov low implies 5Y low before 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E098",
+            "b": "E205",
+            "relation": "5Y Nov high implies 5Y high before 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E101",
+            "b": "E188",
+            "relation": "10Y Nov low implies 10Y low before 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E102",
+            "b": "E187",
+            "relation": "10Y Nov high implies 10Y high before 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E099",
+            "b": "E204",
+            "relation": "30Y Nov low implies 30Y low before 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E100",
+            "b": "E203",
+            "relation": "30Y Nov high implies 30Y high before 2027",
+            "strength": "likely"
+          },
+          {
+            "a": "E084",
+            "b": "E124",
+            "relation": "gas hitting level in week of Nov 16 implies hitting by end Nov",
+            "strength": "likely"
+          },
+          {
+            "a": "E123",
+            "b": "E124",
+            "relation": "Nov 16 gas price implies week-of-Nov-16 levels",
+            "strength": "likely"
+          },
+          {
+            "a": "E084",
+            "b": "E123",
+            "relation": "Nov 16 gas price could force November hit levels",
+            "strength": "possible"
+          },
+          {
+            "a": "E084",
+            "b": "E086",
+            "relation": "gas hitting $4.50 by Nov implies by end 2026",
+            "strength": "possible"
+          },
+          {
+            "a": "E084",
+            "b": "E087",
+            "relation": "gas hitting $3.50 by Nov implies by end 2026",
+            "strength": "possible"
+          },
+          {
+            "a": "E089",
+            "b": "E091",
+            "relation": "same company cannot be 1st and 2nd largest (Nov)",
+            "strength": "likely"
+          },
+          {
+            "a": "E089",
+            "b": "E090",
+            "relation": "same company cannot be 1st and 3rd largest (Nov)",
+            "strength": "likely"
+          },
+          {
+            "a": "E090",
+            "b": "E091",
+            "relation": "same company cannot be 2nd and 3rd largest (Nov)",
+            "strength": "likely"
+          },
+          {
+            "a": "E186",
+            "b": "E194",
+            "relation": "same company cannot be 1st and 2nd largest (Dec)",
+            "strength": "likely"
+          },
+          {
+            "a": "E186",
+            "b": "E195",
+            "relation": "same company cannot be 1st and 3rd largest (Dec)",
+            "strength": "likely"
+          },
+          {
+            "a": "E194",
+            "b": "E195",
+            "relation": "same company cannot be 2nd and 3rd largest (Dec)",
+            "strength": "likely"
+          },
+          {
+            "a": "E012",
+            "b": "E154",
+            "relation": "failure of a listed US bank implies US bank failure",
+            "strength": "likely"
+          },
+          {
+            "a": "E147",
+            "b": "E148",
+            "relation": "acquiring PayPal implies acquiring part of PayPal",
+            "strength": "likely"
+          },
+          {
+            "a": "E176",
+            "b": "E198",
+            "relation": "capital gains tax cut before 2027 - near equivalent",
+            "strength": "likely"
+          },
+          {
+            "a": "E179",
+            "b": "E180",
+            "relation": "US default would force debt downgrade",
+            "strength": "possible"
+          },
+          {
+            "a": "E135",
+            "b": "E140",
+            "relation": "same ARS rate, overlapping brackets (1600+ vs higher brackets)",
+            "strength": "likely"
+          },
+          {
+            "a": "E114",
+            "b": "E141",
+            "relation": "Nov Canada unemployment level vs highest since 2016",
+            "strength": "possible"
+          },
+          {
+            "a": "E115",
+            "b": "E155",
+            "relation": "Q4 negative growth could complete UK recession; positive limits it",
+            "strength": "possible"
+          }
+        ]
+      }
+    ]
+  }
+}
