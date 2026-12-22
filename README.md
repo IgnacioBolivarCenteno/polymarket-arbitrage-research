@@ -1,14 +1,12 @@
-# APAB: LLM-discovered arbitrage relationships on Polymarket, verified and measured
+# APAB: do logically related prediction markets offer arbitrage?
 
-APAB is a research system that uses language models to find **logical relationships between
-prediction markets** ("if A resolves Yes, B must resolve Yes", "at most one of these can
-happen"), checks each one with deterministic code and an independent verifier model, and then
-watches live order books for moments when a basket of outcomes costs **less than the least it
-can pay in every possible resolution**.
+Many markets on Polymarket are tied by logic: if A resolves Yes, B must resolve Yes, or at most one of
+several can happen. When their prices disagree with that logic, a basket of outcomes can cost **less
+than the least it can pay in every possible resolution**. APAB finds such relationships, checks
+them, and watches live order books for those moments.
 
-It was built end to end, run against live market data in paper mode, and then stopped on its
-own measurements: the opportunities are real but do not pay enough for a small operator
-([what it found](#what-it-found)).
+It was run against live market data in paper mode and then stopped on its own measurements: the
+opportunities are real but do not pay enough for a small operator.
 
 > **Status: finished research project, paper trading only.** No order was ever placed and no
 > real money was involved. This public release contains no real-money trading code: it reads
@@ -20,28 +18,50 @@ own measurements: the opportunities are real but do not pay enough for a small o
 > restrict the site in others: Spain's gambling regulator was reported to have ordered it
 > blocked in May 2026. Check what applies to you. Nothing here is financial or legal advice.
 
-## The LLM pipeline
+## What it found
+
+Five and a half days of recording (5 to 10 December 2026) gave a clear answer. A window is
+a period in which a basket costs less than it must pay; there were 153,186.
+The full write-up with every figure is in [results/README.md](results/README.md).
+
+- **Real windows are small and gone in a fraction of a second.** Half of the windows on verified
+  relationships last under 0.24 seconds.
+- **Reaction time matters only below 0.2 seconds.** A trader reacting in 5 seconds and one
+  reacting in 0.2 seconds earn the same: about 2.2% a month on 5,000 USDC, which is about 110
+  USDC, and it does not grow with capital. An instant trader with every relationship verified
+  beforehand would earn about 370 USDC a month on 5,000, as a best case with no competitor.
+- **Capital gets stuck.** The cheap offer that opens a window disappears, the prices to sell at
+  do not move, and positions wait hours, or until the markets resolve months later.
+- **The slow, semantic relationships exist but do not pay.** Gaps between different events can
+  last for hours, but held to resolution half of them return under 1.5% a year.
+
+What is left for a newcomer is a race measured in milliseconds against established automated
+traders for a few hundred USDC a month, or sub-deposit returns on capital locked for months.
+The project was stopped there, before any money was put at risk. That was the purpose of
+building the recorder and the studies first.
+
+## How relationships are found
 
 The hard part is not the arithmetic. It is knowing, among tens of thousands of markets, which
 ones are logically tied by their **resolution rules**, and being right about it, because a
 relationship that is wrong looks exactly like free money.
 
-1. **Screen.** A small model (Claude Haiku) reads one line per event, in overlapping blocks,
+1. **Screen.** A small language model reads one line per event, in overlapping blocks,
    twice, and flags the pairs of events where one outcome could force or exclude another.
-2. **Propose.** For each flagged pair, four independent Haiku runs read the **full rules** of
+2. **Propose.** For each flagged pair, four independent runs of the small model read the **full rules** of
    the markets and propose constraints in a small logic language
    (`A -> B`, `at_most_one(A, B, C)`, `A <-> not B`). Plain code finds the regular families
    without a model: multi-outcome events, threshold and deadline ladders, price and number links.
 3. **Check.** Deterministic code parses every constraint, enumerates the possible resolutions,
    rejects contradictions and trivial claims, and merges the runs by agreement.
-4. **Verify.** An independent, stronger model (Claude Opus) gets the rules and one job: find a
+4. **Verify.** A separate, stronger model gets the rules and one job: find a
    scenario in which the claimed logic breaks. It must name the counterexample, test each
    implication in both directions, and list every way the rules let the claim fail.
 5. **Approve.** A person approves relationships before anything is traded on them.
 
 The models never see a price and never place an order.
 
-**Measured, not assumed:**
+How well each step works (Haiku, Sonnet and Opus are the Claude models tested):
 
 | Question | Result | Where |
 |---|---|---|
@@ -72,28 +92,7 @@ The models never see a price and never place an order.
   reaction time; `apab study judge` measures the verifier against random samples and against how
   markets resolved.
 
-About 88,000 lines of Python and a small Rust crate (4,200 lines), with about 4,500 tests.
-
-## What it found
-
-Five and a half days of recording (5 to 10 December 2026, 153,186 windows) gave a clear answer.
-The full write-up with every figure is in [results/README.md](results/README.md).
-
-- **Real windows are small and gone in a fraction of a second.** Half of the windows on verified
-  relationships last under 0.24 seconds.
-- **Reaction time matters only below 0.2 seconds.** A trader reacting in 5 seconds and one
-  reacting in 0.2 seconds earn the same: about 2.2% a month on 5,000 USDC, which is about 110
-  USDC, and it does not grow with capital. An instant trader with every relationship verified
-  beforehand would earn about 370 USDC a month on 5,000, as a best case with no competitor.
-- **Capital gets stuck.** The cheap offer that opens a window disappears, the prices to sell at
-  do not move, and positions wait hours, or until the markets resolve months later.
-- **The slow, semantic relationships exist but do not pay.** Gaps between different events can
-  last for hours, but held to resolution half of them return under 1.5% a year.
-
-What is left for a newcomer is a race measured in milliseconds against established automated
-traders for a few hundred USDC a month, or sub-deposit returns on capital locked for months.
-The project was stopped there, before any money was put at risk. That was the purpose of
-building the recorder and the studies first.
+The test suite has about 4,500 tests.
 
 ## Architecture
 
@@ -101,12 +100,12 @@ building the recorder and the studies first.
 flowchart LR
     G[Catalog API] --> C[Catalog and rule-change tracking]
     C --> K[Code layers: partitions, ladders, price and number links]
-    C --> S[Title screen: Haiku]
-    S --> P[Proposers: Haiku x4, full rules]
+    C --> S[Title screen]
+    S --> P[Four proposers, full rules]
     P --> D[Deterministic checks and merge]
     K --> R[(Relationships)]
     D --> R
-    R --> V[Verifier: Opus]
+    R --> V[Verifier]
     V --> A[Human approval]
     B[Order-book feed] --> M[Solver: MILP over every resolution]
     A --> M
@@ -180,11 +179,9 @@ network).
 
 ## Use of AI
 
-The code in this repository, and many of its design decisions, were produced by Claude
-(Anthropic's models, working through Claude Code) under my supervision: I set the goals, chose
-between the options, reviewed the results and made the decisions, including the decision to
-stop. Inside the system, Claude Haiku screens event titles and proposes relationships, Claude
-Sonnet is the stronger proposer used in the benchmarks, and Claude Opus is the verifier.
+The code and many of the design decisions are the work of Claude (Anthropic), under my supervision: I
+set the goals, chose between the options, reviewed the results and decided to stop. Inside the
+system, Claude Haiku screens titles and proposes relationships, and Claude Opus verifies them.
 
 ## Licence
 
